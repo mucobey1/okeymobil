@@ -11,7 +11,7 @@
       --bg-blue-dark: #0b334d;
       --bg-blue-mid: #1a5c85;
       --board-navy: #0e283c;
-      --grid-line: rgba(130, 200, 240, 0.13);
+      --grid-line: rgba(130, 200, 240, 0.14);
       --rack-gold-light: #f6bd3c;
       --rack-gold-mid: #d68a14;
       --rack-gold-dark: #8c4f04;
@@ -22,7 +22,13 @@
       --c-black: #15171a;
       --c-blue: #0e6ec9;
       --c-yellow: #dca000;
-      --slot-h: clamp(38px, 11.5dvh, 56px);
+
+      /* MASA IZGARASI = TAŞ BOYUTU (1 Hücre = 1 Taş) */
+      --cell-w: clamp(19px, 5.1dvh, 25px);
+      --cell-h: calc(var(--cell-w) * 1.32);
+
+      /* ISTAKA TAŞ ORANI (Dikey Dikdörtgen 0.78) */
+      --slot-h: clamp(38px, 11.4dvh, 55px);
       --rack-w: min(92vw, calc(16 * var(--slot-h) * 0.78 + 26px));
     }
 
@@ -70,6 +76,32 @@
       pointer-events: none;
     }
 
+    /* DİKEY EKRAN UYARISI (YATAY ZORUNLU) */
+    .rotate-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, #154566 0%, #071b29 100%);
+      z-index: 99999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+      padding: 24px;
+    }
+    .rotate-icon {
+      font-size: 48px;
+      animation: rotateHint 1.8s ease-in-out infinite;
+    }
+    @keyframes rotateHint {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-90deg); }
+    }
+    @media (orientation: portrait) {
+      .rotate-overlay { display: flex; }
+    }
+
     /* MODALLER */
     .modal-overlay {
       position: fixed;
@@ -86,21 +118,21 @@
       background: linear-gradient(180deg, #173d57 0%, #0d2536 100%);
       border: 2px solid #4fa3d1;
       border-radius: 14px;
-      padding: 18px 22px;
+      padding: 16px 22px;
       width: 420px;
       max-width: 90vw;
-      max-height: 88dvh;
+      max-height: 90dvh;
       overflow-y: auto;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
       text-align: center;
     }
 
     .modal-box h2 { color: #ffd54f; margin-bottom: 10px; font-size: 18px; }
-    .form-group { margin: 8px 0; text-align: left; }
-    .form-group label { display: block; font-size: 12px; color: #b3e5fc; margin-bottom: 4px; }
+    .form-group { margin: 7px 0; text-align: left; }
+    .form-group label { display: block; font-size: 12px; color: #b3e5fc; margin-bottom: 3px; }
     .form-group select {
       width: 100%;
-      padding: 8px 12px;
+      padding: 7px 10px;
       border-radius: 8px;
       border: 1px solid #4fa3d1;
       background: #091a26;
@@ -121,7 +153,7 @@
     /* TOAST & BANNER */
     .toast {
       position: fixed;
-      top: 34px;
+      top: 32px;
       left: 50%;
       transform: translateX(-50%) translateY(-8px);
       background: rgba(10, 24, 36, 0.96);
@@ -203,7 +235,7 @@
       position: absolute;
       top: 28px;
       right: 0;
-      width: 200px;
+      width: 205px;
       background: linear-gradient(180deg, #163952 0%, #0b202e 100%);
       border: 1px solid #4fa3d1;
       border-radius: 10px;
@@ -269,12 +301,13 @@
     .plate-score { background: rgba(0, 0, 0, 0.5); padding: 1px 4px; border-radius: 3px; color: #ffd54f; font-size: 9px; }
     .bot-tile-count { font-size: 9px; color: #90caf9; }
 
-    /* ORTA ALAN: 3 SÜTUNLU ÇAKIŞMASIZ GRID */
+    /* ORTA ALAN: 3 SÜTUNLU ÇAKIŞMASIZ & KİLİTLİ YÜKSEKLİKLİ GRID */
     .arena-wrapper {
       flex: 1;
       min-height: 0;
+      overflow: hidden;
       display: grid;
-      grid-template-columns: 60px 1fr 60px;
+      grid-template-columns: 56px 1fr 56px;
       align-items: stretch;
       gap: 6px;
       padding: 2px 0;
@@ -285,6 +318,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
+      min-height: 0;
       padding: 2px 0;
     }
 
@@ -312,6 +346,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
     .corner-discard.can-take { border: 2px solid #ffd54f; box-shadow: 0 0 10px rgba(255, 213, 79, 0.6); cursor: pointer; }
     .corner-discard.drop-hover, .corner-discard.target-hint { border: 2px solid #ff5252; background: rgba(255, 82, 82, 0.28); cursor: pointer; }
@@ -321,28 +356,34 @@
       100% { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0); transform: scale(1); }
     }
 
-    /* ORTA PER TAHTASI */
+    /* ORTA PER TAHTASI: 1 HÜCRE = 1 TAŞ + 2 SÜTUNLU ÇİFTLER PANELİ */
     .grid-board-container {
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       height: 100%;
+      min-height: 0;
+      overflow: hidden;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1fr 48px 92px;
+      grid-template-columns: 1fr 1fr 48px calc(4 * var(--cell-w) + 18px);
       gap: 4px;
     }
 
     .grid-panel {
+      height: 100%;
+      min-height: 0;
       background-color: var(--board-navy);
       background-image:
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 18px 18px;
+      background-size: var(--cell-w) var(--cell-h);
+      background-position: 4px 4px;
       border: 1px solid rgba(110, 180, 220, 0.24);
       border-radius: 4px;
       box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.65);
       position: relative;
       overflow-y: auto;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       padding: 4px;
     }
@@ -352,7 +393,13 @@
       flex-wrap: wrap;
       align-content: flex-start;
       align-items: flex-start;
-      gap: 4px;
+      gap: 0 var(--cell-w);
+      row-gap: 0;
+    }
+
+    /* Çiftler panelinde 2 çift yan yana tam sığsın, taşma olmasın */
+    .pairs-panel {
+      gap: 0 4px;
     }
 
     .main-melds-panel::before {
@@ -383,7 +430,7 @@
       pointer-events: none;
     }
 
-    .center-strip { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px; }
+    .center-strip { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px; min-height: 0; }
     .mode-tags { display: flex; flex-direction: column; gap: 2px; width: 100%; }
     .mode-tag {
       background: rgba(11, 29, 43, 0.92);
@@ -414,31 +461,32 @@
       cursor: pointer;
     }
 
+    /* Per grupları sıfır dolguyla tam ızgara karesine oturur */
     .meld-group {
       display: inline-flex;
       width: fit-content;
-      gap: 1px;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 1.5px;
-      border-radius: 3px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      height: var(--cell-h);
+      gap: 0;
+      padding: 0;
+      border-radius: 2px;
+      outline: 1px solid rgba(255, 255, 255, 0.14);
       z-index: 2;
       cursor: pointer;
     }
-    .meld-group.new-meld-anim { animation: meldSlamIn 0.35s ease backwards; border-color: #ffd54f; }
+    .meld-group.new-meld-anim { animation: meldSlamIn 0.35s ease backwards; outline-color: #ffd54f; }
     .meld-group.layoff-flash { animation: layoffPulse 0.5s ease; }
-    .meld-group.drop-hover, .meld-group.target-hint:hover { border-color: #76ff03; background: rgba(118, 255, 3, 0.22); }
+    .meld-group.drop-hover, .meld-group.target-hint:hover { outline: 1.5px solid #76ff03; background: rgba(118, 255, 3, 0.22); }
 
     @keyframes meldSlamIn {
-      0% { opacity: 0; transform: scale(1.35) translateY(-10px); }
+      0% { opacity: 0; transform: scale(1.3) translateY(-10px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
     @keyframes layoffPulse {
-      0% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.9); border-color: #00e676; }
+      0% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.9); outline-color: #00e676; }
       100% { box-shadow: none; }
     }
 
-    /* TAŞLAR (GERÇEK DİKEY DİKDÖRTGEN ORAN) */
+    /* TAŞLAR */
     .tile {
       width: 100%;
       height: 100%;
@@ -461,9 +509,16 @@
     .tile.is-selected { transform: translateY(-4px) scale(1.03) !important; outline: 2px solid #00e5ff; z-index: 25 !important; }
     .tile.is-dragging { position: fixed !important; z-index: 9999 !important; pointer-events: none !important; transform: scale(1.08) !important; transition: none !important; }
 
-    .tile.small { width: 22px; height: 30px; border-bottom-width: 2px; border-radius: 2.5px; padding: 1.5px 1px 2px; }
-    .tile.small .tile-num { font-size: 11.5px; }
-    .tile.small .tile-dot { width: 4px; height: 4px; }
+    /* Masadaki taş tam 1 grid karesine eşit */
+    .tile.small {
+      width: var(--cell-w);
+      height: var(--cell-h);
+      border-bottom-width: 2px;
+      border-radius: 2.5px;
+      padding: 1.5px 0 2px;
+    }
+    .tile.small .tile-num { font-size: calc(var(--cell-w) * 0.56); letter-spacing: -0.5px; }
+    .tile.small .tile-dot { width: calc(var(--cell-w) * 0.18); height: calc(var(--cell-w) * 0.18); }
 
     .tile.medium { width: 30px; height: 40px; border-bottom-width: 2.5px; padding: 2px 1px 3px; }
     .tile.medium .tile-num { font-size: 15px; }
@@ -498,7 +553,7 @@
 
     .tile.is-flipped-okey { background: linear-gradient(180deg, #f7f3e8 0%, #e3dcc8 100%); border-color: #d4a62a; }
     .tile.is-flipped-okey .tile-num, .tile.is-flipped-okey .tile-dot { visibility: hidden; }
-    .tile.is-flipped-okey::before { content: '★'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: rgba(212, 166, 42, 0.65); }
+    .tile.is-flipped-okey::before { content: '★'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: rgba(212, 166, 42, 0.65); }
 
     .tile.is-fake .tile-num { font-size: clamp(13px, 3.6dvh, 17px); color: #6a1b9a; }
     .tile.is-facedown { background: linear-gradient(180deg, #ffffff 0%, #e8e2d2 100%); border-color: #b5ad9c; }
@@ -613,21 +668,22 @@
       position: relative;
     }
     .rack-slot.drop-hover { background: rgba(255, 245, 157, 0.35) !important; outline: 2px solid #ff6f00; }
-
-    @media (orientation: portrait) {
-      .arena-wrapper { grid-template-columns: 44px 1fr 44px; gap: 4px; }
-      .grid-board-container { grid-template-columns: 1fr 44px 66px; }
-      .right-melds-panel { display: none; }
-      .rack-header-strip, .plus-wooden-rack { width: 96vw; }
-    }
   </style>
 </head>
 <body>
+
+  <!-- DİKEY EKRAN UYARISI -->
+  <div class="rotate-overlay">
+    <div class="rotate-icon">📱</div>
+    <h2 style="color:#ffd54f;font-size:20px;">Lütfen Telefonu Yatay Çevirin</h2>
+    <p style="color:#b3e5fc;font-size:13px;max-width:260px;">Muco 101 Okey yatay (landscape) ekran için tasarlanmıştır.</p>
+  </div>
 
   <!-- KURULUM MODALI -->
   <div class="modal-overlay" id="setupModal">
     <div class="modal-box">
       <h2>MUCO 101 OKEY</h2>
+      <button class="q-btn amber" id="resumeSavedBtn" style="display:none;width:100%;height:36px;font-size:13px;margin-bottom:10px;" onclick="resumeSavedGame()">▶ Kaldığın Yerden Devam Et</button>
       <div class="form-group">
         <label>Oyun Modu</label>
         <select id="gameModeSelect">
@@ -650,7 +706,7 @@
           <option value="5" selected>5 El</option>
         </select>
       </div>
-      <button class="q-btn green" style="width:100%;height:34px;font-size:13px;margin-top:8px;" onclick="startGame()">Oyuna Başla</button>
+      <button class="q-btn green" style="width:100%;height:34px;font-size:13px;margin-top:8px;" onclick="startGame()">Yeni Oyun Başlat</button>
     </div>
   </div>
 
@@ -792,6 +848,8 @@
   </div>
 
   <script>
+    const SAVE_KEY = 'muco_okey101_save_v1';
+
     class SoundFX {
       static ctx = null;
       static enabled = true;
@@ -815,11 +873,64 @@
       static update(fn) { const d = this.load(); fn(d); try { localStorage.setItem(this.key, JSON.stringify(d)); } catch (e) {} }
     }
 
+    function saveGameLocal() {
+      if (gameState.phase === 'ROUND_END' && gameState.round >= gameConfig.totalRounds) {
+        clearSavedGame();
+        return;
+      }
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify({
+          gameConfig,
+          gameState,
+          rackSlots,
+          savedAt: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function clearSavedGame() {
+      try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+    }
+
+    function checkSavedGameOnLoad() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.gameState && parsed.gameState.players && parsed.rackSlots) {
+          const btn = document.getElementById('resumeSavedBtn');
+          btn.style.display = 'inline-flex';
+          btn.innerText = `▶ Kaldığın Yerden Devam Et (El ${parsed.gameState.round}/${parsed.gameConfig.totalRounds})`;
+        }
+      } catch (e) {}
+    }
+
+    function resumeSavedGame() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        gameConfig = parsed.gameConfig;
+        gameState = parsed.gameState;
+        rackSlots = parsed.rackSlots;
+        selectedSlotIndex = null;
+        SoundFX.init();
+        document.getElementById('setupModal').style.display = 'none';
+        renderAll();
+        showToast('Kaldığın yerden devam ediyorsun!');
+        if (gameState.phase !== 'ROUND_END' && gameState.currentPlayer !== 0) {
+          setTimeout(() => runBotTurn(gameState.currentPlayer), 700);
+        }
+      } catch (e) {
+        showToast('Kayıt yüklenemedi, yeni oyun başlat.');
+      }
+    }
+
     function toggleGameMenu(e) { e.stopPropagation(); document.getElementById('gameDropdownMenu').classList.toggle('open'); }
     window.addEventListener('click', () => document.getElementById('gameDropdownMenu')?.classList.remove('open'));
     function toggleFullscreenMode() { document.getElementById('gameDropdownMenu').classList.remove('open'); try { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); } catch (e) {} }
     function toggleSound() { SoundFX.enabled = !SoundFX.enabled; document.getElementById('soundToggleBtn').innerText = SoundFX.enabled ? '🔊 Ses: Açık' : '🔇 Ses: Kapalı'; }
-    function openNewGameSetup() { document.getElementById('gameDropdownMenu').classList.remove('open'); ['roundEndModal','liveScoreModal','statsModal'].forEach(id => document.getElementById(id).style.display='none'); document.getElementById('setupModal').style.display='flex'; }
+    function openNewGameSetup() { document.getElementById('gameDropdownMenu').classList.remove('open'); ['roundEndModal','liveScoreModal','statsModal'].forEach(id => document.getElementById(id).style.display='none'); checkSavedGameOnLoad(); document.getElementById('setupModal').style.display='flex'; }
     function restartCurrentRound() { document.getElementById('gameDropdownMenu').classList.remove('open'); initRound(); }
     function closeModalOnBg(e, id) { if (e.target.id === id) document.getElementById(id).style.display = 'none'; }
 
@@ -958,7 +1069,6 @@
       }
       static canReplaceJoker(t,m,ji) {
         if (m.type==='PAIR') { const o=m.tiles[ji===0?1:0]; return !o.isOkey&&t.color===o.color&&t.value===o.value; }
-        // 3 taşlı SET (örn. 12-12-Okey) içindeki Okey alınamaz; 4. taş (3 normal + 1 okey) olduğunda alınır!
         if (m.type==='SET') {
           if (m.tiles.length < 4) return false;
           return this.canAddSet(t,{...m,tiles:m.tiles.filter((_,i)=>i!==ji)});
@@ -1013,7 +1123,7 @@
     ]};
     let rackSlots=new Array(RACK_SIZE).fill(null), selectedSlotIndex=null, newlyAddedMeldIds=new Set(), flashedMeldId=null, lastClickTracker={slotIndex:-1,timestamp:0};
 
-    // FLIP ISTAKA ANİMASYONU (SERİ DİZ, ÇİFT DİZ, YER DEĞİŞTİRME)
+    // FLIP ISTAKA ANİMASYONU
     function captureRackPositions() {
       const map = new Map();
       document.querySelectorAll('#woodenRack .tile').forEach(el => {
@@ -1082,6 +1192,7 @@
 
     function startGame(){
       SoundFX.init();
+      clearSavedGame();
       gameConfig.mode=document.getElementById('gameModeSelect').value;
       gameConfig.botDifficulty=document.getElementById('botDifficultySelect').value;
       gameConfig.totalRounds=parseInt(document.getElementById('totalRoundsSelect').value,10);
@@ -1100,7 +1211,7 @@
       gameState.someoneOpenedPairs=false;gameState.sideTakenTile=null;gameState.openedThisTurn=false;selectedSlotIndex=null;
       const start=(gameState.dealerIndex+1)%4; gameState.currentPlayer=start; gameState.phase='ACTION';
       gameState.players.forEach((p,i)=>{p.inRoundPenalty=0;p.hasOpened=false;p.openedAsPairs=false;p.discardPile=[];p.hand=deck.splice(0,i===start?22:21);});
-      gameState.drawPile=deck; syncPlayerHandToRack(gameState.players[0].hand); renderAll();
+      gameState.drawPile=deck; syncPlayerHandToRack(gameState.players[0].hand); renderAll(); saveGameLocal();
 
       const fakeStart = new Map(), rackRect = document.getElementById('woodenRack').getBoundingClientRect();
       rackSlots.forEach(t => { if (t) fakeStart.set(t.id, { left: rackRect.left + rackRect.width / 2 - 18, top: rackRect.top - 36 }); });
@@ -1120,7 +1231,7 @@
         if(selectedSlotIndex===idx){selectedSlotIndex=null;renderRack();return;}
         const oldPositions = captureRackPositions();
         [rackSlots[idx],rackSlots[selectedSlotIndex]]=[rackSlots[selectedSlotIndex],rackSlots[idx]];
-        selectedSlotIndex=null;SoundFX.playTileClick(980);renderRack();animateRackReorder(oldPositions);return;
+        selectedSlotIndex=null;SoundFX.playTileClick(980);renderRack();animateRackReorder(oldPositions);saveGameLocal();return;
       }
       if(rackSlots[idx]){selectedSlotIndex=idx;SoundFX.playTileClick(1120);renderRack();}
     }
@@ -1132,7 +1243,7 @@
         if(e.button!==0&&e.pointerType==='mouse')return; e.stopPropagation(); SoundFX.init();
         const tile=rackSlots[slotIndex], rect=el.getBoundingClientRect(), ox=e.clientX-rect.left, oy=e.clientY-rect.top;
         let drag=false, longPress=false; const sx=e.clientX, sy=e.clientY;
-        const hold=tile?.isOkey?setTimeout(()=>{if(!drag){longPress=true;tile.isFlipped=!tile.isFlipped;selectedSlotIndex=null;renderRack();}},420):null;
+        const hold=tile?.isOkey?setTimeout(()=>{if(!drag){longPress=true;tile.isFlipped=!tile.isFlipped;selectedSlotIndex=null;renderRack();saveGameLocal();}},420):null;
         const onMove=(ev)=>{
           if(!drag){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;clearTimeout(hold);if(longPress)return;drag=true;selectedSlotIndex=null;el.classList.remove('is-selected');el.classList.add('is-dragging');el.style.width=rect.width+'px';el.style.height=rect.height+'px';}
           el.style.left=(ev.clientX-ox)+'px'; el.style.top=(ev.clientY-oy)+'px';
@@ -1148,7 +1259,7 @@
           if(tgt.type==='RACK_SLOT'&&tgt.index!==slotIndex){
             const oldPositions = captureRackPositions();
             [rackSlots[tgt.index],rackSlots[slotIndex]]=[rackSlots[slotIndex],rackSlots[tgt.index]];
-            SoundFX.playTileClick(960);renderRack();animateRackReorder(oldPositions);
+            SoundFX.playTileClick(960);renderRack();animateRackReorder(oldPositions);saveGameLocal();
           }
           else if(tgt.type==='DISCARD')discardPlayerTile(slotIndex,dropRect);
           else if(tgt.type==='MELD')attemptLayoffOnMeld(slotIndex,tgt.meldId);
@@ -1171,7 +1282,7 @@
       if(!gameState.drawPile.length){endRound(null,'DRAW_EMPTY');return;}
       const tile=gameState.drawPile.pop(); gameState.players[0].hand.push(tile);
       const idx=findEmptyRackSlot(); rackSlots[idx]=tile; gameState.phase='ACTION'; gameState.openedThisTurn=false;
-      animateFlyingTile(tile,document.getElementById('drawPileBtn'),document.querySelector(`.rack-slot[data-index="${idx}"]`),()=>renderAll(),{spinDeg:-10});
+      animateFlyingTile(tile,document.getElementById('drawPileBtn'),document.querySelector(`.rack-slot[data-index="${idx}"]`),()=>{renderAll();saveGameLocal();},{spinDeg:-10});
     }
 
     function drawFromSide(){
@@ -1180,7 +1291,7 @@
       const r=document.getElementById('leftDiscardSlot').getBoundingClientRect(), tile=prev.discardPile.pop();
       gameState.players[0].hand.push(tile); const idx=findEmptyRackSlot(); rackSlots[idx]=tile; gameState.phase='ACTION'; gameState.openedThisTurn=false;
       if(!gameState.players[0].hasOpened){gameState.sideTakenTile=tile;showToast('Yandan taş aldın; açmazsan Geri Koy ile bırakabilirsin.');}
-      animateFlyingTile(tile,r,document.querySelector(`.rack-slot[data-index="${idx}"]`),()=>renderAll(),{spinDeg:12});
+      animateFlyingTile(tile,r,document.querySelector(`.rack-slot[data-index="${idx}"]`),()=>{renderAll();saveGameLocal();},{spinDeg:12});
     }
 
     function returnSideTileFree(){
@@ -1188,7 +1299,7 @@
       const t=gameState.sideTakenTile; gameState.sideTakenTile=null;
       const i=rackSlots.findIndex(x=>x&&x.id===t.id); if(i!==-1)rackSlots[i]=null;
       gameState.players[0].hand=gameState.players[0].hand.filter(x=>x.id!==t.id);
-      gameState.players[3].discardPile.push(t); gameState.phase='DRAW'; renderAll();
+      gameState.players[3].discardPile.push(t); gameState.phase='DRAW'; renderAll(); saveGameLocal();
     }
 
     function getRackGroupedMelds(){
@@ -1218,7 +1329,7 @@
       const used=new Set(melds.flatMap(m=>m.tiles.map(t=>t.id)));
       p0.hand=p0.hand.filter(t=>!used.has(t.id)); rackSlots=rackSlots.map(t=>t&&used.has(t.id)?null:t);
       newlyAddedMeldIds=new Set(melds.map(m=>m.id)); gameState.tableMelds.push(...melds);
-      SoundFX.playMeldOpen(); renderAll();
+      SoundFX.playMeldOpen(); renderAll(); saveGameLocal();
     }
 
     function playerOpenPairs(){
@@ -1236,7 +1347,7 @@
       const used=new Set(pairs.flatMap(m=>m.tiles.map(t=>t.id)));
       p0.hand=p0.hand.filter(t=>!used.has(t.id)); rackSlots=rackSlots.map(t=>t&&used.has(t.id)?null:t);
       newlyAddedMeldIds=new Set(pairs.map(m=>m.id)); gameState.tableMelds.push(...pairs);
-      SoundFX.playMeldOpen(); renderAll();
+      SoundFX.playMeldOpen(); renderAll(); saveGameLocal();
     }
 
     function attemptLayoffOnMeld(slotIndex,meldId){
@@ -1248,7 +1359,7 @@
       const act=acts[0]; flashedMeldId=meldId;
       if(act.actionType==='STEAL_OKEY'){const s=meld.tiles[act.replaceIndex];meld.tiles[act.replaceIndex]=tile;rackSlots[slotIndex]=s;p0.hand=p0.hand.filter(t=>t.id!==tile.id);p0.hand.push(s);showToast('Masadaki Okey\'i çaldın!');}
       else{rackSlots[slotIndex]=null;p0.hand=p0.hand.filter(t=>t.id!==tile.id);if(act.position==='START')meld.tiles.unshift(tile);else meld.tiles.push(tile);}
-      SoundFX.playTileClick(1100); renderAll();
+      SoundFX.playTileClick(1100); renderAll(); saveGameLocal();
     }
 
     function playerAutoLayoff(){
@@ -1256,7 +1367,7 @@
       let count=0,prog=true;
       while(prog){prog=false;for(let i=0;i<RACK_SIZE;i++){const t=rackSlots[i];if(!t)continue;const acts=OkeyLayoffEngine.getValidLayoffs(t,gameState.tableMelds,{playerOpenedAsPairs:p0.openedAsPairs,someoneOpenedPairs:gameState.someoneOpenedPairs});if(!acts.length)continue;const act=acts.find(a=>a.actionType==='STEAL_OKEY')||acts[0];const m=gameState.tableMelds.find(x=>x.id===act.meldId);if(!m)continue;flashedMeldId=m.id;if(act.actionType==='STEAL_OKEY'){const s=m.tiles[act.replaceIndex];m.tiles[act.replaceIndex]=t;rackSlots[i]=s;p0.hand=p0.hand.filter(x=>x.id!==t.id);p0.hand.push(s);}else if(p0.hand.length>1){rackSlots[i]=null;p0.hand=p0.hand.filter(x=>x.id!==t.id);if(act.position==='START')m.tiles.unshift(t);else m.tiles.push(t);}else continue;count++;prog=true;break;}}
       if(!count){showToast('İşlenecek taş yok.');return;}
-      SoundFX.playMeldOpen(); renderAll();
+      SoundFX.playMeldOpen(); renderAll(); saveGameLocal();
     }
 
     function discardPlayerTile(slotIndex,customRect=null){
@@ -1272,7 +1383,14 @@
       },{spinDeg:16,isDiscard:true,targetPlayerIdx:0});
     }
 
-    function advanceTurn(){gameState.currentPlayer=(gameState.currentPlayer+1)%4;gameState.phase='DRAW';gameState.openedThisTurn=false;renderAll();if(gameState.currentPlayer!==0)setTimeout(()=>runBotTurn(gameState.currentPlayer),750);}
+    function advanceTurn(){
+      gameState.currentPlayer=(gameState.currentPlayer+1)%4;
+      gameState.phase='DRAW';
+      gameState.openedThisTurn=false;
+      renderAll();
+      saveGameLocal();
+      if(gameState.currentPlayer!==0)setTimeout(()=>runBotTurn(gameState.currentPlayer),750);
+    }
 
     /* BOT TURU */
     function runBotTurn(botIdx){
@@ -1367,7 +1485,6 @@
           rs = 202 * mult;
         } else {
           const handSum = p.hand.reduce((s,t)=>s+(t.isOkey?101:t.value),0);
-          // Çift açan oyuncuya elinin 2 katı ceza
           const pairPenaltyMult = p.openedAsPairs ? 2 : 1;
           rs = handSum * mult * pairPenaltyMult;
         }
@@ -1377,8 +1494,17 @@
       });
       document.getElementById('roundEndSubtitle').innerText=desc;
       const btn=document.getElementById('nextRoundBtn');
-      if(gameState.round>=gameConfig.totalRounds){const ch=[...gameState.players].sort((a,b)=>a.totalScore-b.totalScore)[0];CareerStats.update(s=>{s.gamesPlayed++;if(ch.id===0)s.gamesWon++;});btn.innerText='Yeni Oyun';btn.onclick=()=>{document.getElementById('roundEndModal').style.display='none';document.getElementById('setupModal').style.display='flex';};}
-      else{btn.innerText='Sonraki El';btn.onclick=nextRound;}
+      if(gameState.round>=gameConfig.totalRounds){
+        clearSavedGame();
+        const ch=[...gameState.players].sort((a,b)=>a.totalScore-b.totalScore)[0];
+        CareerStats.update(s=>{s.gamesPlayed++;if(ch.id===0)s.gamesWon++;});
+        btn.innerText='Yeni Oyun';
+        btn.onclick=()=>{document.getElementById('roundEndModal').style.display='none';document.getElementById('resumeSavedBtn').style.display='none';document.getElementById('setupModal').style.display='flex';};
+      } else {
+        saveGameLocal();
+        btn.innerText='Sonraki El';
+        btn.onclick=nextRound;
+      }
       document.getElementById('roundEndModal').style.display='flex';
     }
     function nextRound(){document.getElementById('roundEndModal').style.display='none';gameState.round++;gameState.dealerIndex=(gameState.dealerIndex+1)%4;initRound();}
@@ -1416,7 +1542,6 @@
       if(tile.id)el.dataset.tileId=tile.id;
       if(tile.isFaceDown){el.className=`tile is-facedown ${sz}`;el.innerHTML='<div class="tile-num">0</div><div class="tile-dot"></div>';return el;}
       const side=gameState.sideTakenTile?.id===tile.id?'side-tile-free':'', sel=slotIndex!==null&&selectedSlotIndex===slotIndex?'is-selected':'';
-      // Masadaki (size==='small') Okey her zaman ters çevrili gelir
       const flip=tile.isOkey&&((slotIndex!==null&&tile.isFlipped)||(slotIndex===null&&size==='small'))?'is-flipped-okey':'';
       const ok=!flip&&tile.isOkey?'is-okey':'';
       const hint=slotIndex!==null&&!tile.isOkey&&gameState.tableMelds.length&&OkeyLayoffEngine.isTilePlayableOnTable(tile,gameState.tableMelds)?'is-playable-hint':'';
@@ -1451,6 +1576,7 @@
       let b=RACK_SIZE-1;for(let i=sol.leftover.length-1;i>=0;i--){while(b>=0&&rackSlots[b])b--;if(b>=0)rackSlots[b--]=sol.leftover[i];}
       renderRack();
       animateRackReorder(oldPositions);
+      saveGameLocal();
     }
 
     function autoSortPairs(){
@@ -1462,6 +1588,7 @@
       let b=RACK_SIZE-1;for(let i=left.length-1;i>=0;i--){while(b>=0&&rackSlots[b])b--;if(b>=0)rackSlots[b--]=left[i];}
       renderRack();
       animateRackReorder(oldPositions);
+      saveGameLocal();
     }
 
     function isSet(t){const n=t.filter(x=>!x.isOkey);return n.length&&t.length>=3&&t.length<=4&&n.every(x=>x.value===n[0].value)&&new Set(n.map(x=>x.color)).size===n.length;}
@@ -1479,6 +1606,9 @@
       const fi=t.findIndex(x=>!x.isOkey), bv=t[fi].value;
       return t.reduce((s,_,i)=>s+(bv+(i-fi)),0);
     }
+
+    // Açılışta kayıtlı oyun varsa "Kaldığın Yerden Devam Et" butonunu göster
+    checkSavedGameOnLoad();
   </script>
 </body>
 </html>
