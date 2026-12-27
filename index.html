@@ -22,6 +22,8 @@
       --c-black: #15171a;
       --c-blue: #0e6ec9;
       --c-yellow: #dca000;
+      --slot-h: clamp(38px, 11.5dvh, 56px);
+      --rack-w: min(92vw, calc(16 * var(--slot-h) * 0.78 + 26px));
     }
 
     * {
@@ -52,9 +54,9 @@
       position: relative;
       padding:
         max(2px, env(safe-area-inset-top, 0px))
-        max(12px, env(safe-area-inset-right, 0px))
+        max(10px, env(safe-area-inset-right, 0px))
         max(2px, env(safe-area-inset-bottom, 0px))
-        max(12px, env(safe-area-inset-left, 0px));
+        max(10px, env(safe-area-inset-left, 0px));
     }
 
     body::before {
@@ -119,7 +121,7 @@
     /* TOAST & BANNER */
     .toast {
       position: fixed;
-      top: 36px;
+      top: 34px;
       left: 50%;
       transform: translateX(-50%) translateY(-8px);
       background: rgba(10, 24, 36, 0.96);
@@ -162,7 +164,7 @@
 
     /* ÜST HUD */
     .top-hud {
-      height: 30px;
+      height: 28px;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
@@ -199,7 +201,7 @@
 
     .dropdown-menu {
       position: absolute;
-      top: 30px;
+      top: 28px;
       right: 0;
       width: 200px;
       background: linear-gradient(180deg, #163952 0%, #0b202e 100%);
@@ -261,24 +263,21 @@
       gap: 6px;
       font-size: 10px;
       font-weight: 700;
-      min-width: 96px;
+      min-width: 92px;
       white-space: nowrap;
     }
     .plate-score { background: rgba(0, 0, 0, 0.5); padding: 1px 4px; border-radius: 3px; color: #ffd54f; font-size: 9px; }
     .bot-tile-count { font-size: 9px; color: #90caf9; }
 
-    /* =========================================================================
-       ORTA ALAN: 3 SÜTUNLU GERÇEK GRID (ÇAKIŞMA SIFIR!)
-       [Sol Oyuncu + Sol Köşe Taşları] | [Orta Per Tahtası] | [Sağ Oyuncu + Sağ Köşe Taşları]
-       ========================================================================= */
+    /* ORTA ALAN: 3 SÜTUNLU ÇAKIŞMASIZ GRID */
     .arena-wrapper {
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: 76px 1fr 76px;
+      grid-template-columns: 60px 1fr 60px;
       align-items: stretch;
-      gap: 8px;
-      padding: 3px 0;
+      gap: 6px;
+      padding: 2px 0;
     }
 
     .side-column {
@@ -296,15 +295,14 @@
       background: linear-gradient(180deg, #1d2c38 0%, #0e171f 100%);
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 5px;
-      width: 26px;
+      width: 24px;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
     }
     .side-plate.active-turn { border-color: #76ff03; box-shadow: 0 0 10px rgba(118, 255, 3, 0.6); }
-    .side-plate .plate-avatar { width: 24px; height: 22px; border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.15); font-size: 10px; }
-    .side-plate .vertical-name { writing-mode: vertical-rl; padding: 5px 1px; font-size: 9px; font-weight: 700; max-height: 92px; }
-    .side-plate .side-score { background: rgba(0, 0, 0, 0.65); width: 100%; text-align: center; font-size: 8.5px; font-weight: 800; color: #ffd54f; padding: 1.5px 0; }
+    .side-plate .plate-avatar { width: 22px; height: 20px; border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.15); font-size: 10px; }
+    .side-plate .vertical-name { writing-mode: vertical-rl; padding: 4px 1px; font-size: 8.5px; font-weight: 700; max-height: 82px; }
+    .side-plate .side-score { background: rgba(0, 0, 0, 0.65); width: 100%; text-align: center; font-size: 8px; font-weight: 800; color: #ffd54f; padding: 1.5px 0; }
 
-    /* 4 KÖŞE ATIK YUVALARI (ARTIK KENDİ SÜTUNUNDA, TAHTAYA BİNMEZ) */
     .corner-discard {
       width: 30px;
       height: 40px;
@@ -317,15 +315,20 @@
     }
     .corner-discard.can-take { border: 2px solid #ffd54f; box-shadow: 0 0 10px rgba(255, 213, 79, 0.6); cursor: pointer; }
     .corner-discard.drop-hover, .corner-discard.target-hint { border: 2px solid #ff5252; background: rgba(255, 82, 82, 0.28); cursor: pointer; }
+    .corner-discard.impact-anim { animation: discardImpact 0.35s ease-out; }
+    @keyframes discardImpact {
+      0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.8); transform: scale(1.12); }
+      100% { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0); transform: scale(1); }
+    }
 
-    /* ORTA PER TAHTASI (İKİ BÖLMELİ + ORTA ŞERİT + SAĞ ÇİFTLER) */
+    /* ORTA PER TAHTASI */
     .grid-board-container {
       width: 100%;
       max-width: 720px;
       height: 100%;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1fr 50px 92px;
+      grid-template-columns: 1fr 1fr 48px 92px;
       gap: 4px;
     }
 
@@ -421,9 +424,7 @@
       100% { box-shadow: none; }
     }
 
-    /* =========================================================================
-       TAŞLAR: GERÇEK DİKEY DİKDÖRTGEN 101 OKEY ORANI
-       ========================================================================= */
+    /* TAŞLAR (GERÇEK DİKEY DİKDÖRTGEN ORAN) */
     .tile {
       width: 100%;
       height: 100%;
@@ -456,15 +457,15 @@
 
     .tile-num {
       font-family: 'Arial Black', 'Segoe UI Black', Impact, sans-serif;
-      font-size: 19px;
+      font-size: clamp(14px, 4.3dvh, 21px);
       font-weight: 900;
       line-height: 1;
       letter-spacing: -0.8px;
       margin-top: 1px;
     }
     .tile-dot {
-      width: 7px;
-      height: 7px;
+      width: clamp(5px, 1.5dvh, 8px);
+      height: clamp(5px, 1.5dvh, 8px);
       border-radius: 50%;
       background: #dedad0;
       box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
@@ -485,16 +486,14 @@
     .tile.is-flipped-okey .tile-num, .tile.is-flipped-okey .tile-dot { visibility: hidden; }
     .tile.is-flipped-okey::before { content: '★'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; color: rgba(212, 166, 42, 0.6); }
 
-    .tile.is-fake .tile-num { font-size: 15px; color: #6a1b9a; }
+    .tile.is-fake .tile-num { font-size: clamp(13px, 3.6dvh, 17px); color: #6a1b9a; }
     .tile.is-facedown { background: linear-gradient(180deg, #ffffff 0%, #e8e2d2 100%); border-color: #b5ad9c; }
     .tile.is-facedown .tile-num, .tile.is-facedown .tile-dot { visibility: hidden; }
     .tile.side-tile-free { outline: 2px solid #29b6f6; }
 
     .flying-tile { position: fixed; z-index: 9500; pointer-events: none; transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* =========================================================================
-       ALT BAR & ORTALANMIŞ GERÇEK 101 PLUS ISTAKASI (GRİ METAL YAN KAPAKLI)
-       ========================================================================= */
+    /* ALT BAR & DİKEY ORANLI ISTAKA */
     .bottom-rack-section {
       display: flex;
       flex-direction: column;
@@ -505,12 +504,12 @@
     }
 
     .rack-header-strip {
-      width: min(76vw, 660px);
+      width: var(--rack-w);
       height: 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
     }
 
     .rack-header-left, .rack-header-right { display: flex; align-items: center; gap: 4px; }
@@ -549,9 +548,8 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Referanstaki gibi ortalanmış, gri metal yan kapaklı, dikey dikdörtgen taşlı ıstaka */
     .plus-wooden-rack {
-      width: min(76vw, 660px);
+      width: var(--rack-w);
       background:
         repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 2px, transparent 2px, transparent 10px),
         linear-gradient(180deg, var(--rack-gold-light) 0%, var(--rack-gold-mid) 54%, var(--rack-gold-dark) 100%);
@@ -560,7 +558,7 @@
       border-right: 10px solid #c9c7c0;
       border-bottom: 5px solid #613602;
       border-radius: 5px;
-      padding: 3px 4px 4px;
+      padding: 3px 3px 4px;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.4);
       display: flex;
       flex-direction: column;
@@ -575,7 +573,7 @@
       top: 50%;
       transform: translateY(-50%);
       font-size: 10px;
-      line-height: 44px;
+      line-height: 40px;
       color: #4a4a4a;
     }
     .plus-wooden-rack::before { left: -7px; }
@@ -593,7 +591,7 @@
     }
 
     .rack-slot {
-      height: 52px;
+      height: var(--slot-h);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -602,20 +600,11 @@
     }
     .rack-slot.drop-hover { background: rgba(255, 245, 157, 0.35) !important; outline: 2px solid #ff6f00; }
 
-    /* YATAY TELEFON (iPhone 17 Pro Max dahil ~430px yükseklik) İNCE AYARI */
-    @media (max-height: 480px) and (orientation: landscape) {
-      .rack-slot { height: 48px; }
-      .tile-num { font-size: 18px; }
-      .tile-dot { width: 6.5px; height: 6.5px; }
-    }
-
     @media (orientation: portrait) {
       .arena-wrapper { grid-template-columns: 44px 1fr 44px; gap: 4px; }
       .grid-board-container { grid-template-columns: 1fr 44px 66px; }
       .right-melds-panel { display: none; }
       .rack-header-strip, .plus-wooden-rack { width: 96vw; }
-      .rack-slot { height: 40px; }
-      .tile-num { font-size: 14px; }
     }
   </style>
 </head>
@@ -718,9 +707,8 @@
     </div>
   </div>
 
-  <!-- ORTA MASA (3 SÜTUNLU ÇAKIŞMASIZ GRID) -->
+  <!-- ORTA MASA -->
   <div class="arena-wrapper">
-    <!-- SOL SÜTUN -->
     <div class="side-column">
       <div class="corner-discard" id="topLeftDiscardSlot"></div>
       <div class="side-plate" id="plate3">
@@ -731,7 +719,6 @@
       <div class="corner-discard" id="leftDiscardSlot" onclick="drawFromSide()"></div>
     </div>
 
-    <!-- ORTA PER TAHTASI -->
     <div class="grid-board-container">
       <div class="grid-panel main-melds-panel" id="mainMeldsArea"></div>
       <div class="grid-panel right-melds-panel" id="rightMeldsArea"></div>
@@ -750,7 +737,6 @@
       <div class="grid-panel pairs-panel" id="pairsMeldsArea"></div>
     </div>
 
-    <!-- SAĞ SÜTUN -->
     <div class="side-column">
       <div class="corner-discard" id="topRightDiscardSlot"></div>
       <div class="side-plate" id="plate1">
@@ -1006,19 +992,63 @@
     ]};
     let rackSlots=new Array(RACK_SIZE).fill(null), selectedSlotIndex=null, newlyAddedMeldIds=new Set(), flashedMeldId=null, lastClickTracker={slotIndex:-1,timestamp:0};
 
+    // FLIP ISTAKA ANİMASYONU (GERİ EKLENDİ)
+    function captureRackPositions() {
+      const map = new Map();
+      document.querySelectorAll('#woodenRack .tile').forEach(el => {
+        if (el.dataset.tileId) map.set(Number(el.dataset.tileId), el.getBoundingClientRect());
+      });
+      return map;
+    }
+
+    function animateRackReorder(oldPositions) {
+      if (!oldPositions || !oldPositions.size) return;
+      let soundStep = 0;
+      document.querySelectorAll('#woodenRack .tile').forEach(el => {
+        const oldRect = oldPositions.get(Number(el.dataset.tileId));
+        if (!oldRect) return;
+        const newRect = el.getBoundingClientRect();
+        const dx = oldRect.left - newRect.left;
+        const dy = oldRect.top - newRect.top;
+        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+          el.style.transition = 'none';
+          el.style.transform = `translate(${dx}px, ${dy}px) scale(1.03)`;
+          el.style.zIndex = '30';
+          if (soundStep < 5) {
+            const p = 900 + soundStep * 55;
+            setTimeout(() => SoundFX.playTileClick(p), soundStep * 35);
+            soundStep++;
+          }
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            el.style.transition = 'transform 0.34s cubic-bezier(0.2, 0.95, 0.3, 1.04)';
+            el.style.transform = '';
+            setTimeout(() => { el.style.transition = ''; el.style.zIndex = ''; }, 350);
+          }));
+        }
+      });
+    }
+
     function getPlayerDiscardSlotEl(i){return [document.getElementById('rightDiscardSlot'),document.getElementById('topRightDiscardSlot'),document.getElementById('topLeftDiscardSlot'),document.getElementById('leftDiscardSlot')][i]||null;}
     function getPlayerTargetRect(i){const p=document.getElementById(`plate${i}`);if(!p)return null;const a=p.querySelector('.plate-avatar');return a?a.getBoundingClientRect():p.getBoundingClientRect();}
 
     function animateFlyingTile(tile,fromSrc,toTgt,onDone,opts={}){
       if(!fromSrc||!toTgt){onDone?.();return;}
-      const {spinDeg=12,isDiscard=false}=opts;
+      const {spinDeg=12,isDiscard=false,targetPlayerIdx=null}=opts;
       const r1=typeof fromSrc.getBoundingClientRect==='function'?fromSrc.getBoundingClientRect():fromSrc;
       const r2=typeof toTgt.getBoundingClientRect==='function'?toTgt.getBoundingClientRect():toTgt;
       const ghost=buildTileNode(tile.isFaceDown?tile:{...tile,isFlipped:false},'medium');
       ghost.classList.add('flying-tile'); ghost.style.left=(r1.left+(r1.width-30)/2)+'px'; ghost.style.top=(r1.top+(r1.height-40)/2)+'px';
       document.body.appendChild(ghost); void ghost.offsetWidth;
       requestAnimationFrame(()=>{ghost.style.transform=`translate(${(r2.left+r2.width/2)-(r1.left+r1.width/2)}px,${(r2.top+r2.height/2)-(r1.top+r1.height/2)}px) rotate(${spinDeg}deg) scale(1.05)`;});
-      setTimeout(()=>{ghost.remove();SoundFX.playTileClick(isDiscard?820:940);onDone?.();},340);
+      setTimeout(()=>{
+        ghost.remove();
+        SoundFX.playTileClick(isDiscard?820:940);
+        if (isDiscard && targetPlayerIdx !== null) {
+          const slotEl = getPlayerDiscardSlotEl(targetPlayerIdx);
+          if (slotEl) { slotEl.classList.remove('impact-anim'); void slotEl.offsetWidth; slotEl.classList.add('impact-anim'); }
+        }
+        onDone?.();
+      },340);
     }
 
     function triggerOpenMeldsAnimation(fromSrc,melds,text){
@@ -1050,6 +1080,11 @@
       const start=(gameState.dealerIndex+1)%4; gameState.currentPlayer=start; gameState.phase='ACTION';
       gameState.players.forEach((p,i)=>{p.inRoundPenalty=0;p.hasOpened=false;p.openedAsPairs=false;p.discardPile=[];p.hand=deck.splice(0,i===start?22:21);});
       gameState.drawPile=deck; syncPlayerHandToRack(gameState.players[0].hand); renderAll();
+
+      const fakeStart = new Map(), rackRect = document.getElementById('woodenRack').getBoundingClientRect();
+      rackSlots.forEach(t => { if (t) fakeStart.set(t.id, { left: rackRect.left + rackRect.width / 2 - 18, top: rackRect.top - 36 }); });
+      animateRackReorder(fakeStart);
+
       if(gameState.currentPlayer!==0)setTimeout(()=>runBotTurn(gameState.currentPlayer),850);
     }
 
@@ -1062,8 +1097,9 @@
       lastClickTracker={slotIndex:idx,timestamp:now};
       if(selectedSlotIndex!==null){
         if(selectedSlotIndex===idx){selectedSlotIndex=null;renderRack();return;}
+        const oldPositions = captureRackPositions();
         [rackSlots[idx],rackSlots[selectedSlotIndex]]=[rackSlots[selectedSlotIndex],rackSlots[idx]];
-        selectedSlotIndex=null;SoundFX.playTileClick(980);renderRack();return;
+        selectedSlotIndex=null;SoundFX.playTileClick(980);renderRack();animateRackReorder(oldPositions);return;
       }
       if(rackSlots[idx]){selectedSlotIndex=idx;SoundFX.playTileClick(1120);renderRack();}
     }
@@ -1088,7 +1124,11 @@
           if(longPress)return; if(!drag){handleSlotClick(slotIndex);return;}
           const dropRect=el.getBoundingClientRect(); el.className=el.className.replace('is-dragging',''); el.style.cssText='';
           const tgt=getDropTargetAt(ev.clientX,ev.clientY); if(!tgt)return;
-          if(tgt.type==='RACK_SLOT'&&tgt.index!==slotIndex){[rackSlots[tgt.index],rackSlots[slotIndex]]=[rackSlots[slotIndex],rackSlots[tgt.index]];SoundFX.playTileClick(960);renderRack();}
+          if(tgt.type==='RACK_SLOT'&&tgt.index!==slotIndex){
+            const oldPositions = captureRackPositions();
+            [rackSlots[tgt.index],rackSlots[slotIndex]]=[rackSlots[slotIndex],rackSlots[tgt.index]];
+            SoundFX.playTileClick(960);renderRack();animateRackReorder(oldPositions);
+          }
           else if(tgt.type==='DISCARD')discardPlayerTile(slotIndex,dropRect);
           else if(tgt.type==='MELD')attemptLayoffOnMeld(slotIndex,tgt.meldId);
         };
@@ -1206,7 +1246,7 @@
         if(!p0.hand.length){p0.discardPile.push(tile);renderAll();endRound(p0,'NORMAL_WIN',tile);return;}
         if(OkeyLayoffEngine.isTilePlayableOnTable(tile,gameState.tableMelds)){p0.inRoundPenalty+=101;CareerStats.update(s=>s.penaltiesTaken++);showToast('İşlek taş attın! (+101)');}
         p0.discardPile.push(tile); advanceTurn();
-      },{spinDeg:16,isDiscard:true});
+      },{spinDeg:16,isDiscard:true,targetPlayerIdx:0});
     }
 
     function advanceTurn(){gameState.currentPlayer=(gameState.currentPlayer+1)%4;gameState.phase='DRAW';gameState.openedThisTurn=false;renderAll();if(gameState.currentPlayer!==0)setTimeout(()=>runBotTurn(gameState.currentPlayer),750);}
@@ -1231,7 +1271,7 @@
             if(!bot.hand.length){bot.discardPile.push(d);gameState.openedThisTurn=openedNow;renderAll();endRound(bot,'NORMAL_WIN',d);return;}
             if(OkeyLayoffEngine.isTilePlayableOnTable(d,gameState.tableMelds)){bot.inRoundPenalty+=101;showToast(`${bot.name} işlek attı (+101)`);}
             bot.discardPile.push(d);advanceTurn();
-          },{spinDeg:-14,isDiscard:true});
+          },{spinDeg:-14,isDiscard:true,targetPlayerIdx:botIdx});
         },420);
       };
       if(gameState.phase==='DRAW'){
@@ -1306,19 +1346,25 @@
     }
 
     function autoSortRuns(){
+      const oldPositions = captureRackPositions();
+      selectedSlotIndex = null;
       const sol=OkeyHandSolver.solve(rackSlots.filter(Boolean),{preserveOkeyIfEnough:!gameState.players[0].hasOpened,threshold:gameState.currentThreshold});
       rackSlots=new Array(RACK_SIZE).fill(null);let c=0;
       sol.bestMelds.forEach(m=>{if(c<ROW_SIZE&&c+m.tiles.length>ROW_SIZE)c=ROW_SIZE;m.tiles.forEach(t=>{if(c<RACK_SIZE)rackSlots[c++]=t;});if(c<RACK_SIZE&&c!==ROW_SIZE)c++;});
       let b=RACK_SIZE-1;for(let i=sol.leftover.length-1;i>=0;i--){while(b>=0&&rackSlots[b])b--;if(b>=0)rackSlots[b--]=sol.leftover[i];}
-      SoundFX.playTileClick(1020);renderRack();
+      renderRack();
+      animateRackReorder(oldPositions);
     }
 
     function autoSortPairs(){
+      const oldPositions = captureRackPositions();
+      selectedSlotIndex = null;
       const cur=rackSlots.filter(Boolean),sol=OkeyHandSolver.solve(cur);rackSlots=new Array(RACK_SIZE).fill(null);
       const u=new Set(sol.bestPairs.flat().map(t=>t.id)),left=OkeyHandSolver.sortLeftoversSmart(cur.filter(t=>!u.has(t.id)));let c=0;
       sol.bestPairs.forEach(p=>{if(c<ROW_SIZE&&c+2>ROW_SIZE)c=ROW_SIZE;p.forEach(t=>{if(c<RACK_SIZE)rackSlots[c++]=t;});if(c<RACK_SIZE&&c!==ROW_SIZE)c++;});
       let b=RACK_SIZE-1;for(let i=left.length-1;i>=0;i--){while(b>=0&&rackSlots[b])b--;if(b>=0)rackSlots[b--]=left[i];}
-      SoundFX.playTileClick(1020);renderRack();
+      renderRack();
+      animateRackReorder(oldPositions);
     }
 
     function isSet(t){const n=t.filter(x=>!x.isOkey);return n.length&&t.length>=3&&t.length<=4&&n.every(x=>x.value===n[0].value)&&new Set(n.map(x=>x.color)).size===n.length;}
