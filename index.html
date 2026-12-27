@@ -299,7 +299,7 @@
       white-space: nowrap;
     }
     .plate-score { background: rgba(0, 0, 0, 0.5); padding: 1px 4px; border-radius: 3px; color: #ffd54f; font-size: 9px; }
-    .bot-tile-count { font-size: 9px; color: #90caf9; }
+    .bot-tile-count { font-size: 9.5px; color: #fff; font-weight: 700; }
 
     /* ORTA ALAN: 3 SÜTUNLU ÇAKIŞMASIZ & KİLİTLİ YÜKSEKLİKLİ GRID */
     .arena-wrapper {
@@ -334,7 +334,7 @@
     }
     .side-plate.active-turn { border-color: #76ff03; box-shadow: 0 0 10px rgba(118, 255, 3, 0.6); }
     .side-plate .plate-avatar { width: 22px; height: 20px; border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.15); font-size: 10px; }
-    .side-plate .vertical-name { writing-mode: vertical-rl; padding: 4px 1px; font-size: 8.5px; font-weight: 700; max-height: 82px; }
+    .side-plate .vertical-name { writing-mode: vertical-rl; padding: 4px 1px; font-size: 8.5px; font-weight: 700; max-height: 82px; color: #fff; }
     .side-plate .side-score { background: rgba(0, 0, 0, 0.65); width: 100%; text-align: center; font-size: 8px; font-weight: 800; color: #ffd54f; padding: 1.5px 0; }
 
     .corner-discard {
@@ -397,7 +397,6 @@
       row-gap: 0;
     }
 
-    /* Çiftler panelinde 2 çift yan yana tam sığsın, taşma olmasın */
     .pairs-panel {
       gap: 0 4px;
     }
@@ -461,7 +460,6 @@
       cursor: pointer;
     }
 
-    /* Per grupları sıfır dolguyla tam ızgara karesine oturur */
     .meld-group {
       display: inline-flex;
       width: fit-content;
@@ -509,7 +507,6 @@
     .tile.is-selected { transform: translateY(-4px) scale(1.03) !important; outline: 2px solid #00e5ff; z-index: 25 !important; }
     .tile.is-dragging { position: fixed !important; z-index: 9999 !important; pointer-events: none !important; transform: scale(1.08) !important; transition: none !important; }
 
-    /* Masadaki taş tam 1 grid karesine eşit */
     .tile.small {
       width: var(--cell-w);
       height: var(--cell-h);
@@ -560,7 +557,7 @@
     .tile.is-facedown .tile-num, .tile.is-facedown .tile-dot { visibility: hidden; }
     .tile.side-tile-free { outline: 2px solid #29b6f6; }
 
-    .flying-tile { position: fixed; z-index: 9500; pointer-events: none; transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+    .flying-tile { position: fixed; z-index: 9500; pointer-events: none; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 
     /* ALT BAR & DİKEY ORANLI ISTAKA */
     .bottom-rack-section {
@@ -581,7 +578,7 @@
       gap: 4px;
     }
 
-    .rack-header-left, .rack-header-right { display: flex; align-items: center; gap: 5px; }
+    .rack-header-left, .rack-header-right { display: flex; align-items: center; gap: 4px; }
 
     .q-btn {
       background: linear-gradient(180deg, #275b7d 0%, #163a52 100%);
@@ -589,7 +586,7 @@
       border: 1px solid rgba(130, 200, 240, 0.38);
       border-radius: 5px;
       height: 26px;
-      padding: 0 9px;
+      padding: 0 8px;
       font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
@@ -601,6 +598,7 @@
     .q-btn.green { background: linear-gradient(180deg, #43a047 0%, #2e7d32 100%); border-color: #81c784; }
     .q-btn.teal { background: linear-gradient(180deg, #00897b 0%, #004d40 100%); border-color: #4db6ac; }
     .q-btn.amber { background: linear-gradient(180deg, #fb8c00 0%, #ef6c00 100%); border-color: #ffcc80; }
+    .q-btn.red { background: linear-gradient(180deg, #e53935 0%, #b71c1c 100%); border-color: #ef9a9a; }
     .q-btn.is-hidden-slot { visibility: hidden; pointer-events: none; }
 
     .total-badge {
@@ -832,6 +830,7 @@
         <div class="total-badge" id="rackScoreDisplay">0 / 101 | Çift: 0</div>
       </div>
       <div class="rack-header-right">
+        <button class="q-btn red is-hidden-slot" id="undoActionBtn" onclick="undoLastAction()">Geri Al</button>
         <button class="q-btn amber is-hidden-slot" id="returnSideTileBtn" onclick="returnSideTileFree()">Geri Koy</button>
         <button class="q-btn" onclick="autoSortRuns()">Seri Diz</button>
         <button class="q-btn" onclick="autoSortPairs()">Çift Diz</button>
@@ -914,6 +913,7 @@
         gameState = parsed.gameState;
         rackSlots = parsed.rackSlots;
         selectedSlotIndex = null;
+        turnUndoStack = [];
         SoundFX.init();
         document.getElementById('setupModal').style.display = 'none';
         renderAll();
@@ -1122,6 +1122,42 @@
       {id:3,name:'Hüsna A.',isBot:true,totalScore:0,inRoundPenalty:0,hasOpened:false,openedAsPairs:false,hand:[],discardPile:[]}
     ]};
     let rackSlots=new Array(RACK_SIZE).fill(null), selectedSlotIndex=null, newlyAddedMeldIds=new Set(), flashedMeldId=null, lastClickTracker={slotIndex:-1,timestamp:0};
+    let turnUndoStack = [];
+    let isAutoLayoffRunning = false;
+
+    function pushUndoSnapshot() {
+      const p0 = gameState.players[0];
+      turnUndoStack.push(JSON.parse(JSON.stringify({
+        tableMelds: gameState.tableMelds,
+        currentThreshold: gameState.currentThreshold,
+        currentPairThreshold: gameState.currentPairThreshold,
+        someoneOpenedPairs: gameState.someoneOpenedPairs,
+        sideTakenTile: gameState.sideTakenTile,
+        openedThisTurn: gameState.openedThisTurn,
+        p0: { hand: p0.hand, hasOpened: p0.hasOpened, openedAsPairs: p0.openedAsPairs },
+        rackSlots
+      })));
+    }
+
+    function undoLastAction() {
+      if (isAutoLayoffRunning || !turnUndoStack.length || gameState.currentPlayer !== 0 || gameState.phase !== 'ACTION') return;
+      const snap = turnUndoStack.pop();
+      gameState.tableMelds = snap.tableMelds;
+      gameState.currentThreshold = snap.currentThreshold;
+      gameState.currentPairThreshold = snap.currentPairThreshold;
+      gameState.someoneOpenedPairs = snap.someoneOpenedPairs;
+      gameState.sideTakenTile = snap.sideTakenTile;
+      gameState.openedThisTurn = snap.openedThisTurn;
+      gameState.players[0].hand = snap.p0.hand;
+      gameState.players[0].hasOpened = snap.p0.hasOpened;
+      gameState.players[0].openedAsPairs = snap.p0.openedAsPairs;
+      rackSlots = snap.rackSlots;
+      selectedSlotIndex = null;
+      SoundFX.playTileClick(720);
+      showToast('Son hamle geri alındı.');
+      renderAll();
+      saveGameLocal();
+    }
 
     // FLIP ISTAKA ANİMASYONU
     function captureRackPositions() {
@@ -1164,7 +1200,7 @@
 
     function animateFlyingTile(tile,fromSrc,toTgt,onDone,opts={}){
       if(!fromSrc||!toTgt){onDone?.();return;}
-      const {spinDeg=12,isDiscard=false,targetPlayerIdx=null}=opts;
+      const {spinDeg=12,isDiscard=false,targetPlayerIdx=null,duration=310}=opts;
       const r1=typeof fromSrc.getBoundingClientRect==='function'?fromSrc.getBoundingClientRect():fromSrc;
       const r2=typeof toTgt.getBoundingClientRect==='function'?toTgt.getBoundingClientRect():toTgt;
       const ghost=buildTileNode(tile.isFaceDown?tile:{...tile,isFlipped:false},'medium');
@@ -1173,13 +1209,13 @@
       requestAnimationFrame(()=>{ghost.style.transform=`translate(${(r2.left+r2.width/2)-(r1.left+r1.width/2)}px,${(r2.top+r2.height/2)-(r1.top+r1.height/2)}px) rotate(${spinDeg}deg) scale(1.05)`;});
       setTimeout(()=>{
         ghost.remove();
-        SoundFX.playTileClick(isDiscard?820:940);
+        SoundFX.playTileClick(isDiscard?820:980);
         if (isDiscard && targetPlayerIdx !== null) {
           const slotEl = getPlayerDiscardSlotEl(targetPlayerIdx);
           if (slotEl) { slotEl.classList.remove('impact-anim'); void slotEl.offsetWidth; slotEl.classList.add('impact-anim'); }
         }
         onDone?.();
-      },340);
+      },duration);
     }
 
     function triggerOpenMeldsAnimation(fromSrc,melds,text){
@@ -1209,6 +1245,7 @@
       deck.forEach(t=>{if(!t.isFakeOkey&&t.color===oC&&t.value===oV)t.isOkey=true;else if(t.isFakeOkey){t.color=oC;t.value=oV;}});
       gameState.indicatorTile=ind;gameState.tableMelds=[];gameState.currentThreshold=101;gameState.currentPairThreshold=5;
       gameState.someoneOpenedPairs=false;gameState.sideTakenTile=null;gameState.openedThisTurn=false;selectedSlotIndex=null;
+      turnUndoStack=[]; isAutoLayoffRunning=false;
       const start=(gameState.dealerIndex+1)%4; gameState.currentPlayer=start; gameState.phase='ACTION';
       gameState.players.forEach((p,i)=>{p.inRoundPenalty=0;p.hasOpened=false;p.openedAsPairs=false;p.discardPile=[];p.hand=deck.splice(0,i===start?22:21);});
       gameState.drawPile=deck; syncPlayerHandToRack(gameState.players[0].hand); renderAll(); saveGameLocal();
@@ -1224,6 +1261,7 @@
     function findEmptyRackSlot(){for(let i=RACK_SIZE-1;i>=0;i--)if(!rackSlots[i])return i;return 0;}
 
     function handleSlotClick(idx){
+      if(isAutoLayoffRunning) return;
       const now=Date.now();
       if(lastClickTracker.slotIndex===idx&&now-lastClickTracker.timestamp<340&&rackSlots[idx]){lastClickTracker={slotIndex:-1,timestamp:0};selectedSlotIndex=null;if(gameState.currentPlayer===0&&gameState.phase==='ACTION')discardPlayerTile(idx);else renderRack();return;}
       lastClickTracker={slotIndex:idx,timestamp:now};
@@ -1236,11 +1274,11 @@
       if(rackSlots[idx]){selectedSlotIndex=idx;SoundFX.playTileClick(1120);renderRack();}
     }
 
-    function handleDiscardSlotClick(){if(selectedSlotIndex!==null&&rackSlots[selectedSlotIndex]){const i=selectedSlotIndex;selectedSlotIndex=null;discardPlayerTile(i);}}
+    function handleDiscardSlotClick(){if(!isAutoLayoffRunning&&selectedSlotIndex!==null&&rackSlots[selectedSlotIndex]){const i=selectedSlotIndex;selectedSlotIndex=null;discardPlayerTile(i);}}
 
     function attachPointerDrag(el,slotIndex){
       el.addEventListener('pointerdown',(e)=>{
-        if(e.button!==0&&e.pointerType==='mouse')return; e.stopPropagation(); SoundFX.init();
+        if(isAutoLayoffRunning||(e.button!==0&&e.pointerType==='mouse'))return; e.stopPropagation(); SoundFX.init();
         const tile=rackSlots[slotIndex], rect=el.getBoundingClientRect(), ox=e.clientX-rect.left, oy=e.clientY-rect.top;
         let drag=false, longPress=false; const sx=e.clientX, sy=e.clientY;
         const hold=tile?.isOkey?setTimeout(()=>{if(!drag){longPress=true;tile.isFlipped=!tile.isFlipped;selectedSlotIndex=null;renderRack();saveGameLocal();}},420):null;
@@ -1262,7 +1300,7 @@
             SoundFX.playTileClick(960);renderRack();animateRackReorder(oldPositions);saveGameLocal();
           }
           else if(tgt.type==='DISCARD')discardPlayerTile(slotIndex,dropRect);
-          else if(tgt.type==='MELD')attemptLayoffOnMeld(slotIndex,tgt.meldId);
+          else if(tgt.type==='MELD')attemptLayoffOnMeld(slotIndex,tgt.meldId,dropRect);
         };
         window.addEventListener('pointermove',onMove); window.addEventListener('pointerup',onUp);
       });
@@ -1278,16 +1316,18 @@
     }
 
     function drawFromDeck(){
-      if(gameState.currentPlayer!==0||gameState.phase!=='DRAW'){showToast('Şu an yerden çekemezsin.');return;}
+      if(isAutoLayoffRunning||gameState.currentPlayer!==0||gameState.phase!=='DRAW'){showToast('Şu an yerden çekemezsin.');return;}
       if(!gameState.drawPile.length){endRound(null,'DRAW_EMPTY');return;}
+      turnUndoStack = [];
       const tile=gameState.drawPile.pop(); gameState.players[0].hand.push(tile);
       const idx=findEmptyRackSlot(); rackSlots[idx]=tile; gameState.phase='ACTION'; gameState.openedThisTurn=false;
       animateFlyingTile(tile,document.getElementById('drawPileBtn'),document.querySelector(`.rack-slot[data-index="${idx}"]`),()=>{renderAll();saveGameLocal();},{spinDeg:-10});
     }
 
     function drawFromSide(){
-      if(gameState.currentPlayer!==0||gameState.phase!=='DRAW'){showToast('Şu an yandan alamazsın.');return;}
+      if(isAutoLayoffRunning||gameState.currentPlayer!==0||gameState.phase!=='DRAW'){showToast('Şu an yandan alamazsın.');return;}
       const prev=gameState.players[3]; if(!prev.discardPile.length){showToast('Yanda taş yok.');return;}
+      turnUndoStack = [];
       const r=document.getElementById('leftDiscardSlot').getBoundingClientRect(), tile=prev.discardPile.pop();
       gameState.players[0].hand.push(tile); const idx=findEmptyRackSlot(); rackSlots[idx]=tile; gameState.phase='ACTION'; gameState.openedThisTurn=false;
       if(!gameState.players[0].hasOpened){gameState.sideTakenTile=tile;showToast('Yandan taş aldın; açmazsan Geri Koy ile bırakabilirsin.');}
@@ -1295,7 +1335,8 @@
     }
 
     function returnSideTileFree(){
-      if(!gameState.sideTakenTile)return;
+      if(isAutoLayoffRunning||!gameState.sideTakenTile)return;
+      turnUndoStack = [];
       const t=gameState.sideTakenTile; gameState.sideTakenTile=null;
       const i=rackSlots.findIndex(x=>x&&x.id===t.id); if(i!==-1)rackSlots[i]=null;
       gameState.players[0].hand=gameState.players[0].hand.filter(x=>x.id!==t.id);
@@ -1315,17 +1356,21 @@
     }
 
     function playerOpenMelds(){
-      if(gameState.currentPlayer!==0||gameState.phase!=='ACTION')return;
+      if(isAutoLayoffRunning||gameState.currentPlayer!==0||gameState.phase!=='ACTION')return;
       const p0=gameState.players[0];
       if(p0.openedAsPairs){showToast('Çift açtığın için normal per açamazsın; sadece masaya işleyebilirsin.');return;}
       const melds=getRackGroupedMelds(), score=melds.reduce((s,m)=>s+getMeldScore(m.tiles),0);
       if(!p0.hasOpened){
         if(score<gameState.currentThreshold){showToast(`Baraj ${gameState.currentThreshold} (Mevcut: ${score})`);return;}
         if(gameState.sideTakenTile&&!melds.some(m=>m.tiles.some(t=>t.id===gameState.sideTakenTile.id))){showToast('Yandan aldığın taşı kullanmalısın.');return;}
+        pushUndoSnapshot();
         p0.hasOpened=true;gameState.openedThisTurn=true;gameState.sideTakenTile=null;
         if(gameConfig.mode==='FOLDING')gameState.currentThreshold=score+1;
         triggerOpenMeldsAnimation(document.getElementById('woodenRack'),melds,`${score} PUANLA AÇTIN!`);
-      } else if(!melds.length){showToast('İndirilecek geçerli per yok.');return;}
+      } else {
+        if(!melds.length){showToast('İndirilecek geçerli per yok.');return;}
+        pushUndoSnapshot();
+      }
       const used=new Set(melds.flatMap(m=>m.tiles.map(t=>t.id)));
       p0.hand=p0.hand.filter(t=>!used.has(t.id)); rackSlots=rackSlots.map(t=>t&&used.has(t.id)?null:t);
       newlyAddedMeldIds=new Set(melds.map(m=>m.id)); gameState.tableMelds.push(...melds);
@@ -1333,47 +1378,162 @@
     }
 
     function playerOpenPairs(){
-      if(gameState.currentPlayer!==0||gameState.phase!=='ACTION')return;
+      if(isAutoLayoffRunning||gameState.currentPlayer!==0||gameState.phase!=='ACTION')return;
       const p0=gameState.players[0];
       if(p0.hasOpened&&!p0.openedAsPairs&&!gameState.someoneOpenedPairs){showToast('Masada çift açan olmadığı için çift açamazsın.');return;}
       const pairs=getRackGroupedPairs();
       if(!p0.hasOpened){
         if(pairs.length<gameState.currentPairThreshold){showToast(`En az ${gameState.currentPairThreshold} çift gerekir.`);return;}
         if(gameState.sideTakenTile&&!pairs.some(m=>m.tiles.some(t=>t.id===gameState.sideTakenTile.id))){showToast('Yandan aldığın taşı kullanmalısın.');return;}
+        pushUndoSnapshot();
         p0.hasOpened=true;p0.openedAsPairs=true;gameState.someoneOpenedPairs=true;gameState.openedThisTurn=true;gameState.sideTakenTile=null;
         if(gameConfig.mode==='FOLDING'){gameState.currentPairThreshold=pairs.length+1;if(gameState.currentThreshold<202)gameState.currentThreshold=202;}
         triggerOpenMeldsAnimation(document.getElementById('woodenRack'),pairs,`${pairs.length} ÇİFTLE AÇTIN!`);
-      } else if(!pairs.length){showToast('İndirilecek geçerli çift yok.');return;}
+      } else {
+        if(!pairs.length){showToast('İndirilecek geçerli çift yok.');return;}
+        pushUndoSnapshot();
+      }
       const used=new Set(pairs.flatMap(m=>m.tiles.map(t=>t.id)));
       p0.hand=p0.hand.filter(t=>!used.has(t.id)); rackSlots=rackSlots.map(t=>t&&used.has(t.id)?null:t);
       newlyAddedMeldIds=new Set(pairs.map(m=>m.id)); gameState.tableMelds.push(...pairs);
       SoundFX.playMeldOpen(); renderAll(); saveGameLocal();
     }
 
-    function attemptLayoffOnMeld(slotIndex,meldId){
+    /* TEKLİ TAŞ İŞLEME (ANİMASYONLU & GERİ AL DESTEKLİ) */
+    function attemptLayoffOnMeld(slotIndex, meldId, customFromRect = null){
+      if(isAutoLayoffRunning) return;
       const p0=gameState.players[0]; if(gameState.currentPlayer!==0||gameState.phase!=='ACTION'||!p0.hasOpened)return;
       const tile=rackSlots[slotIndex]; if(!tile)return;
-      const meld=gameState.tableMelds.find(m=>m.id===meldId);
+      const meld=gameState.tableMelds.find(m=>m.id===meldId); if(!meld)return;
       const acts=OkeyLayoffEngine.getValidLayoffs(tile,[meld],{playerOpenedAsPairs:p0.openedAsPairs,someoneOpenedPairs:gameState.someoneOpenedPairs});
       if(!acts.length){showToast('Bu taş buraya işlenmez.');return;}
-      const act=acts[0]; flashedMeldId=meldId;
-      if(act.actionType==='STEAL_OKEY'){const s=meld.tiles[act.replaceIndex];meld.tiles[act.replaceIndex]=tile;rackSlots[slotIndex]=s;p0.hand=p0.hand.filter(t=>t.id!==tile.id);p0.hand.push(s);showToast('Masadaki Okey\'i çaldın!');}
-      else{rackSlots[slotIndex]=null;p0.hand=p0.hand.filter(t=>t.id!==tile.id);if(act.position==='START')meld.tiles.unshift(tile);else meld.tiles.push(tile);}
-      SoundFX.playTileClick(1100); renderAll(); saveGameLocal();
+      const act = acts.find(a => a.actionType === 'STEAL_OKEY') || acts[0];
+      if (act.actionType !== 'STEAL_OKEY' && p0.hand.length <= 1) { showToast('Son taşı masaya işleyemezsin, yere atmalısın.'); return; }
+
+      pushUndoSnapshot();
+      const slotEl = document.querySelector(`.rack-slot[data-index="${slotIndex}"]`);
+      const meldEl = document.querySelector(`.meld-group[data-meld-id="${meldId}"]`);
+      const fromRect = customFromRect || slotEl?.getBoundingClientRect();
+      const toRect = meldEl?.getBoundingClientRect();
+
+      isAutoLayoffRunning = true;
+      selectedSlotIndex = null;
+      rackSlots[slotIndex] = null;
+      renderRack();
+
+      animateFlyingTile(tile, fromRect, toRect, () => {
+        flashedMeldId = meldId;
+        if (act.actionType === 'STEAL_OKEY') {
+          const stolen = meld.tiles[act.replaceIndex];
+          meld.tiles[act.replaceIndex] = tile;
+          p0.hand = p0.hand.filter(t => t.id !== tile.id);
+          p0.hand.push(stolen);
+          renderAll();
+          // Çalınan Okey masadan ıstakaya uçar
+          animateFlyingTile(stolen, toRect, slotEl, () => {
+            rackSlots[slotIndex] = stolen;
+            isAutoLayoffRunning = false;
+            showToast('Masadaki Okey\'i çaldın!');
+            renderAll();
+            saveGameLocal();
+          }, { spinDeg: -10, duration: 280 });
+        } else {
+          p0.hand = p0.hand.filter(t => t.id !== tile.id);
+          if (act.position === 'START') meld.tiles.unshift(tile);
+          else meld.tiles.push(tile);
+          isAutoLayoffRunning = false;
+          renderAll();
+          saveGameLocal();
+        }
+      }, { spinDeg: 10, duration: 260 });
     }
 
+    /* OTOMATİK İŞLEME: ÖNCE OKEY ÇALMA, OKEYİ ASLA YERE İŞLEMEZ, TEK TEK ANİMASYONLU */
     function playerAutoLayoff(){
-      const p0=gameState.players[0]; if(gameState.currentPlayer!==0||gameState.phase!=='ACTION'||!p0.hasOpened){showToast('Önce elini açmalısın.');return;}
-      let count=0,prog=true;
-      while(prog){prog=false;for(let i=0;i<RACK_SIZE;i++){const t=rackSlots[i];if(!t)continue;const acts=OkeyLayoffEngine.getValidLayoffs(t,gameState.tableMelds,{playerOpenedAsPairs:p0.openedAsPairs,someoneOpenedPairs:gameState.someoneOpenedPairs});if(!acts.length)continue;const act=acts.find(a=>a.actionType==='STEAL_OKEY')||acts[0];const m=gameState.tableMelds.find(x=>x.id===act.meldId);if(!m)continue;flashedMeldId=m.id;if(act.actionType==='STEAL_OKEY'){const s=m.tiles[act.replaceIndex];m.tiles[act.replaceIndex]=t;rackSlots[i]=s;p0.hand=p0.hand.filter(x=>x.id!==t.id);p0.hand.push(s);}else if(p0.hand.length>1){rackSlots[i]=null;p0.hand=p0.hand.filter(x=>x.id!==t.id);if(act.position==='START')m.tiles.unshift(t);else m.tiles.push(t);}else continue;count++;prog=true;break;}}
-      if(!count){showToast('İşlenecek taş yok.');return;}
-      SoundFX.playMeldOpen(); renderAll(); saveGameLocal();
+      if(isAutoLayoffRunning) return;
+      const p0=gameState.players[0];
+      if(gameState.currentPlayer!==0||gameState.phase!=='ACTION'||!p0.hasOpened){showToast('Önce elini açmalısın.');return;}
+
+      const findNextMove = () => {
+        // 1. Öncelik: Okey olmayan herhangi bir taşla masadan Okey çalma
+        for (let i = 0; i < RACK_SIZE; i++) {
+          const t = rackSlots[i];
+          if (!t || t.isOkey) continue;
+          const acts = OkeyLayoffEngine.getValidLayoffs(t, gameState.tableMelds, { playerOpenedAsPairs: p0.openedAsPairs, someoneOpenedPairs: gameState.someoneOpenedPairs });
+          const steal = acts.find(a => a.actionType === 'STEAL_OKEY');
+          if (steal) return { slotIndex: i, tile: t, act: steal };
+        }
+        // 2. Öncelik: Normal (Okey olmayan!) taşları işleme (elde en az 1 taş kalacak şekilde)
+        if (p0.hand.length > 1) {
+          for (let i = 0; i < RACK_SIZE; i++) {
+            const t = rackSlots[i];
+            if (!t || t.isOkey) continue; // Okey asla otomatik yere işlenmez!
+            const acts = OkeyLayoffEngine.getValidLayoffs(t, gameState.tableMelds, { playerOpenedAsPairs: p0.openedAsPairs, someoneOpenedPairs: gameState.someoneOpenedPairs });
+            const normalAct = acts.find(a => a.actionType !== 'STEAL_OKEY');
+            if (normalAct) return { slotIndex: i, tile: t, act: normalAct };
+          }
+        }
+        return null;
+      };
+
+      const firstMove = findNextMove();
+      if (!firstMove) { showToast('İşlenecek uygun taş yok.'); return; }
+
+      // Tüm otomatik işleme zincirini tek seferde geri alabilmek için başlangıç kaydı al
+      pushUndoSnapshot();
+      isAutoLayoffRunning = true;
+      selectedSlotIndex = null;
+
+      const stepLayoff = (move) => {
+        const { slotIndex, tile, act } = move;
+        const m = gameState.tableMelds.find(x => x.id === act.meldId);
+        if (!m) { isAutoLayoffRunning = false; renderAll(); saveGameLocal(); return; }
+
+        const slotEl = document.querySelector(`.rack-slot[data-index="${slotIndex}"]`);
+        const meldEl = document.querySelector(`.meld-group[data-meld-id="${m.id}"]`);
+        const fromRect = slotEl?.getBoundingClientRect();
+        const toRect = meldEl?.getBoundingClientRect();
+
+        rackSlots[slotIndex] = null;
+        renderRack();
+
+        animateFlyingTile(tile, fromRect, toRect, () => {
+          flashedMeldId = m.id;
+          if (act.actionType === 'STEAL_OKEY') {
+            const stolen = m.tiles[act.replaceIndex];
+            m.tiles[act.replaceIndex] = tile;
+            p0.hand = p0.hand.filter(x => x.id !== tile.id);
+            p0.hand.push(stolen);
+            renderAll();
+            animateFlyingTile(stolen, toRect, slotEl, () => {
+              rackSlots[slotIndex] = stolen;
+              showToast('Okey çalındı ve ıstakana alındı!');
+              renderAll();
+              const next = findNextMove();
+              if (next) setTimeout(() => stepLayoff(next), 90);
+              else { isAutoLayoffRunning = false; renderAll(); saveGameLocal(); }
+            }, { spinDeg: -10, duration: 260 });
+          } else {
+            p0.hand = p0.hand.filter(x => x.id !== tile.id);
+            if (act.position === 'START') m.tiles.unshift(tile);
+            else m.tiles.push(tile);
+            renderAll();
+            const next = findNextMove();
+            if (next) setTimeout(() => stepLayoff(next), 90);
+            else { isAutoLayoffRunning = false; renderAll(); saveGameLocal(); }
+          }
+        }, { spinDeg: 10, duration: 240 });
+      };
+
+      stepLayoff(firstMove);
     }
 
     function discardPlayerTile(slotIndex,customRect=null){
+      if(isAutoLayoffRunning) return;
       if(gameState.currentPlayer!==0||gameState.phase!=='ACTION'){showToast('Önce taş çek.');return;}
       if(gameState.sideTakenTile){showToast('Yandan aldığın taşı açmadan atamazsın.');return;}
       const tile=rackSlots[slotIndex]; if(!tile)return;
+      turnUndoStack = [];
       const slotEl=document.querySelector(`.rack-slot[data-index="${slotIndex}"]`), startRect=customRect||slotEl?.querySelector('.tile')?.getBoundingClientRect()||slotEl?.getBoundingClientRect();
       rackSlots[slotIndex]=null; const p0=gameState.players[0]; p0.hand=p0.hand.filter(t=>t.id!==tile.id); renderRack();
       animateFlyingTile(tile,startRect,getPlayerDiscardSlotEl(0),()=>{
@@ -1384,6 +1544,7 @@
     }
 
     function advanceTurn(){
+      turnUndoStack = [];
       gameState.currentPlayer=(gameState.currentPlayer+1)%4;
       gameState.phase='DRAW';
       gameState.openedThisTurn=false;
@@ -1436,7 +1597,9 @@
           while(prog&&bot.hand.length>1){
             prog=false;
             for(let i=bot.hand.length-1;i>=0&&bot.hand.length>1;i--){
-              const t=bot.hand[i], acts=OkeyLayoffEngine.getValidLayoffs(t,gameState.tableMelds,{playerOpenedAsPairs:bot.openedAsPairs,someoneOpenedPairs:gameState.someoneOpenedPairs});
+              const t=bot.hand[i];
+              if (t.isOkey) continue;
+              const acts=OkeyLayoffEngine.getValidLayoffs(t,gameState.tableMelds,{playerOpenedAsPairs:bot.openedAsPairs,someoneOpenedPairs:gameState.someoneOpenedPairs});
               if(!acts.length)continue;
               const act=acts.find(a=>a.actionType==='STEAL_OKEY')||acts[0], m=gameState.tableMelds.find(x=>x.id===act.meldId);
               if(!m)continue;
@@ -1469,7 +1632,8 @@
 
     /* EL SONU: ÇİFT AÇAN OYUNCUYA ELİNİN 2 KATI CEZA YAZILIR */
     function endRound(winner,reason,finalTile=null){
-      gameState.phase='ROUND_END'; let mult=1,desc='Deste bitti.';
+      gameState.phase='ROUND_END'; turnUndoStack=[];
+      let mult=1,desc='Deste bitti.';
       if(winner){
         const oF=finalTile?.isOkey, hF=gameState.openedThisTurn, pF=winner.openedAsPairs;
         if(oF||hF||pF) mult=2;
@@ -1521,6 +1685,7 @@
       const st=document.getElementById('statusText');
       if(gameState.currentPlayer===0){st.innerText=gameState.phase==='DRAW'?'Sıra Sende: Çek':'Sıra Sende: Aç / At';st.style.color='#76ff03';}else{st.innerText=`${gameState.players[gameState.currentPlayer].name}...`;st.style.color='#b3e5fc';}
       document.getElementById('returnSideTileBtn').classList.toggle('is-hidden-slot',!gameState.sideTakenTile);
+      document.getElementById('undoActionBtn').classList.toggle('is-hidden-slot',!(turnUndoStack.length > 0 && gameState.currentPlayer === 0 && gameState.phase === 'ACTION'));
       const ic=document.getElementById('indicatorContainer');ic.innerHTML='';if(gameState.indicatorTile)ic.appendChild(buildTileNode(gameState.indicatorTile,'medium'));
       [0,1,2,3].forEach(i=>{const s=getPlayerDiscardSlotEl(i),p=gameState.players[i].discardPile;s.innerHTML='';if(p.length)s.appendChild(buildTileNode(p[p.length-1],'medium'));});
       document.getElementById('leftDiscardSlot').classList.toggle('can-take',gameState.currentPlayer===0&&gameState.phase==='DRAW'&&gameState.players[3].discardPile.length>0);
@@ -1568,6 +1733,7 @@
     }
 
     function autoSortRuns(){
+      if(isAutoLayoffRunning) return;
       const oldPositions = captureRackPositions();
       selectedSlotIndex = null;
       const sol=OkeyHandSolver.solve(rackSlots.filter(Boolean),{preserveOkeyIfEnough:!gameState.players[0].hasOpened,threshold:gameState.currentThreshold});
@@ -1580,6 +1746,7 @@
     }
 
     function autoSortPairs(){
+      if(isAutoLayoffRunning) return;
       const oldPositions = captureRackPositions();
       selectedSlotIndex = null;
       const cur=rackSlots.filter(Boolean),sol=OkeyHandSolver.solve(cur);rackSlots=new Array(RACK_SIZE).fill(null);
@@ -1607,7 +1774,6 @@
       return t.reduce((s,_,i)=>s+(bv+(i-fi)),0);
     }
 
-    // Açılışta kayıtlı oyun varsa "Kaldığın Yerden Devam Et" butonunu göster
     checkSavedGameOnLoad();
   </script>
 </body>
