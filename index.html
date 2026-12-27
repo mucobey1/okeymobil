@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>101 Okey Plus - Mobil Uyumlu Final Sürüm</title>
+  <title>101 Okey Plus - iPhone 17 Pro Max Uyumlu</title>
   <style>
     :root {
       --bg-blue-dark: #0c2e42;
@@ -48,7 +48,11 @@
       justify-content: space-between;
       color: #fff;
       position: relative;
-      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+      padding:
+        max(4px, env(safe-area-inset-top, 0px))
+        max(6px, env(safe-area-inset-right, 0px))
+        max(4px, env(safe-area-inset-bottom, 0px))
+        max(6px, env(safe-area-inset-left, 0px));
     }
 
     body::before {
@@ -86,10 +90,10 @@
       background: linear-gradient(180deg, #173d57 0%, #0d2536 100%);
       border: 2px solid #4fa3d1;
       border-radius: 14px;
-      padding: 22px 26px;
+      padding: 20px 24px;
       width: 460px;
-      max-width: 94vw;
-      max-height: 90dvh;
+      max-width: 92vw;
+      max-height: 88dvh;
       overflow-y: auto;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
       text-align: center;
@@ -101,8 +105,8 @@
       to { transform: scale(1) translateY(0); opacity: 1; }
     }
 
-    .modal-box h2 { color: #ffd54f; margin-bottom: 12px; font-size: 20px; }
-    .form-group { margin: 10px 0; text-align: left; }
+    .modal-box h2 { color: #ffd54f; margin-bottom: 10px; font-size: 19px; }
+    .form-group { margin: 9px 0; text-align: left; }
     .form-group label { display: block; font-size: 12px; color: #b3e5fc; margin-bottom: 4px; }
     .form-group select {
       width: 100%;
@@ -114,8 +118,8 @@
       font-size: 13px;
     }
 
-    .score-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }
-    .score-table th, .score-table td { padding: 7px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); text-align: left; }
+    .score-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; }
+    .score-table th, .score-table td { padding: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); text-align: left; }
     .score-table th { color: #ffd54f; }
     .score-table tr.leader-row { background: rgba(118, 255, 3, 0.12); }
 
@@ -123,36 +127,36 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin: 12px 0;
+      margin: 10px 0;
     }
     .stat-card {
       background: rgba(9, 26, 38, 0.8);
       border: 1px solid rgba(79, 163, 209, 0.35);
       border-radius: 10px;
-      padding: 10px;
+      padding: 9px;
       text-align: center;
     }
-    .stat-card .stat-val { font-size: 20px; font-weight: 900; color: #ffd54f; margin-bottom: 2px; }
-    .stat-card .stat-lbl { font-size: 11px; color: #b3e5fc; }
+    .stat-card .stat-val { font-size: 19px; font-weight: 900; color: #ffd54f; margin-bottom: 2px; }
+    .stat-card .stat-lbl { font-size: 10px; color: #b3e5fc; }
 
     /* TOAST VE ORTA DUYURU BANDI */
     .toast {
       position: fixed;
-      top: 50px;
+      top: 48px;
       left: 50%;
       transform: translateX(-50%) translateY(-8px);
       background: rgba(10, 24, 36, 0.96);
       color: #ffd54f;
       border: 1px solid rgba(255, 213, 79, 0.65);
-      padding: 6px 16px;
+      padding: 6px 14px;
       border-radius: 20px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       z-index: 2500;
       opacity: 0;
       pointer-events: none;
       white-space: nowrap;
-      max-width: 92vw;
+      max-width: 90vw;
       overflow: hidden;
       text-overflow: ellipsis;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
@@ -168,8 +172,8 @@
       background: linear-gradient(90deg, rgba(13, 37, 54, 0.95), rgba(29, 82, 117, 0.95), rgba(13, 37, 54, 0.95));
       border-top: 2px solid #ffd54f;
       border-bottom: 2px solid #ffd54f;
-      padding: 10px 28px;
-      font-size: 18px;
+      padding: 10px 26px;
+      font-size: 17px;
       font-weight: 900;
       letter-spacing: 1px;
       color: #fff;
@@ -188,8 +192,8 @@
        ÜST HUD BAR VE SAĞ ÜST MENÜ
        ========================================================================= */
     .top-hud {
-      height: 42px;
-      padding: 4px 14px;
+      height: 40px;
+      padding: 3px 12px;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
@@ -230,15 +234,13 @@
       gap: 5px;
       white-space: nowrap;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
-      transition: filter 0.15s;
     }
-    .menu-trigger-btn:hover { filter: brightness(1.15); }
 
     .dropdown-menu {
       position: absolute;
-      top: 36px;
+      top: 34px;
       right: 0;
-      width: 220px;
+      width: 215px;
       background: linear-gradient(180deg, #163952 0%, #0b202e 100%);
       border: 1px solid #4fa3d1;
       border-radius: 10px;
@@ -248,20 +250,14 @@
       flex-direction: column;
       gap: 4px;
       z-index: 2800;
-      animation: dropSlide 0.18s ease;
     }
     .dropdown-menu.open { display: flex; }
-
-    @keyframes dropSlide {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
 
     .menu-item {
       background: transparent;
       border: none;
       color: #eceff1;
-      padding: 9px 12px;
+      padding: 8px 12px;
       border-radius: 6px;
       font-size: 12px;
       font-weight: 600;
@@ -270,7 +266,6 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      transition: background 0.12s;
     }
     .menu-item:hover { background: rgba(255, 255, 255, 0.12); color: #ffd54f; }
     .menu-divider { height: 1px; background: rgba(255, 255, 255, 0.12); margin: 2px 4px; }
@@ -285,7 +280,6 @@
       overflow: hidden;
       height: 28px;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
-      transition: box-shadow 0.2s, border-color 0.2s;
     }
 
     .player-plate.active-turn {
@@ -341,36 +335,35 @@
       background: linear-gradient(180deg, #1b2833 0%, #0d151c 100%);
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 6px;
-      width: 32px;
+      width: 30px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
       z-index: 15;
-      transition: box-shadow 0.2s, border-color 0.2s;
     }
-    .side-plate.left { left: 12px; }
-    .side-plate.right { right: 12px; }
+    .side-plate.left { left: 6px; }
+    .side-plate.right { right: 6px; }
     .side-plate.active-turn {
       border-color: #76ff03;
       box-shadow: 0 0 12px rgba(118, 255, 3, 0.55);
     }
     .side-plate .plate-avatar {
-      width: 30px;
-      height: 28px;
+      width: 28px;
+      height: 26px;
       border-right: none;
       border-bottom: 1px solid rgba(255, 255, 255, 0.15);
     }
     .side-plate .vertical-name {
       writing-mode: vertical-rl;
-      padding: 6px 2px;
+      padding: 5px 2px;
       font-size: 10px;
       font-weight: 700;
       color: #eceff1;
-      max-height: 130px;
+      max-height: 118px;
     }
     .side-plate .side-score {
       background: rgba(0, 0, 0, 0.65);
       width: 100%;
       text-align: center;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 800;
       color: #ffd54f;
       padding: 2px 0;
@@ -385,17 +378,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px 58px;
+      padding: 4px 52px;
       min-height: 0;
     }
 
     .grid-board-container {
       width: 100%;
       max-width: 820px;
-      height: 92%;
+      height: 94%;
       max-height: 360px;
       display: grid;
-      grid-template-columns: 1fr 58px 168px;
+      grid-template-columns: 1fr 56px 144px;
       gap: 6px;
       z-index: 5;
     }
@@ -412,7 +405,7 @@
       position: relative;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 7px;
+      padding: 6px;
     }
 
     .main-melds-panel {
@@ -420,7 +413,7 @@
       flex-wrap: wrap;
       align-content: flex-start;
       align-items: flex-start;
-      gap: 6px;
+      gap: 5px;
     }
 
     .main-melds-panel::before {
@@ -430,7 +423,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 900;
       letter-spacing: 3px;
       color: rgba(255, 255, 255, 0.04);
@@ -480,9 +473,7 @@
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.12s;
     }
-    .deck-tile-btn:hover { transform: scale(1.06); }
 
     .pairs-panel {
       display: flex;
@@ -502,7 +493,6 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       z-index: 2;
       cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s, box-shadow 0.2s;
     }
 
     .meld-group.new-meld-anim {
@@ -517,24 +507,23 @@
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .meld-group.layoff-flash { animation: layoffPulse 0.45s ease; }
+    .meld-group.layoff-flash { animation: layoffPulse 0.55s ease; }
     @keyframes layoffPulse {
-      0% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.85); border-color: #00e676; }
-      50% { box-shadow: 0 0 18px 4px rgba(0, 230, 118, 0.7); border-color: #00e676; transform: scale(1.06); }
+      0% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.95); border-color: #00e676; }
+      50% { box-shadow: 0 0 18px 4px rgba(0, 230, 118, 0.75); border-color: #00e676; transform: scale(1.06); }
       100% { box-shadow: none; transform: scale(1); }
     }
 
     .meld-group.drop-hover, .meld-group.target-hint:hover {
       border-color: #76ff03;
       background: rgba(118, 255, 3, 0.22);
-      transform: scale(1.05);
     }
 
     /* 4 KÖŞE ATIK TAŞ YUVALARI */
     .corner-discard {
       position: absolute;
-      width: 38px;
-      height: 48px;
+      width: 36px;
+      height: 46px;
       border: 1px dashed rgba(255, 255, 255, 0.24);
       border-radius: 5px;
       background: rgba(8, 22, 33, 0.45);
@@ -542,7 +531,6 @@
       align-items: center;
       justify-content: center;
       z-index: 12;
-      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
 
     .corner-discard.impact-anim { animation: discardImpact 0.35s ease-out; }
@@ -551,26 +539,22 @@
       100% { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0); transform: scale(1); }
     }
 
-    .discard-top-left { top: 6px; left: 52px; }
-    .discard-top-right { top: 6px; right: 52px; }
-    .discard-bottom-left { bottom: 6px; left: 52px; cursor: pointer; }
-    .discard-bottom-left.can-take {
-      border: 2px solid #ffd54f;
-      box-shadow: 0 0 12px rgba(255, 213, 79, 0.55);
-    }
-    .discard-bottom-right { bottom: 6px; right: 52px; cursor: pointer; }
+    .discard-top-left { top: 6px; left: 42px; }
+    .discard-top-right { top: 6px; right: 42px; }
+    .discard-bottom-left { bottom: 6px; left: 42px; cursor: pointer; }
+    .discard-bottom-left.can-take { border: 2px solid #ffd54f; box-shadow: 0 0 12px rgba(255, 213, 79, 0.55); }
+    .discard-bottom-right { bottom: 6px; right: 42px; cursor: pointer; }
     .discard-bottom-right.drop-hover, .discard-bottom-right.target-hint {
       border: 2px solid #ff5252;
       background: rgba(255, 82, 82, 0.26);
-      box-shadow: 0 0 12px rgba(255, 82, 82, 0.45);
     }
 
     /* =========================================================================
-       101 PLUS OKEY TAŞI BOYUT VE ŞEKLİ
+       101 PLUS OKEY TAŞI
        ========================================================================= */
     .tile {
-      width: 52px;
-      height: 63px;
+      width: 50px;
+      height: 60px;
       background: linear-gradient(180deg, var(--tile-top) 0%, var(--tile-bottom) 100%);
       border-radius: 5px;
       border: 1px solid var(--tile-border);
@@ -587,18 +571,18 @@
       touch-action: none;
     }
 
-    .rack-slot .tile { width: 100%; height: 100%; }
+    .rack-slot .tile { width: 100%; height: 100%; max-height: 100%; }
 
     .rack-slot .tile:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       box-shadow: 0 6px 12px rgba(0, 0, 0, 0.55);
       z-index: 15;
     }
 
     .tile.is-selected {
-      transform: translateY(-8px) scale(1.05) !important;
+      transform: translateY(-5px) scale(1.03) !important;
       outline: 2px solid #00e5ff;
-      box-shadow: 0 0 14px rgba(0, 229, 255, 0.8), 0 10px 18px rgba(0, 0, 0, 0.65) !important;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.8), 0 8px 14px rgba(0, 0, 0, 0.65) !important;
       z-index: 25 !important;
     }
 
@@ -606,34 +590,21 @@
       position: fixed !important;
       z-index: 9999 !important;
       pointer-events: none !important;
-      transform: scale(1.12) rotate(3deg) !important;
-      box-shadow: 0 14px 24px rgba(0, 0, 0, 0.7) !important;
+      transform: scale(1.1) rotate(3deg) !important;
       transition: none !important;
     }
 
-    .tile.small {
-      width: 30px;
-      height: 40px;
-      padding: 2px 1px 3px;
-      border-bottom-width: 2px;
-      border-radius: 3px;
-    }
-    .tile.small .tile-num { font-size: 15px; }
+    .tile.small { width: 28px; height: 38px; padding: 2px 1px 3px; border-bottom-width: 2px; border-radius: 3px; }
+    .tile.small .tile-num { font-size: 14px; }
     .tile.small .tile-dot { width: 5px; height: 5px; }
 
-    .tile.medium {
-      width: 36px;
-      height: 46px;
-      padding: 2px 2px 3px;
-      border-bottom-width: 3px;
-      border-radius: 4px;
-    }
-    .tile.medium .tile-num { font-size: 18px; }
+    .tile.medium { width: 34px; height: 44px; padding: 2px 2px 3px; border-bottom-width: 3px; border-radius: 4px; }
+    .tile.medium .tile-num { font-size: 17px; }
     .tile.medium .tile-dot { width: 6px; height: 6px; }
 
     .tile-num {
       font-family: 'Arial Black', 'Segoe UI Black', Impact, sans-serif;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
       line-height: 1;
       letter-spacing: -1px;
@@ -675,14 +646,7 @@
       border-color: #f0be26;
       box-shadow: 0 0 8px rgba(255, 213, 79, 0.85);
     }
-    .tile.is-okey::after {
-      content: '★';
-      position: absolute;
-      top: 1px;
-      right: 2px;
-      font-size: 8px;
-      color: #d99100;
-    }
+    .tile.is-okey::after { content: '★'; position: absolute; top: 1px; right: 2px; font-size: 8px; color: #d99100; }
 
     .tile.is-flipped-okey {
       background: linear-gradient(180deg, #f7f3e8 0%, #e3dcc8 100%);
@@ -690,8 +654,7 @@
       box-shadow: 0 0 8px rgba(255, 213, 79, 0.55);
     }
     .tile.is-flipped-okey.just-flipped { animation: flipBounce 0.24s ease; }
-    .tile.is-flipped-okey .tile-num,
-    .tile.is-flipped-okey .tile-dot { visibility: hidden; }
+    .tile.is-flipped-okey .tile-num, .tile.is-flipped-okey .tile-dot { visibility: hidden; }
     .tile.is-flipped-okey::before {
       content: '★';
       position: absolute;
@@ -699,33 +662,21 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 18px;
       color: rgba(212, 166, 42, 0.55);
     }
 
-    @keyframes flipBounce {
-      0% { transform: scaleX(0.2); }
-      100% { transform: scaleX(1); }
-    }
-
-    .tile.is-fake .tile-num { font-size: 18px; color: #6a1b9a; }
+    @keyframes flipBounce { 0% { transform: scaleX(0.2); } 100% { transform: scaleX(1); } }
+    .tile.is-fake .tile-num { font-size: 17px; color: #6a1b9a; }
 
     .tile.is-facedown {
       background: linear-gradient(180deg, #ffffff 0%, #e8e2d2 100%);
       border-color: #b5ad9c;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
     }
-    .tile.is-facedown .tile-num,
-    .tile.is-facedown .tile-dot { visibility: hidden; }
+    .tile.is-facedown .tile-num, .tile.is-facedown .tile-dot { visibility: hidden; }
 
-    .tile.side-tile-free {
-      outline: 2px solid #29b6f6;
-      box-shadow: 0 0 10px rgba(41, 182, 246, 0.65);
-    }
-    .tile.locked-side-tile {
-      outline: 2px solid #ff3d00;
-      box-shadow: 0 0 10px rgba(255, 61, 0, 0.75);
-    }
+    .tile.side-tile-free { outline: 2px solid #29b6f6; box-shadow: 0 0 10px rgba(41, 182, 246, 0.65); }
 
     .flying-tile {
       position: fixed;
@@ -743,7 +694,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
       gap: 4px;
       z-index: 20;
       flex-shrink: 0;
@@ -751,10 +702,10 @@
 
     .rack-header-strip {
       width: 876px;
-      max-width: 97vw;
-      height: 34px;
+      max-width: 94vw;
+      height: 32px;
       display: grid;
-      grid-template-columns: 155px 1fr auto;
+      grid-template-columns: 145px 1fr auto;
       align-items: center;
       gap: 6px;
       padding: 0 2px;
@@ -762,14 +713,14 @@
 
     .rack-header-left { display: flex; align-items: center; justify-content: flex-start; }
     .rack-header-center { display: flex; align-items: center; justify-content: center; }
-    .rack-header-right { display: flex; align-items: center; justify-content: flex-end; gap: 4px; overflow-x: auto; }
+    .rack-header-right { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
 
     .q-btn {
       background: linear-gradient(180deg, #275b7d 0%, #163a52 100%);
       color: #fff;
       border: 1px solid rgba(130, 200, 240, 0.35);
       border-radius: 5px;
-      height: 27px;
+      height: 26px;
       padding: 0 9px;
       font-size: 11px;
       font-weight: 700;
@@ -779,34 +730,19 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
-      transition: filter 0.12s, opacity 0.15s;
     }
-    .q-btn:hover:not(:disabled) { filter: brightness(1.14); }
-    .q-btn.green {
-      background: linear-gradient(180deg, #43a047 0%, #2e7d32 100%);
-      border-color: #81c784;
-    }
-    .q-btn.teal {
-      background: linear-gradient(180deg, #00897b 0%, #004d40 100%);
-      border-color: #4db6ac;
-    }
-    .q-btn.amber {
-      background: linear-gradient(180deg, #fb8c00 0%, #ef6c00 100%);
-      border-color: #ffcc80;
-    }
-
-    .q-btn.is-hidden-slot {
-      visibility: hidden;
-      pointer-events: none;
-    }
+    .q-btn.green { background: linear-gradient(180deg, #43a047 0%, #2e7d32 100%); border-color: #81c784; }
+    .q-btn.teal { background: linear-gradient(180deg, #00897b 0%, #004d40 100%); border-color: #4db6ac; }
+    .q-btn.amber { background: linear-gradient(180deg, #fb8c00 0%, #ef6c00 100%); border-color: #ffcc80; }
+    .q-btn.is-hidden-slot { visibility: hidden; pointer-events: none; }
 
     .total-badge {
       background: linear-gradient(180deg, #29487d 0%, #192f54 100%);
       border: 1px solid #64b5f6;
       border-radius: 14px;
-      height: 25px;
-      min-width: 126px;
-      padding: 0 12px;
+      height: 24px;
+      min-width: 120px;
+      padding: 0 10px;
       font-size: 11px;
       font-weight: 800;
       color: #fff;
@@ -815,33 +751,24 @@
       justify-content: center;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
     }
 
     .plus-wooden-rack {
       width: 876px;
-      max-width: 97vw;
+      max-width: 94vw;
       background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.04) 0px,
-          rgba(255, 255, 255, 0.04) 2px,
-          transparent 2px,
-          transparent 12px
-        ),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 2px, transparent 2px, transparent 12px),
         linear-gradient(180deg, var(--rack-gold-light) 0%, var(--rack-gold-mid) 52%, var(--rack-gold-dark) 100%);
       border-top: 2px solid #ffe082;
       border-left: 10px solid #8c5508;
       border-right: 10px solid #8c5508;
-      border-bottom: 7px solid #5e3703;
+      border-bottom: 6px solid #5e3703;
       border-radius: 8px;
-      padding: 5px 7px 6px;
-      box-shadow:
-        0 12px 26px rgba(0, 0, 0, 0.85),
-        inset 0 1px 2px rgba(255, 255, 255, 0.45);
+      padding: 4px 6px 5px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.45);
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       position: relative;
     }
 
@@ -854,21 +781,19 @@
       font-size: 11px;
       line-height: 28px;
       color: #4a2a02;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
     }
     .plus-wooden-rack::before { left: -7px; }
     .plus-wooden-rack::after { right: -7px; }
 
     .rack-emboss-text {
       position: absolute;
-      bottom: 12px;
+      bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 900;
       letter-spacing: 3px;
       color: rgba(110, 62, 4, 0.42);
-      text-shadow: 0 1px 0 rgba(255, 230, 150, 0.4);
       pointer-events: none;
       z-index: 1;
     }
@@ -883,88 +808,91 @@
       border-bottom: 3px solid #f7c85c;
       box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
       z-index: 2;
+      overflow: visible;
     }
 
     .rack-slot {
-      height: 61px;
+      height: 56px;
       background: transparent;
       border-radius: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.1s;
+      position: relative;
     }
 
     .rack-slot:hover { background: rgba(255, 255, 255, 0.12); }
-    .rack-slot.drop-hover {
-      background: rgba(255, 245, 157, 0.35) !important;
-      outline: 2px solid #ff6f00;
-    }
+    .rack-slot.drop-hover { background: rgba(255, 245, 157, 0.35) !important; outline: 2px solid #ff6f00; }
 
     /* =========================================================================
-       MOBİL YATAY EKRAN (LANDSCAPE) & DAR EKRAN UYUMU
+       IPHONE 17 PRO MAX & YATAY MOBİL EKRAN (LANDSCAPE) OPTİMİZASYONU
        ========================================================================= */
-    @media (max-height: 540px) and (orientation: landscape) {
+    @media (max-width: 960px) and (orientation: landscape) {
       .top-hud {
-        height: 32px;
-        padding: 2px 10px;
+        height: 30px;
+        padding: 2px 8px;
         grid-template-columns: auto 1fr auto;
       }
       .hud-pill { padding: 2px 7px; font-size: 10px; }
       .menu-trigger-btn { padding: 3px 9px; font-size: 10px; }
       .player-plate { height: 24px; }
       .plate-avatar { width: 22px; height: 24px; font-size: 11px; }
-      .plate-info { min-width: 92px; padding: 0 6px; font-size: 10px; gap: 4px; }
+      .plate-info { min-width: 96px; padding: 0 6px; font-size: 10px; gap: 4px; }
 
       .side-plate { width: 24px; }
-      .side-plate.left { left: 4px; }
-      .side-plate.right { right: 4px; }
+      .side-plate.left { left: 2px; }
+      .side-plate.right { right: 2px; }
       .side-plate .plate-avatar { width: 22px; height: 22px; font-size: 10px; }
-      .side-plate .vertical-name { padding: 4px 1px; font-size: 9px; max-height: 82px; }
-      .side-plate .side-score { font-size: 9px; }
+      .side-plate .vertical-name { padding: 4px 1px; font-size: 9px; max-height: 76px; }
+      .side-plate .side-score { font-size: 8.5px; }
 
-      .arena-wrapper { padding: 2px 34px; }
+      .arena-wrapper { padding: 2px 30px; }
       .grid-board-container {
-        height: 96%;
+        height: 98%;
         max-height: none;
-        grid-template-columns: 1fr 48px 118px;
-        gap: 4px;
+        grid-template-columns: 1fr 44px 86px;
+        gap: 3px;
       }
       .grid-panel { padding: 4px; }
-      .main-melds-panel::before { font-size: 20px; }
+      .main-melds-panel::before { font-size: 18px; }
       .mode-tag { font-size: 8px; padding: 1px; }
-      .deck-tile-btn { width: 30px; height: 36px; font-size: 11px; }
-      .tile.medium { width: 30px; height: 36px; }
-      .tile.medium .tile-num { font-size: 14px; }
-      .tile.small { width: 22px; height: 29px; }
+      .deck-tile-btn { width: 28px; height: 34px; font-size: 10px; }
+      .tile.medium { width: 28px; height: 34px; }
+      .tile.medium .tile-num { font-size: 13px; }
+      .tile.small { width: 21px; height: 28px; }
       .tile.small .tile-num { font-size: 11px; }
 
-      .corner-discard { width: 30px; height: 38px; }
-      .discard-top-left, .discard-bottom-left { left: 32px; }
-      .discard-top-right, .discard-bottom-right { right: 32px; }
+      .corner-discard { width: 28px; height: 36px; }
+      .discard-top-left, .discard-bottom-left { left: 28px; }
+      .discard-top-right, .discard-bottom-right { right: 28px; }
 
-      .bottom-rack-section { padding-bottom: 3px; gap: 2px; }
+      .bottom-rack-section { padding-bottom: 2px; gap: 2px; }
       .rack-header-strip {
-        height: 26px;
-        grid-template-columns: 118px auto 1fr;
+        height: 24px;
+        grid-template-columns: 116px auto 1fr;
         gap: 4px;
+        max-width: 92vw;
       }
-      .total-badge { height: 22px; min-width: 96px; padding: 0 8px; font-size: 10px; }
-      .q-btn { height: 23px; padding: 0 6px; font-size: 9.5px; }
+      .total-badge { height: 20px; min-width: 92px; padding: 0 7px; font-size: 9.5px; }
+      .q-btn { height: 22px; padding: 0 6px; font-size: 9.5px; }
 
       .plus-wooden-rack {
+        max-width: 92vw;
         border-left-width: 6px;
         border-right-width: 6px;
         border-bottom-width: 4px;
-        padding: 3px 4px 4px;
+        padding: 3px 4px;
         gap: 3px;
       }
       .plus-wooden-rack::before, .plus-wooden-rack::after { display: none; }
       .rack-emboss-text { display: none; }
-      .rack-slot { height: 42px; }
-      .tile-num { font-size: 15px; }
-      .tile-dot { width: 6px; height: 6px; }
+      .plus-rack-row { padding: 1px; border-bottom-width: 2px; }
+      .rack-slot { height: 41px; }
+      .rack-slot .tile { border-radius: 3px; border-bottom-width: 2px; padding: 1px; }
+      .tile-num { font-size: 14px; letter-spacing: -0.5px; }
+      .tile-dot { width: 5px; height: 5px; margin-bottom: 0; }
+      .tile.is-selected { transform: translateY(-3px) scale(1.02) !important; }
     }
 
     @media (max-width: 680px) and (orientation: portrait) {
@@ -972,10 +900,10 @@
       .hud-center { display: none; }
       .rack-header-strip { grid-template-columns: auto 1fr; }
       .rack-header-center { display: none; }
-      .arena-wrapper { padding: 4px 36px; }
-      .grid-board-container { grid-template-columns: 1fr 48px 104px; gap: 4px; }
-      .rack-slot { height: 48px; }
-      .tile-num { font-size: 17px; }
+      .arena-wrapper { padding: 4px 34px; }
+      .grid-board-container { grid-template-columns: 1fr 44px 88px; gap: 4px; }
+      .rack-slot { height: 46px; }
+      .tile-num { font-size: 16px; }
     }
   </style>
 </head>
@@ -1175,9 +1103,6 @@
   </div>
 
   <script>
-    /* =========================================================================
-       0. SES EFEKTLERİ, MENÜ VE İSTATİSTİK YÖNETİMİ
-       ========================================================================= */
     class SoundFX {
       static ctx = null;
       static enabled = true;
@@ -1242,11 +1167,8 @@
     function toggleFullscreenMode() {
       document.getElementById('gameDropdownMenu').classList.remove('open');
       try {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen?.();
-        } else {
-          document.exitFullscreen?.();
-        }
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
       } catch (e) {
         showToast('Tam ekran bu tarayıcıda desteklenmiyor.');
       }
@@ -1318,14 +1240,9 @@
     }
 
     function closeModalOnBg(e, modalId) {
-      if (e.target.id === modalId) {
-        document.getElementById(modalId).style.display = 'none';
-      }
+      if (e.target.id === modalId) document.getElementById(modalId).style.display = 'none';
     }
 
-    /* =========================================================================
-       1. 4'LÜ, 5'Lİ+ PER DİZİCİ MOTOR (OkeyHandSolver v3)
-       ========================================================================= */
     class OkeyHandSolver {
       static solve(hand, options = {}) {
         const { preserveOkeyIfEnough = false, threshold = 101 } = options;
@@ -1344,16 +1261,11 @@
         }
 
         const res = this._solveCore(normals, jokers);
-        return {
-          ...res,
-          leftover: this.sortLeftoversSmart(res.leftover),
-          bestPairs: this.findBestPairs(normals, jokers)
-        };
+        return { ...res, leftover: this.sortLeftoversSmart(res.leftover), bestPairs: this.findBestPairs(normals, jokers) };
       }
 
       static _solveCore(normals, jokers) {
         const candidateMelds = this.generateAllValidMelds(normals, jokers);
-
         candidateMelds.sort((a, b) => {
           const weightA = a.score + (a.tiles.length >= 4 ? a.tiles.length * 4 : 0);
           const weightB = b.score + (b.tiles.length >= 4 ? b.tiles.length * 4 : 0);
@@ -1363,37 +1275,24 @@
         const suffixMaxWeight = new Array(candidateMelds.length + 1).fill(0);
         for (let i = candidateMelds.length - 1; i >= 0; i--) {
           const m = candidateMelds[i];
-          const w = m.score + (m.tiles.length >= 4 ? m.tiles.length * 4 : 0);
-          suffixMaxWeight[i] = suffixMaxWeight[i + 1] + w;
+          suffixMaxWeight[i] = suffixMaxWeight[i + 1] + m.score + (m.tiles.length >= 4 ? m.tiles.length * 4 : 0);
         }
 
-        let bestWeight = 0;
-        let bestScore = 0;
-        let bestSelection = [];
+        let bestWeight = 0, bestScore = 0, bestSelection = [];
         const usedIds = new Set();
 
         const backtrack = (index, currentWeight, currentScore, currentMelds) => {
           if (currentWeight > bestWeight || (currentWeight === bestWeight && currentScore > bestScore)) {
-            bestWeight = currentWeight;
-            bestScore = currentScore;
-            bestSelection = [...currentMelds];
+            bestWeight = currentWeight; bestScore = currentScore; bestSelection = [...currentMelds];
           }
-
-          if (index >= candidateMelds.length) return;
-          if (currentWeight + suffixMaxWeight[index] < bestWeight) return;
-
+          if (index >= candidateMelds.length || currentWeight + suffixMaxWeight[index] < bestWeight) return;
           for (let i = index; i < candidateMelds.length; i++) {
             if (currentWeight + suffixMaxWeight[i] < bestWeight) break;
-
             const meld = candidateMelds[i];
             if (meld.tiles.some(t => usedIds.has(t.id))) continue;
-
-            const w = meld.score + (meld.tiles.length >= 4 ? meld.tiles.length * 4 : 0);
             for (const t of meld.tiles) usedIds.add(t.id);
             currentMelds.push(meld);
-
-            backtrack(i + 1, currentWeight + w, currentScore + meld.score, currentMelds);
-
+            backtrack(i + 1, currentWeight + meld.score + (meld.tiles.length >= 4 ? meld.tiles.length * 4 : 0), currentScore + meld.score, currentMelds);
             currentMelds.pop();
             for (const t of meld.tiles) usedIds.delete(t.id);
           }
@@ -1401,46 +1300,33 @@
 
         backtrack(0, 0, 0, []);
         bestSelection.sort((a, b) => (b.tiles.length - a.tiles.length) || (b.score - a.score));
-
         const finalUsedIds = new Set(bestSelection.flatMap(m => m.tiles.map(t => t.id)));
-        const allTiles = [...normals, ...jokers];
-        const leftover = allTiles.filter(t => !finalUsedIds.has(t.id));
-
-        return { bestMelds: bestSelection, totalScore: bestScore, leftover };
+        return { bestMelds: bestSelection, totalScore: bestScore, leftover: [...normals, ...jokers].filter(t => !finalUsedIds.has(t.id)) };
       }
 
       static generateAllValidMelds(normals, jokers) {
         const melds = [];
         const colors = ['RED', 'BLACK', 'BLUE', 'YELLOW'];
-
         for (let val = 1; val <= 13; val++) {
           const byColor = {};
           for (const c of colors) byColor[c] = normals.filter(t => t.value === val && t.color === c);
           const colorSubsets = this.getSubsets(colors).filter(s => s.length >= 1 && s.length <= 4);
-
           for (const subset of colorSubsets) {
-            const tileChoices = this.cartesianProduct(subset.map(c => byColor[c]));
-            for (const chosenNormals of tileChoices) {
+            for (const chosenNormals of this.cartesianProduct(subset.map(c => byColor[c]))) {
               const neededJokers = Math.max(0, 3 - chosenNormals.length);
               for (let jCount = neededJokers; jCount <= jokers.length && chosenNormals.length + jCount <= 4; jCount++) {
-                const tiles = [...chosenNormals, ...jokers.slice(0, jCount)];
-                melds.push({ type: 'SET', tiles, score: val * tiles.length });
+                melds.push({ type: 'SET', tiles: [...chosenNormals, ...jokers.slice(0, jCount)], score: val * (chosenNormals.length + jCount) });
               }
             }
           }
         }
-
         for (const color of colors) {
           const colorTiles = normals.filter(t => t.color === color);
-          if (colorTiles.length === 0) continue;
-
+          if (!colorTiles.length) continue;
           for (let start = 1; start <= 12; start++) {
             const maxLen = start === 1 ? 13 : (14 - start + 1);
             for (let len = 3; len <= maxLen; len++) {
-              const sequenceVals = [];
-              for (let step = 0; step < len; step++) {
-                sequenceVals.push(((start - 1 + step) % 13) + 1);
-              }
+              const sequenceVals = Array.from({ length: len }, (_, step) => ((start - 1 + step) % 13) + 1);
               this.buildRunCombinations(sequenceVals, colorTiles, jokers, 0, [], 0, melds);
             }
           }
@@ -1450,22 +1336,16 @@
 
       static buildRunCombinations(seqVals, colorTiles, jokers, idx, currentTiles, usedJokers, melds) {
         if (idx === seqVals.length) {
-          if (usedJokers < seqVals.length) {
-            const score = seqVals.reduce((sum, v) => sum + v, 0);
-            melds.push({ type: 'RUN', tiles: [...currentTiles], score });
-          }
+          if (usedJokers < seqVals.length) melds.push({ type: 'RUN', tiles: [...currentTiles], score: seqVals.reduce((s, v) => s + v, 0) });
           return;
         }
-        const targetVal = seqVals[idx];
-        const matchingTiles = colorTiles.filter(t => t.value === targetVal && !currentTiles.some(ct => ct.id === t.id));
-
+        const matchingTiles = colorTiles.filter(t => t.value === seqVals[idx] && !currentTiles.some(ct => ct.id === t.id));
         for (const tile of matchingTiles) {
           currentTiles.push(tile);
           this.buildRunCombinations(seqVals, colorTiles, jokers, idx + 1, currentTiles, usedJokers, melds);
           currentTiles.pop();
         }
-
-        if (usedJokers < jokers.length && (matchingTiles.length === 0 || seqVals.length <= 6)) {
+        if (usedJokers < jokers.length && (!matchingTiles.length || seqVals.length <= 6)) {
           currentTiles.push(jokers[usedJokers]);
           this.buildRunCombinations(seqVals, colorTiles, jokers, idx + 1, currentTiles, usedJokers + 1, melds);
           currentTiles.pop();
@@ -1474,176 +1354,99 @@
 
       static sortLeftoversSmart(leftover) {
         if (leftover.length <= 1) return leftover;
-        const pool = [...leftover];
-        const arranged = [];
-
-        for (let i = pool.length - 1; i >= 0; i--) {
-          if (pool[i].isOkey) arranged.push(pool.splice(i, 1)[0]);
-        }
-
+        const pool = [...leftover], arranged = [];
+        for (let i = pool.length - 1; i >= 0; i--) if (pool[i].isOkey) arranged.push(pool.splice(i, 1)[0]);
         pool.sort((a, b) => a.value - b.value || a.color.localeCompare(b.color));
         const used = new Set();
         for (let i = 0; i < pool.length; i++) {
           if (used.has(pool[i].id)) continue;
           for (let j = i + 1; j < pool.length; j++) {
-            if (used.has(pool[j].id)) continue;
-            if (pool[i].value === pool[j].value && pool[i].color !== pool[j].color) {
-              used.add(pool[i].id);
-              used.add(pool[j].id);
-              arranged.push(pool[i], pool[j]);
-              break;
+            if (!used.has(pool[j].id) && pool[i].value === pool[j].value && pool[i].color !== pool[j].color) {
+              used.add(pool[i].id); used.add(pool[j].id); arranged.push(pool[i], pool[j]); break;
             }
           }
         }
-
-        const rest = pool.filter(t => !used.has(t.id));
         const colorOrder = { RED: 1, BLACK: 2, BLUE: 3, YELLOW: 4 };
-        rest.sort((a, b) => (colorOrder[a.color] - colorOrder[b.color]) || (a.value - b.value));
-        arranged.push(...rest);
-
+        arranged.push(...pool.filter(t => !used.has(t.id)).sort((a, b) => (colorOrder[a.color] - colorOrder[b.color]) || (a.value - b.value)));
         return arranged;
       }
 
       static findBestPairs(normals, jokers) {
-        const pairs = [];
-        const usedIds = new Set();
-        const sortedNormals = [...normals].sort((a, b) => b.value - a.value);
-
+        const pairs = [], usedIds = new Set(), sortedNormals = [...normals].sort((a, b) => b.value - a.value);
         for (let i = 0; i < sortedNormals.length; i++) {
           if (usedIds.has(sortedNormals[i].id)) continue;
           for (let j = i + 1; j < sortedNormals.length; j++) {
-            if (usedIds.has(sortedNormals[j].id)) continue;
-            if (sortedNormals[i].color === sortedNormals[j].color && sortedNormals[i].value === sortedNormals[j].value) {
-              usedIds.add(sortedNormals[i].id);
-              usedIds.add(sortedNormals[j].id);
-              pairs.push([sortedNormals[i], sortedNormals[j]]);
-              break;
+            if (!usedIds.has(sortedNormals[j].id) && sortedNormals[i].color === sortedNormals[j].color && sortedNormals[i].value === sortedNormals[j].value) {
+              usedIds.add(sortedNormals[i].id); usedIds.add(sortedNormals[j].id); pairs.push([sortedNormals[i], sortedNormals[j]]); break;
             }
           }
         }
-        const remainingNormals = sortedNormals.filter(t => !usedIds.has(t.id));
+        const remaining = sortedNormals.filter(t => !usedIds.has(t.id));
         let jokerIdx = 0;
-        for (const single of remainingNormals) {
-          if (jokerIdx < jokers.length) pairs.push([single, jokers[jokerIdx++]]);
-        }
+        for (const single of remaining) if (jokerIdx < jokers.length) pairs.push([single, jokers[jokerIdx++]]);
         if (jokers.length - jokerIdx === 2) pairs.push([jokers[0], jokers[1]]);
         return pairs;
       }
 
-      static getSubsets(arr) {
-        return arr.reduce((subsets, value) => subsets.concat(subsets.map(set => [value, ...set])), [[]]);
-      }
-
-      static cartesianProduct(arrays) {
-        if (arrays.some(a => a.length === 0)) return [];
-        return arrays.reduce((acc, curr) => acc.flatMap(d => curr.map(e => [...d, e])), [[]]);
-      }
+      static getSubsets(arr) { return arr.reduce((s, v) => s.concat(s.map(set => [v, ...set])), [[]]); }
+      static cartesianProduct(arrays) { return arrays.some(a => !a.length) ? [] : arrays.reduce((a, c) => a.flatMap(d => c.map(e => [...d, e])), [[]]); }
     }
 
-    /* =========================================================================
-       2. İŞLEME VE OKEY ÇALMA MOTORU
-       ========================================================================= */
     class OkeyLayoffEngine {
       static getValidLayoffs(tile, tableMelds, options = {}) {
         const { playerOpenedAsPairs = false, someoneOpenedPairs = false, isDiscardCheck = false } = options;
         const validActions = [];
-
         for (const meld of tableMelds) {
-          if (!isDiscardCheck) {
-            if (!playerOpenedAsPairs && meld.type === 'PAIR' && !someoneOpenedPairs) continue;
-          }
-
+          if (!isDiscardCheck && !playerOpenedAsPairs && meld.type === 'PAIR' && !someoneOpenedPairs) continue;
           const jokerIndex = meld.tiles.findIndex(t => t.isOkey);
-          if (jokerIndex !== -1 && !tile.isOkey) {
-            if (this.canReplaceJokerInMeld(tile, meld, jokerIndex)) {
-              validActions.push({
-                actionType: 'STEAL_OKEY',
-                meldId: meld.id,
-                replaceIndex: jokerIndex,
-                stolenOkey: meld.tiles[jokerIndex]
-              });
-            }
+          if (jokerIndex !== -1 && !tile.isOkey && this.canReplaceJokerInMeld(tile, meld, jokerIndex)) {
+            validActions.push({ actionType: 'STEAL_OKEY', meldId: meld.id, replaceIndex: jokerIndex, stolenOkey: meld.tiles[jokerIndex] });
           }
-
-          if (meld.type === 'SET') {
-            if (this.canAddToSet(tile, meld)) {
-              validActions.push({ actionType: 'APPEND_SET', meldId: meld.id, position: 'END' });
-            }
-          } else if (meld.type === 'RUN') {
-            const runPositions = this.canAddToRun(tile, meld);
-            for (const pos of runPositions) {
-              validActions.push({ actionType: 'APPEND_RUN', meldId: meld.id, position: pos });
-            }
+          if (meld.type === 'SET' && this.canAddToSet(tile, meld)) validActions.push({ actionType: 'APPEND_SET', meldId: meld.id, position: 'END' });
+          else if (meld.type === 'RUN') {
+            for (const pos of this.canAddToRun(tile, meld)) validActions.push({ actionType: 'APPEND_RUN', meldId: meld.id, position: pos });
           }
         }
         return validActions;
       }
 
-      static isTilePlayableOnTable(tile, tableMelds) {
-        if (tile.isOkey) return false;
-        return this.getValidLayoffs(tile, tableMelds, { isDiscardCheck: true }).length > 0;
-      }
-
+      static isTilePlayableOnTable(tile, tableMelds) { return !tile.isOkey && this.getValidLayoffs(tile, tableMelds, { isDiscardCheck: true }).length > 0; }
       static canAddToSet(tile, meld) {
         if (meld.tiles.length >= 4) return false;
-        const nonOkeyTiles = meld.tiles.filter(t => !t.isOkey);
-        if (nonOkeyTiles.length === 0) return false;
+        const normals = meld.tiles.filter(t => !t.isOkey);
+        if (!normals.length) return false;
         if (tile.isOkey) return true;
-        if (tile.value !== nonOkeyTiles[0].value) return false;
-        const existingColors = new Set(nonOkeyTiles.map(t => t.color));
-        return !existingColors.has(tile.color);
+        return tile.value === normals[0].value && !new Set(normals.map(t => t.color)).has(tile.color);
       }
 
       static canAddToRun(tile, meld) {
         const positions = [];
         if (meld.tiles.length >= 13) return positions;
         const resolved = this.resolveRunValues(meld.tiles);
-        if (!resolved) return positions;
-        const { color, values } = resolved;
-        if (!tile.isOkey && tile.color !== color) return positions;
-
-        const firstVal = values[0];
-        const lastVal = values[values.length - 1];
-
-        if (firstVal > 1) {
-          if (tile.isOkey || tile.value === firstVal - 1) positions.push('START');
-        }
-        if (lastVal !== 1 || values.length === 1) {
-          const neededEndVal = lastVal === 13 ? 1 : lastVal + 1;
-          if (tile.isOkey || tile.value === neededEndVal) positions.push('END');
-        }
+        if (!resolved || (!tile.isOkey && tile.color !== resolved.color)) return positions;
+        const firstVal = resolved.values[0], lastVal = resolved.values[resolved.values.length - 1];
+        if (firstVal > 1 && (tile.isOkey || tile.value === firstVal - 1)) positions.push('START');
+        if ((lastVal !== 1 || resolved.values.length === 1) && (tile.isOkey || tile.value === (lastVal === 13 ? 1 : lastVal + 1))) positions.push('END');
         return positions;
       }
 
       static canReplaceJokerInMeld(tile, meld, jokerIndex) {
         if (meld.type === 'PAIR') {
-          const otherTile = meld.tiles[jokerIndex === 0 ? 1 : 0];
-          if (otherTile.isOkey) return false;
-          return tile.color === otherTile.color && tile.value === otherTile.value;
+          const other = meld.tiles[jokerIndex === 0 ? 1 : 0];
+          return !other.isOkey && tile.color === other.color && tile.value === other.value;
         }
-        if (meld.type === 'SET') {
-          return this.canAddToSet(tile, { ...meld, tiles: meld.tiles.filter((_, idx) => idx !== jokerIndex) });
-        }
-        if (meld.type === 'RUN') {
-          const resolved = this.resolveRunValues(meld.tiles);
-          if (!resolved) return false;
-          return tile.color === resolved.color && tile.value === resolved.values[jokerIndex];
-        }
-        return false;
+        if (meld.type === 'SET') return this.canAddToSet(tile, { ...meld, tiles: meld.tiles.filter((_, idx) => idx !== jokerIndex) });
+        const resolved = this.resolveRunValues(meld.tiles);
+        return !!resolved && tile.color === resolved.color && tile.value === resolved.values[jokerIndex];
       }
 
       static resolveRunValues(tiles) {
-        const firstNormalIdx = tiles.findIndex(t => !t.isOkey);
-        if (firstNormalIdx === -1) return null;
-        const color = tiles[firstNormalIdx].color;
-        const values = new Array(tiles.length);
-        values[firstNormalIdx] = tiles[firstNormalIdx].value;
-
-        for (let i = firstNormalIdx - 1; i >= 0; i--) {
-          values[i] = values[i + 1] - 1;
-          if (values[i] < 1) return null;
-        }
-        for (let i = firstNormalIdx + 1; i < tiles.length; i++) {
+        const firstIdx = tiles.findIndex(t => !t.isOkey);
+        if (firstIdx === -1) return null;
+        const color = tiles[firstIdx].color, values = new Array(tiles.length);
+        values[firstIdx] = tiles[firstIdx].value;
+        for (let i = firstIdx - 1; i >= 0; i--) { values[i] = values[i + 1] - 1; if (values[i] < 1) return null; }
+        for (let i = firstIdx + 1; i < tiles.length; i++) {
           const prev = values[i - 1];
           if (prev === 1 && i > 1) return null;
           values[i] = prev === 13 ? 1 : prev + 1;
@@ -1652,17 +1455,10 @@
       }
     }
 
-    /* =========================================================================
-       3. PRO AKILLI BOT MOTORU (SmartBotEngine)
-       ========================================================================= */
     class SmartBotEngine {
       static getSeenTileCounts(gameState) {
         const seen = {};
-        const add = (t) => {
-          if (!t || t.isOkey) return;
-          const k = `${t.color}_${t.value}`;
-          seen[k] = (seen[k] || 0) + 1;
-        };
+        const add = (t) => { if (t && !t.isOkey) seen[`${t.color}_${t.value}`] = (seen[`${t.color}_${t.value}`] || 0) + 1; };
         if (gameState.indicatorTile) add(gameState.indicatorTile);
         gameState.tableMelds.forEach(m => m.tiles.forEach(add));
         gameState.players.forEach(p => p.discardPile.forEach(add));
@@ -1670,146 +1466,73 @@
       }
 
       static isDangerState(botIdx, gameState) {
-        const nextPlayer = gameState.players[(botIdx + 1) % 4];
-        const anyCloseToWin = gameState.players.some(p => p.id !== botIdx && p.hasOpened && p.hand.length <= 4);
-        return (nextPlayer.hasOpened && nextPlayer.hand.length <= 5) || anyCloseToWin;
+        const next = gameState.players[(botIdx + 1) % 4];
+        return (next.hasOpened && next.hand.length <= 5) || gameState.players.some(p => p.id !== botIdx && p.hasOpened && p.hand.length <= 4);
       }
 
       static shouldTakeSideTile(bot, sideTile, gameState) {
         if (!sideTile) return false;
-        const isSmart = gameConfig.botDifficulty === 'SMART';
-
         if (!bot.hasOpened) {
           const sim = OkeyHandSolver.solve([...bot.hand, sideTile]);
           const usedSide = !sim.leftover.some(t => t.id === sideTile.id);
-          if (sim.totalScore >= gameState.currentThreshold && usedSide) return true;
-          if (sim.bestPairs.length >= gameState.currentPairThreshold) {
-            const usedInPair = sim.bestPairs.flat().some(t => t.id === sideTile.id);
-            if (usedInPair) return true;
-          }
-          return false;
-        } else {
-          if (OkeyLayoffEngine.isTilePlayableOnTable(sideTile, gameState.tableMelds)) return true;
-          if (isSmart) {
-            const before = OkeyHandSolver.solve(bot.hand);
-            const after = OkeyHandSolver.solve([...bot.hand, sideTile]);
-            if (after.bestMelds.length > before.bestMelds.length) return true;
-          }
-          return false;
+          return (sim.totalScore >= gameState.currentThreshold && usedSide) || (sim.bestPairs.length >= gameState.currentPairThreshold && sim.bestPairs.flat().some(t => t.id === sideTile.id));
         }
+        if (OkeyLayoffEngine.isTilePlayableOnTable(sideTile, gameState.tableMelds)) return true;
+        return gameConfig.botDifficulty === 'SMART' && OkeyHandSolver.solve([...bot.hand, sideTile]).bestMelds.length > OkeyHandSolver.solve(bot.hand).bestMelds.length;
       }
 
       static planMeldsAndLayoffs(bot, gameState) {
-        const isSmart = gameConfig.botDifficulty === 'SMART';
-        const jokers = bot.hand.filter(t => t.isOkey);
-        const normals = bot.hand.filter(t => !t.isOkey);
-
-        if (isSmart && !bot.hasOpened && jokers.length > 0) {
+        const jokers = bot.hand.filter(t => t.isOkey), normals = bot.hand.filter(t => !t.isOkey);
+        if (gameConfig.botDifficulty === 'SMART' && !bot.hasOpened && jokers.length > 0) {
           const noJokerSol = OkeyHandSolver.solve(normals);
-          if (noJokerSol.totalScore >= gameState.currentThreshold) {
-            return { openType: 'MELDS', solution: noJokerSol, keptOkey: true };
-          }
-          if (noJokerSol.bestPairs.length >= gameState.currentPairThreshold) {
-            return { openType: 'PAIRS', solution: noJokerSol, keptOkey: true };
-          }
+          if (noJokerSol.totalScore >= gameState.currentThreshold) return { openType: 'MELDS', solution: noJokerSol };
+          if (noJokerSol.bestPairs.length >= gameState.currentPairThreshold) return { openType: 'PAIRS', solution: noJokerSol };
         }
-
         const fullSol = OkeyHandSolver.solve(bot.hand);
         if (!bot.hasOpened) {
-          if (fullSol.totalScore >= gameState.currentThreshold) {
-            return { openType: 'MELDS', solution: fullSol, keptOkey: false };
-          }
-          if (fullSol.bestPairs.length >= gameState.currentPairThreshold) {
-            return { openType: 'PAIRS', solution: fullSol, keptOkey: false };
-          }
+          if (fullSol.totalScore >= gameState.currentThreshold) return { openType: 'MELDS', solution: fullSol };
+          if (fullSol.bestPairs.length >= gameState.currentPairThreshold) return { openType: 'PAIRS', solution: fullSol };
         }
-        return { openType: 'NONE', solution: fullSol, keptOkey: false };
+        return { openType: 'NONE', solution: fullSol };
       }
 
       static chooseDiscardTile(bot, gameState) {
         const isSmart = gameConfig.botDifficulty === 'SMART';
         const postSolve = OkeyHandSolver.solve(bot.hand);
-        let candidates = postSolve.leftover.length > 0 ? postSolve.leftover : bot.hand;
-
-        if (bot.hand.length === 1 && bot.hand[0].isOkey) {
-          return bot.hand[0];
-        }
-
+        const candidates = postSolve.leftover.length > 0 ? postSolve.leftover : bot.hand;
+        if (bot.hand.length === 1 && bot.hand[0].isOkey) return bot.hand[0];
         let safeCandidates = candidates.filter(t => !t.isOkey && !OkeyLayoffEngine.isTilePlayableOnTable(t, gameState.tableMelds));
-
-        if (isSmart && safeCandidates.length === 0 && postSolve.bestMelds.length > 0) {
+        if (isSmart && !safeCandidates.length && postSolve.bestMelds.length > 0) {
           const danger = this.isDangerState(bot.id, gameState);
-          const sortedMelds = [...postSolve.bestMelds].sort((a, b) => a.score - b.score);
-          for (const meld of sortedMelds) {
+          for (const meld of [...postSolve.bestMelds].sort((a, b) => a.score - b.score)) {
             const safeInMeld = meld.tiles.filter(t => !t.isOkey && !OkeyLayoffEngine.isTilePlayableOnTable(t, gameState.tableMelds));
-            if (safeInMeld.length > 0 && (danger || bot.hasOpened)) {
-              safeCandidates = safeInMeld;
-              break;
-            }
+            if (safeInMeld.length && (danger || bot.hasOpened)) { safeCandidates = safeInMeld; break; }
           }
         }
-
         if (safeCandidates.length > 0) {
-          if (!isSmart) {
-            safeCandidates.sort((a, b) => b.value - a.value);
-            return safeCandidates[0];
-          }
-
+          if (!isSmart) return safeCandidates.sort((a, b) => b.value - a.value)[0];
           const seen = this.getSeenTileCounts(gameState);
-          safeCandidates.sort((a, b) => {
-            const deadScoreA = this.evaluateDeadTileScore(a, bot.hand, seen);
-            const deadScoreB = this.evaluateDeadTileScore(b, bot.hand, seen);
-            const weightVal = bot.hasOpened ? 1.5 : 0.6;
-            return (deadScoreB + b.value * weightVal) - (deadScoreA + a.value * weightVal);
-          });
-          return safeCandidates[0];
+          return safeCandidates.sort((a, b) => (this.evaluateDeadTileScore(b, bot.hand, seen) + b.value * (bot.hasOpened ? 1.5 : 0.6)) - (this.evaluateDeadTileScore(a, bot.hand, seen) + a.value * (bot.hasOpened ? 1.5 : 0.6)))[0];
         }
-
         const nonOkeys = candidates.filter(t => !t.isOkey);
-        if (nonOkeys.length > 0) {
-          nonOkeys.sort((a, b) => a.value - b.value);
-          return nonOkeys[0];
-        }
-        return candidates[0];
+        return nonOkeys.length ? nonOkeys.sort((a, b) => a.value - b.value)[0] : candidates[0];
       }
 
       static evaluateDeadTileScore(tile, hand, seen) {
-        let deadScore = 0;
-        const sameValFriends = hand.filter(t => t.id !== tile.id && !t.isOkey && t.value === tile.value).length;
-        const sameColorNeighbors = hand.filter(t => t.id !== tile.id && !t.isOkey && t.color === tile.color && Math.abs(t.value - tile.value) <= 2).length;
-
-        if (sameValFriends === 0) deadScore += 12;
-        if (sameColorNeighbors === 0) deadScore += 12;
-
-        const prevKey = `${tile.color}_${tile.value - 1}`;
-        const nextKey = `${tile.color}_${tile.value + 1}`;
-        if ((seen[prevKey] || 0) >= 2 && (seen[nextKey] || 0) >= 2) {
-          deadScore += 25;
-        }
-        return deadScore;
+        let score = 0;
+        if (!hand.some(t => t.id !== tile.id && !t.isOkey && t.value === tile.value)) score += 12;
+        if (!hand.some(t => t.id !== tile.id && !t.isOkey && t.color === tile.color && Math.abs(t.value - tile.value) <= 2)) score += 12;
+        if ((seen[`${tile.color}_${tile.value - 1}`] || 0) >= 2 && (seen[`${tile.color}_${tile.value + 1}`] || 0) >= 2) score += 25;
+        return score;
       }
     }
 
-    /* =========================================================================
-       4. OYUN DURUMU VE ANİMASYON YÖNETİCİSİ (2x16 = 32 Geniş & Sıkı Yuva)
-       ========================================================================= */
-    const ROW_SIZE = 16;
-    const RACK_SIZE = ROW_SIZE * 2;
+    const ROW_SIZE = 16, RACK_SIZE = ROW_SIZE * 2;
     let gameConfig = { mode: 'STANDARD', totalRounds: 5, botDifficulty: 'SMART' };
     let gameState = {
-      round: 1,
-      dealerIndex: 3,
-      currentPlayer: 0,
-      phase: 'DRAW',
-      drawPile: [],
-      indicatorTile: null,
-      tableMelds: [],
-      currentThreshold: 101,
-      currentPairThreshold: 5,
-      someoneOpenedPairs: false,
-      sideTakenTile: null,
-      sideTileCommitted: false,
-      openedThisTurn: false,
+      round: 1, dealerIndex: 3, currentPlayer: 0, phase: 'DRAW', drawPile: [], indicatorTile: null,
+      tableMelds: [], currentThreshold: 101, currentPairThreshold: 5, someoneOpenedPairs: false,
+      sideTakenTile: null, openedThisTurn: false,
       players: [
         { id: 0, name: 'Sen', isBot: false, totalScore: 0, inRoundPenalty: 0, hasOpened: false, openedAsPairs: false, hand: [], discardPile: [] },
         { id: 1, name: 'Hasan A.', isBot: true, totalScore: 0, inRoundPenalty: 0, hasOpened: false, openedAsPairs: false, hand: [], discardPile: [] },
@@ -1818,113 +1541,64 @@
       ]
     };
 
-    let rackSlots = new Array(RACK_SIZE).fill(null);
-    let selectedSlotIndex = null;
-    let newlyAddedMeldIds = new Set();
-    let flashedMeldId = null;
+    let rackSlots = new Array(RACK_SIZE).fill(null), selectedSlotIndex = null, newlyAddedMeldIds = new Set(), flashedMeldId = null;
     let lastClickTracker = { slotIndex: -1, timestamp: 0 };
 
     function captureRackPositions() {
-      const posMap = new Map();
-      document.querySelectorAll('#woodenRack .tile').forEach(el => {
-        const id = Number(el.dataset.tileId);
-        if (id) posMap.set(id, el.getBoundingClientRect());
-      });
-      return posMap;
+      const map = new Map();
+      document.querySelectorAll('#woodenRack .tile').forEach(el => { if (el.dataset.tileId) map.set(Number(el.dataset.tileId), el.getBoundingClientRect()); });
+      return map;
     }
 
     function animateRackReorder(oldPositions) {
-      if (!oldPositions || oldPositions.size === 0) return;
-
+      if (!oldPositions || !oldPositions.size) return;
       let soundStep = 0;
       document.querySelectorAll('#woodenRack .tile').forEach(el => {
-        const id = Number(el.dataset.tileId);
-        const oldRect = oldPositions.get(id);
+        const oldRect = oldPositions.get(Number(el.dataset.tileId));
         if (!oldRect) return;
-
-        const newRect = el.getBoundingClientRect();
-        const dx = oldRect.left - newRect.left;
-        const dy = oldRect.top - newRect.top;
-
+        const newRect = el.getBoundingClientRect(), dx = oldRect.left - newRect.left, dy = oldRect.top - newRect.top;
         if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
-          el.style.transition = 'none';
-          el.style.transform = `translate(${dx}px, ${dy}px) scale(1.04)`;
-          el.style.zIndex = '30';
-
-          if (soundStep < 5) {
-            const pitch = 900 + soundStep * 55;
-            setTimeout(() => SoundFX.playTileClick(pitch), soundStep * 35);
-            soundStep++;
-          }
-
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              el.style.transition = 'transform 0.34s cubic-bezier(0.2, 0.95, 0.3, 1.04)';
-              el.style.transform = '';
-              setTimeout(() => {
-                el.style.transition = '';
-                el.style.zIndex = '';
-              }, 350);
-            });
-          });
+          el.style.transition = 'none'; el.style.transform = `translate(${dx}px, ${dy}px) scale(1.03)`; el.style.zIndex = '30';
+          if (soundStep < 5) { setTimeout(() => SoundFX.playTileClick(900 + soundStep * 55), soundStep * 35); soundStep++; }
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            el.style.transition = 'transform 0.34s cubic-bezier(0.2, 0.95, 0.3, 1.04)'; el.style.transform = '';
+            setTimeout(() => { el.style.transition = ''; el.style.zIndex = ''; }, 350);
+          }));
         }
       });
     }
 
-    function getPlayerDiscardSlotEl(playerIdx) {
-      if (playerIdx === 0) return document.getElementById('rightDiscardSlot');
-      if (playerIdx === 1) return document.getElementById('topRightDiscardSlot');
-      if (playerIdx === 2) return document.getElementById('topLeftDiscardSlot');
-      if (playerIdx === 3) return document.getElementById('leftDiscardSlot');
-      return null;
+    function getPlayerDiscardSlotEl(idx) {
+      return [document.getElementById('rightDiscardSlot'), document.getElementById('topRightDiscardSlot'), document.getElementById('topLeftDiscardSlot'), document.getElementById('leftDiscardSlot')][idx] || null;
     }
 
-    function getPlayerTargetRect(playerIdx) {
-      const plate = document.getElementById(`plate${playerIdx}`);
+    function getPlayerTargetRect(idx) {
+      const plate = document.getElementById(`plate${idx}`);
       if (!plate) return null;
       const avatar = plate.querySelector('.plate-avatar');
       return avatar ? avatar.getBoundingClientRect() : plate.getBoundingClientRect();
     }
 
     function animateFlyingTile(tile, fromSource, toTarget, onComplete, options = {}) {
-      if (!fromSource || !toTarget) {
-        if (onComplete) onComplete();
-        return;
-      }
+      if (!fromSource || !toTarget) { if (onComplete) onComplete(); return; }
       const { spinDeg = 12, isDiscard = false, targetPlayerIdx = null } = options;
-      const r1 = (typeof fromSource.getBoundingClientRect === 'function')
-        ? fromSource.getBoundingClientRect()
-        : fromSource;
-      const r2 = (typeof toTarget.getBoundingClientRect === 'function')
-        ? toTarget.getBoundingClientRect()
-        : toTarget;
-
-      const displayTile = tile.isFaceDown ? tile : { ...tile, isFlipped: false };
-      const ghost = buildTileNode(displayTile, 'medium');
+      const r1 = typeof fromSource.getBoundingClientRect === 'function' ? fromSource.getBoundingClientRect() : fromSource;
+      const r2 = typeof toTarget.getBoundingClientRect === 'function' ? toTarget.getBoundingClientRect() : toTarget;
+      const ghost = buildTileNode(tile.isFaceDown ? tile : { ...tile, isFlipped: false }, 'medium');
       ghost.classList.add('flying-tile');
-      ghost.style.left = (r1.left + (r1.width - 36) / 2) + 'px';
-      ghost.style.top = (r1.top + (r1.height - 46) / 2) + 'px';
+      ghost.style.left = (r1.left + (r1.width - 34) / 2) + 'px';
+      ghost.style.top = (r1.top + (r1.height - 44) / 2) + 'px';
       document.body.appendChild(ghost);
-
       void ghost.offsetWidth;
-
       requestAnimationFrame(() => {
-        const dx = (r2.left + r2.width / 2) - (r1.left + r1.width / 2);
-        const dy = (r2.top + r2.height / 2) - (r1.top + r1.height / 2);
-        ghost.style.transform = `translate(${dx}px, ${dy}px) rotate(${spinDeg}deg) scale(1.06)`;
+        ghost.style.transform = `translate(${(r2.left + r2.width / 2) - (r1.left + r1.width / 2)}px, ${(r2.top + r2.height / 2) - (r1.top + r1.height / 2)}px) rotate(${spinDeg}deg) scale(1.06)`;
       });
-
       setTimeout(() => {
         ghost.remove();
         SoundFX.playTileClick(isDiscard ? 820 : 940);
-
         if (isDiscard && targetPlayerIdx !== null) {
           const slotEl = getPlayerDiscardSlotEl(targetPlayerIdx);
-          if (slotEl) {
-            slotEl.classList.remove('impact-anim');
-            void slotEl.offsetWidth;
-            slotEl.classList.add('impact-anim');
-          }
+          if (slotEl) { slotEl.classList.remove('impact-anim'); void slotEl.offsetWidth; slotEl.classList.add('impact-anim'); }
         }
         if (onComplete) onComplete();
       }, 370);
@@ -1932,29 +1606,18 @@
 
     function triggerOpenMeldsAnimation(fromSource, melds, bannerText) {
       const targetBoard = document.getElementById('mainMeldsArea');
-      if (fromSource && targetBoard && melds.length > 0) {
-        melds.forEach((m, idx) => {
-          setTimeout(() => {
-            animateFlyingTile(m.tiles[0], fromSource, targetBoard, null, { spinDeg: (idx % 2 === 0 ? -15 : 15) });
-          }, idx * 70);
-        });
-      }
-
+      if (fromSource && targetBoard && melds.length) melds.forEach((m, idx) => setTimeout(() => animateFlyingTile(m.tiles[0], fromSource, targetBoard, null, { spinDeg: idx % 2 === 0 ? -15 : 15 }), idx * 70));
       if (bannerText) {
         const banner = document.getElementById('centerBanner');
-        banner.innerText = bannerText;
-        banner.classList.add('show');
-        clearTimeout(banner._timer);
-        banner._timer = setTimeout(() => banner.classList.remove('show'), 1800);
+        banner.innerText = bannerText; banner.classList.add('show');
+        clearTimeout(banner._timer); banner._timer = setTimeout(() => banner.classList.remove('show'), 1800);
       }
     }
 
     function showToast(msg) {
       const t = document.getElementById('toastMsg');
-      t.innerText = msg;
-      t.classList.add('show');
-      clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.remove('show'), 3600);
+      t.innerText = msg; t.classList.add('show');
+      clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 3600);
     }
 
     function startGame() {
@@ -1962,380 +1625,163 @@
       gameConfig.mode = document.getElementById('gameModeSelect').value;
       gameConfig.botDifficulty = document.getElementById('botDifficultySelect').value;
       gameConfig.totalRounds = parseInt(document.getElementById('totalRoundsSelect').value, 10);
-      gameState.round = 1;
-      gameState.dealerIndex = 3;
-      gameState.players.forEach(p => p.totalScore = 0);
+      gameState.round = 1; gameState.dealerIndex = 3; gameState.players.forEach(p => p.totalScore = 0);
       document.getElementById('setupModal').style.display = 'none';
       initRound();
     }
 
     function initRound() {
       const colors = ['RED', 'BLACK', 'BLUE', 'YELLOW'];
-      let deck = [];
-      let idCounter = 1;
-      for (let copy = 0; copy < 2; copy++) {
-        for (const c of colors) {
-          for (let v = 1; v <= 13; v++) {
-            deck.push({ id: idCounter++, color: c, value: v, isOkey: false, isFakeOkey: false, isFlipped: false, justFlipped: false });
-          }
-        }
-      }
+      let deck = [], idCounter = 1;
+      for (let copy = 0; copy < 2; copy++) for (const c of colors) for (let v = 1; v <= 13; v++) deck.push({ id: idCounter++, color: c, value: v, isOkey: false, isFakeOkey: false, isFlipped: false, justFlipped: false });
       deck.push({ id: idCounter++, color: 'FAKE', value: 0, isOkey: false, isFakeOkey: true, isFlipped: false, justFlipped: false });
       deck.push({ id: idCounter++, color: 'FAKE', value: 0, isOkey: false, isFakeOkey: true, isFlipped: false, justFlipped: false });
-
-      for (let i = deck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [deck[i], deck[j]] = [deck[j], deck[i]];
-      }
-
-      const indIdx = deck.findIndex(t => !t.isFakeOkey);
-      const indicator = deck.splice(indIdx, 1)[0];
-      const okeyColor = indicator.color;
-      const okeyValue = (indicator.value % 13) + 1;
-
-      deck.forEach(t => {
-        if (!t.isFakeOkey && t.color === okeyColor && t.value === okeyValue) {
-          t.isOkey = true;
-        } else if (t.isFakeOkey) {
-          t.color = okeyColor;
-          t.value = okeyValue;
-        }
-      });
-
-      gameState.indicatorTile = indicator;
-      gameState.tableMelds = [];
-      gameState.currentThreshold = 101;
-      gameState.currentPairThreshold = 5;
-      gameState.someoneOpenedPairs = false;
-      gameState.sideTakenTile = null;
-      gameState.sideTileCommitted = false;
-      gameState.openedThisTurn = false;
-      selectedSlotIndex = null;
-      newlyAddedMeldIds.clear();
-
+      for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+      const indIdx = deck.findIndex(t => !t.isFakeOkey), indicator = deck.splice(indIdx, 1)[0];
+      const okeyColor = indicator.color, okeyValue = (indicator.value % 13) + 1;
+      deck.forEach(t => { if (!t.isFakeOkey && t.color === okeyColor && t.value === okeyValue) t.isOkey = true; else if (t.isFakeOkey) { t.color = okeyColor; t.value = okeyValue; } });
+      gameState.indicatorTile = indicator; gameState.tableMelds = []; gameState.currentThreshold = 101; gameState.currentPairThreshold = 5;
+      gameState.someoneOpenedPairs = false; gameState.sideTakenTile = null; gameState.openedThisTurn = false;
+      selectedSlotIndex = null; newlyAddedMeldIds.clear();
       const startingPlayer = (gameState.dealerIndex + 1) % 4;
-      gameState.currentPlayer = startingPlayer;
-      gameState.phase = 'ACTION';
-
-      gameState.players.forEach((p, idx) => {
-        p.inRoundPenalty = 0;
-        p.hasOpened = false;
-        p.openedAsPairs = false;
-        p.discardPile = [];
-        const count = idx === startingPlayer ? 22 : 21;
-        p.hand = deck.splice(0, count);
-      });
-
+      gameState.currentPlayer = startingPlayer; gameState.phase = 'ACTION';
+      gameState.players.forEach((p, idx) => { p.inRoundPenalty = 0; p.hasOpened = false; p.openedAsPairs = false; p.discardPile = []; p.hand = deck.splice(0, idx === startingPlayer ? 22 : 21); });
       gameState.drawPile = deck;
       syncPlayerHandToRack(gameState.players[0].hand);
       renderAll();
-
-      const fakeStart = new Map();
-      const rackRect = document.getElementById('woodenRack').getBoundingClientRect();
-      rackSlots.forEach(t => {
-        if (t) fakeStart.set(t.id, { left: rackRect.left + rackRect.width / 2 - 25, top: rackRect.top - 40 });
-      });
+      const fakeStart = new Map(), rackRect = document.getElementById('woodenRack').getBoundingClientRect();
+      rackSlots.forEach(t => { if (t) fakeStart.set(t.id, { left: rackRect.left + rackRect.width / 2 - 25, top: rackRect.top - 40 }); });
       animateRackReorder(fakeStart);
-
-      if (gameState.currentPlayer !== 0) {
-        setTimeout(() => runBotTurn(gameState.currentPlayer), 900);
-      } else {
-        showToast('Sıra sende! Geniş ıstakada 4\'lü, 5\'li+ perleri rahatça dizebilirsin.');
-      }
+      if (gameState.currentPlayer !== 0) setTimeout(() => runBotTurn(gameState.currentPlayer), 900);
+      else showToast('Sıra sende! Yatay ıstakada taşları tek/çift dokunarak veya sürükleyerek oynayabilirsin.');
     }
 
     function syncPlayerHandToRack(hand) {
       rackSlots = new Array(RACK_SIZE).fill(null);
-      hand.forEach((tile, idx) => {
-        rackSlots[idx < 15 ? idx : idx + 1] = tile;
-      });
+      hand.forEach((tile, idx) => { rackSlots[idx < 15 ? idx : idx + 1] = tile; });
     }
 
-    /* =========================================================================
-       5. HİBRİT ETKİLEŞİM
-       ========================================================================= */
     function handleSlotClick(targetIndex) {
       const now = Date.now();
-      if (
-        lastClickTracker.slotIndex === targetIndex &&
-        now - lastClickTracker.timestamp < 350 &&
-        rackSlots[targetIndex] !== null
-      ) {
-        lastClickTracker = { slotIndex: -1, timestamp: 0 };
-        selectedSlotIndex = null;
-        if (gameState.currentPlayer === 0 && gameState.phase === 'ACTION') {
-          discardPlayerTile(targetIndex);
-        } else {
-          renderRack();
-          showToast('Sadece kendi turunda taş çektikten sonra taş atabilirsin!');
-        }
+      if (lastClickTracker.slotIndex === targetIndex && now - lastClickTracker.timestamp < 350 && rackSlots[targetIndex] !== null) {
+        lastClickTracker = { slotIndex: -1, timestamp: 0 }; selectedSlotIndex = null;
+        if (gameState.currentPlayer === 0 && gameState.phase === 'ACTION') discardPlayerTile(targetIndex);
+        else { renderRack(); showToast('Sadece kendi turunda taş çektikten sonra taş atabilirsin!'); }
         return;
       }
-
       lastClickTracker = { slotIndex: targetIndex, timestamp: now };
-
       if (selectedSlotIndex !== null) {
-        if (selectedSlotIndex === targetIndex) {
-          selectedSlotIndex = null;
-          SoundFX.playTileClick(740);
-          renderRack();
-          return;
-        }
+        if (selectedSlotIndex === targetIndex) { selectedSlotIndex = null; SoundFX.playTileClick(740); renderRack(); return; }
         const oldPositions = captureRackPositions();
-        const temp = rackSlots[targetIndex];
-        rackSlots[targetIndex] = rackSlots[selectedSlotIndex];
-        rackSlots[selectedSlotIndex] = temp;
-        selectedSlotIndex = null;
-        lastClickTracker = { slotIndex: -1, timestamp: 0 };
-        SoundFX.playTileClick(980);
-        renderRack();
-        animateRackReorder(oldPositions);
-        return;
+        [rackSlots[targetIndex], rackSlots[selectedSlotIndex]] = [rackSlots[selectedSlotIndex], rackSlots[targetIndex]];
+        selectedSlotIndex = null; lastClickTracker = { slotIndex: -1, timestamp: 0 };
+        SoundFX.playTileClick(980); renderRack(); animateRackReorder(oldPositions); return;
       }
-
-      if (rackSlots[targetIndex] !== null) {
-        selectedSlotIndex = targetIndex;
-        SoundFX.playTileClick(1120);
-        renderRack();
-      }
+      if (rackSlots[targetIndex] !== null) { selectedSlotIndex = targetIndex; SoundFX.playTileClick(1120); renderRack(); }
     }
 
-    function handleDiscardSlotClick() {
-      if (selectedSlotIndex !== null && rackSlots[selectedSlotIndex]) {
-        const idx = selectedSlotIndex;
-        selectedSlotIndex = null;
-        discardPlayerTile(idx);
-      }
-    }
+    function handleDiscardSlotClick() { if (selectedSlotIndex !== null && rackSlots[selectedSlotIndex]) { const idx = selectedSlotIndex; selectedSlotIndex = null; discardPlayerTile(idx); } }
 
     function attachPointerDrag(tileEl, slotIndex) {
       tileEl.addEventListener('pointerdown', (e) => {
         if (e.button !== 0 && e.pointerType === 'mouse') return;
-        e.stopPropagation();
-        SoundFX.init();
-
-        const tileData = rackSlots[slotIndex];
-        const rect = tileEl.getBoundingClientRect();
-        const offsetX = e.clientX - rect.left;
-        const offsetY = e.clientY - rect.top;
-
-        let startedDrag = false;
-        let longPressTriggered = false;
-        const startX = e.clientX;
-        const startY = e.clientY;
-
-        let holdTimer = null;
-        if (tileData && tileData.isOkey) {
-          holdTimer = setTimeout(() => {
-            if (!startedDrag) {
-              longPressTriggered = true;
-              tileData.isFlipped = !tileData.isFlipped;
-              tileData.justFlipped = true;
-              selectedSlotIndex = null;
-              lastClickTracker = { slotIndex: -1, timestamp: 0 };
-              SoundFX.playTileClick(650);
-              renderRack();
-            }
-          }, 420);
-        }
+        e.stopPropagation(); SoundFX.init();
+        const tileData = rackSlots[slotIndex], rect = tileEl.getBoundingClientRect(), offsetX = e.clientX - rect.left, offsetY = e.clientY - rect.top;
+        let startedDrag = false, longPressTriggered = false;
+        const startX = e.clientX, startY = e.clientY;
+        let holdTimer = tileData && tileData.isOkey ? setTimeout(() => {
+          if (!startedDrag) { longPressTriggered = true; tileData.isFlipped = !tileData.isFlipped; tileData.justFlipped = true; selectedSlotIndex = null; lastClickTracker = { slotIndex: -1, timestamp: 0 }; SoundFX.playTileClick(650); renderRack(); }
+        }, 420) : null;
 
         const onMove = (ev) => {
           if (!startedDrag) {
             if (Math.hypot(ev.clientX - startX, ev.clientY - startY) < 6) return;
-            if (holdTimer) {
-              clearTimeout(holdTimer);
-              holdTimer = null;
-            }
+            if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
             if (longPressTriggered) return;
-
-            startedDrag = true;
-            selectedSlotIndex = null;
-            lastClickTracker = { slotIndex: -1, timestamp: 0 };
-            tileEl.classList.remove('is-selected');
-            tileEl.classList.add('is-dragging');
-            tileEl.style.width = rect.width + 'px';
-            tileEl.style.height = rect.height + 'px';
+            startedDrag = true; selectedSlotIndex = null; lastClickTracker = { slotIndex: -1, timestamp: 0 };
+            tileEl.classList.remove('is-selected'); tileEl.classList.add('is-dragging');
+            tileEl.style.width = rect.width + 'px'; tileEl.style.height = rect.height + 'px';
           }
-
-          tileEl.style.left = (ev.clientX - offsetX) + 'px';
-          tileEl.style.top = (ev.clientY - offsetY) + 'px';
-
+          tileEl.style.left = (ev.clientX - offsetX) + 'px'; tileEl.style.top = (ev.clientY - offsetY) + 'px';
           clearDropHighlights();
           const target = getDropTargetAt(ev.clientX, ev.clientY);
           if (target) target.el.classList.add('drop-hover');
         };
 
         const onUp = (ev) => {
-          if (holdTimer) {
-            clearTimeout(holdTimer);
-            holdTimer = null;
-          }
-          window.removeEventListener('pointermove', onMove);
-          window.removeEventListener('pointerup', onUp);
-          clearDropHighlights();
-
+          if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+          window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); clearDropHighlights();
           if (longPressTriggered) return;
-
-          if (!startedDrag) {
-            handleSlotClick(slotIndex);
-            return;
-          }
-
+          if (!startedDrag) { handleSlotClick(slotIndex); return; }
           const dropRect = tileEl.getBoundingClientRect();
-
-          tileEl.classList.remove('is-dragging');
-          tileEl.style.left = '';
-          tileEl.style.top = '';
-          tileEl.style.width = '';
-          tileEl.style.height = '';
-
+          tileEl.classList.remove('is-dragging'); tileEl.style.left = ''; tileEl.style.top = ''; tileEl.style.width = ''; tileEl.style.height = '';
           const target = getDropTargetAt(ev.clientX, ev.clientY);
-          if (target) {
-            if (target.type === 'RACK_SLOT' && target.index !== slotIndex) {
-              const oldPositions = captureRackPositions();
-              const temp = rackSlots[target.index];
-              rackSlots[target.index] = rackSlots[slotIndex];
-              rackSlots[slotIndex] = temp;
-              SoundFX.playTileClick(960);
-              renderRack();
-              animateRackReorder(oldPositions);
-            } else if (target.type === 'DISCARD') {
-              discardPlayerTile(slotIndex, dropRect);
-            } else if (target.type === 'MELD') {
-              attemptLayoffOnMeld(slotIndex, target.meldId);
-            }
-          }
+          if (!target) return;
+          if (target.type === 'RACK_SLOT' && target.index !== slotIndex) {
+            const oldPositions = captureRackPositions();
+            [rackSlots[target.index], rackSlots[slotIndex]] = [rackSlots[slotIndex], rackSlots[target.index]];
+            SoundFX.playTileClick(960); renderRack(); animateRackReorder(oldPositions);
+          } else if (target.type === 'DISCARD') discardPlayerTile(slotIndex, dropRect);
+          else if (target.type === 'MELD') attemptLayoffOnMeld(slotIndex, target.meldId);
         };
-
-        window.addEventListener('pointermove', onMove);
-        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp);
       });
     }
 
-    function clearDropHighlights() {
-      document.querySelectorAll('.drop-hover').forEach(el => el.classList.remove('drop-hover'));
-    }
-
+    function clearDropHighlights() { document.querySelectorAll('.drop-hover').forEach(el => el.classList.remove('drop-hover')); }
     function getDropTargetAt(x, y) {
-      const elements = document.elementsFromPoint(x, y);
-      for (const el of elements) {
-        if (el.classList.contains('rack-slot')) {
-          return { type: 'RACK_SLOT', index: parseInt(el.dataset.index, 10), el };
-        }
-        if (el.id === 'rightDiscardSlot') {
-          return { type: 'DISCARD', el };
-        }
-        if (el.classList.contains('meld-group')) {
-          return { type: 'MELD', meldId: el.dataset.meldId, el };
-        }
+      for (const el of document.elementsFromPoint(x, y)) {
+        if (el.classList.contains('rack-slot')) return { type: 'RACK_SLOT', index: parseInt(el.dataset.index, 10), el };
+        if (el.id === 'rightDiscardSlot') return { type: 'DISCARD', el };
+        if (el.classList.contains('meld-group')) return { type: 'MELD', meldId: el.dataset.meldId, el };
       }
       return null;
     }
 
-    /* =========================================================================
-       6. OYUNCU AKSİYONLARI
-       ========================================================================= */
     function drawFromDeck() {
-      if (gameState.currentPlayer !== 0 || gameState.phase !== 'DRAW') {
-        showToast('Şu an yerden taş çekemezsin!');
-        return;
-      }
-      if (gameState.drawPile.length === 0) {
-        endRound(null, 'DRAW_EMPTY');
-        return;
-      }
+      if (gameState.currentPlayer !== 0 || gameState.phase !== 'DRAW') { showToast('Şu an yerden taş çekemezsin!'); return; }
+      if (!gameState.drawPile.length) { endRound(null, 'DRAW_EMPTY'); return; }
       selectedSlotIndex = null;
-      const tile = gameState.drawPile.pop();
-      gameState.players[0].hand.push(tile);
-      const emptyIdx = findEmptyRackSlot();
-      rackSlots[emptyIdx] = tile;
-
-      gameState.phase = 'ACTION';
-      gameState.openedThisTurn = false;
-
-      const deckEl = document.getElementById('drawPileBtn');
-      const targetSlotEl = document.querySelector(`.rack-slot[data-index="${emptyIdx}"]`);
-      animateFlyingTile(tile, deckEl, targetSlotEl, () => renderAll(), { spinDeg: -10 });
+      const tile = gameState.drawPile.pop(); gameState.players[0].hand.push(tile);
+      const emptyIdx = findEmptyRackSlot(); rackSlots[emptyIdx] = tile;
+      gameState.phase = 'ACTION'; gameState.openedThisTurn = false;
+      animateFlyingTile(tile, document.getElementById('drawPileBtn'), document.querySelector(`.rack-slot[data-index="${emptyIdx}"]`), () => renderAll(), { spinDeg: -10 });
     }
 
     function drawFromSide() {
-      if (gameState.currentPlayer !== 0 || gameState.phase !== 'DRAW') {
-        showToast('Şu an yandan taş alamazsın!');
-        return;
-      }
+      if (gameState.currentPlayer !== 0 || gameState.phase !== 'DRAW') { showToast('Şu an yandan taş alamazsın!'); return; }
       const prevPlayer = gameState.players[3];
-      if (prevPlayer.discardPile.length === 0) {
-        showToast('Yanda alınacak taş yok!');
-        return;
-      }
+      if (!prevPlayer.discardPile.length) { showToast('Yanda alınacak taş yok!'); return; }
       selectedSlotIndex = null;
-      const leftEl = document.getElementById('leftDiscardSlot');
-      const leftRect = leftEl.getBoundingClientRect();
-
-      const tile = prevPlayer.discardPile.pop();
-      gameState.players[0].hand.push(tile);
-      const emptyIdx = findEmptyRackSlot();
-      rackSlots[emptyIdx] = tile;
-
-      gameState.phase = 'ACTION';
-      gameState.openedThisTurn = false;
-
-      if (!gameState.players[0].hasOpened) {
-        gameState.sideTakenTile = tile;
-        gameState.sideTileCommitted = false;
-        showToast('Yandan taş aldın! Elini açmazsan cezasız geri koyabilirsin; açmaya çalışıp hata yaparsan +101 ceza yersin.');
-      }
-
-      const targetSlotEl = document.querySelector(`.rack-slot[data-index="${emptyIdx}"]`);
-      animateFlyingTile(tile, leftRect, targetSlotEl, () => renderAll(), { spinDeg: 14 });
+      const leftRect = document.getElementById('leftDiscardSlot').getBoundingClientRect();
+      const tile = prevPlayer.discardPile.pop(); gameState.players[0].hand.push(tile);
+      const emptyIdx = findEmptyRackSlot(); rackSlots[emptyIdx] = tile;
+      gameState.phase = 'ACTION'; gameState.openedThisTurn = false;
+      if (!gameState.players[0].hasOpened) { gameState.sideTakenTile = tile; showToast('Yandan taş aldın! Elini açmazsan Geri Koy ile bırakabilirsin.'); }
+      animateFlyingTile(tile, leftRect, document.querySelector(`.rack-slot[data-index="${emptyIdx}"]`), () => renderAll(), { spinDeg: 14 });
     }
 
     function returnSideTileFree() {
       if (!gameState.sideTakenTile) return;
-      if (gameState.sideTileCommitted) {
-        showToast('Elini açmaya çalışıp hata yaptığın için artık bu taşı geri koyamazsın!');
-        return;
-      }
-
       selectedSlotIndex = null;
-      const tile = gameState.sideTakenTile;
-      gameState.sideTakenTile = null;
-
+      const tile = gameState.sideTakenTile; gameState.sideTakenTile = null;
       const slotIdx = rackSlots.findIndex(t => t && t.id === tile.id);
       if (slotIdx !== -1) rackSlots[slotIdx] = null;
       gameState.players[0].hand = gameState.players[0].hand.filter(t => t.id !== tile.id);
-
-      gameState.players[3].discardPile.push(tile);
-      gameState.phase = 'DRAW';
-      SoundFX.playTileClick(720);
-      showToast('Yandan alınan taş cezasız yerine kondu. Şimdi ortadan taş çekebilirsin.');
-      renderAll();
+      gameState.players[3].discardPile.push(tile); gameState.phase = 'DRAW';
+      SoundFX.playTileClick(720); showToast('Yandan alınan taş yerine kondu.'); renderAll();
     }
 
-    function findEmptyRackSlot() {
-      for (let i = RACK_SIZE - 1; i >= 0; i--) {
-        if (rackSlots[i] === null) return i;
-      }
-      return 0;
-    }
+    function findEmptyRackSlot() { for (let i = RACK_SIZE - 1; i >= 0; i--) if (rackSlots[i] === null) return i; return 0; }
 
     function getRackGroupedMelds() {
-      const melds = [];
-      const rows = [rackSlots.slice(0, ROW_SIZE), rackSlots.slice(ROW_SIZE, RACK_SIZE)];
+      const melds = [], rows = [rackSlots.slice(0, ROW_SIZE), rackSlots.slice(ROW_SIZE, RACK_SIZE)];
       for (const row of rows) {
         let group = [];
         for (let i = 0; i <= row.length; i++) {
-          if (i < row.length && row[i] !== null) {
-            group.push(row[i]);
-          } else {
-            if (group.length >= 3 && isValidRunOrSet(group)) {
-              melds.push({
-                id: 'meld_' + Date.now() + '_' + Math.random(),
-                type: isSet(group) ? 'SET' : 'RUN',
-                tiles: group.map(t => ({ ...t, isFlipped: false })),
-                ownerId: 0
-              });
-            }
+          if (i < row.length && row[i] !== null) group.push(row[i]);
+          else {
+            if (group.length >= 3 && isValidRunOrSet(group)) melds.push({ id: 'meld_' + Date.now() + '_' + Math.random(), type: isSet(group) ? 'SET' : 'RUN', tiles: group.map(t => ({ ...t, isFlipped: false })), ownerId: 0 });
             group = [];
           }
         }
@@ -2344,22 +1790,13 @@
     }
 
     function getRackGroupedPairs() {
-      const pairs = [];
-      const rows = [rackSlots.slice(0, ROW_SIZE), rackSlots.slice(ROW_SIZE, RACK_SIZE)];
+      const pairs = [], rows = [rackSlots.slice(0, ROW_SIZE), rackSlots.slice(ROW_SIZE, RACK_SIZE)];
       for (const row of rows) {
         let group = [];
         for (let i = 0; i <= row.length; i++) {
-          if (i < row.length && row[i] !== null) {
-            group.push(row[i]);
-          } else {
-            if (group.length === 2 && isValidPair(group)) {
-              pairs.push({
-                id: 'pair_' + Date.now() + '_' + Math.random(),
-                type: 'PAIR',
-                tiles: group.map(t => ({ ...t, isFlipped: false })),
-                ownerId: 0
-              });
-            }
+          if (i < row.length && row[i] !== null) group.push(row[i]);
+          else {
+            if (group.length === 2 && isValidPair(group)) pairs.push({ id: 'pair_' + Date.now() + '_' + Math.random(), type: 'PAIR', tiles: group.map(t => ({ ...t, isFlipped: false })), ownerId: 0 });
             group = [];
           }
         }
@@ -2367,431 +1804,172 @@
       return pairs;
     }
 
-    function handleSideTileOpenMistake(reasonMsg) {
-      const p0 = gameState.players[0];
-      if (!gameState.sideTileCommitted) {
-        p0.inRoundPenalty += 101;
-        gameState.sideTileCommitted = true;
-        CareerStats.update(s => s.penaltiesTaken++);
-        SoundFX.playTileClick(350);
-        showToast(`HATA (+101 CEZA): ${reasonMsg} Taş kilitlendi, artık geri koyamazsın!`);
-      } else {
-        showToast(`HATA: ${reasonMsg} (Taş kilitli, kullanıp açmalısın!)`);
-      }
-      renderAll();
-    }
-
     function playerOpenMelds() {
-      if (gameState.currentPlayer !== 0 || gameState.phase !== 'ACTION') {
-        showToast('Sadece kendi turunda el açabilirsin.');
-        return;
-      }
+      if (gameState.currentPlayer !== 0 || gameState.phase !== 'ACTION') { showToast('Sadece kendi turunda el açabilirsin.'); return; }
       const p0 = gameState.players[0];
-      if (p0.openedAsPairs) {
-        showToast('Çift açtığın için seri per indiremezsin!');
-        return;
-      }
-
-      const melds = getRackGroupedMelds();
-      const totalScore = melds.reduce((sum, m) => sum + getMeldScore(m.tiles), 0);
+      if (p0.openedAsPairs) { showToast('Çift açtığın için seri per indiremezsin!'); return; }
+      const melds = getRackGroupedMelds(), totalScore = melds.reduce((sum, m) => sum + getMeldScore(m.tiles), 0);
       let firstOpen = false;
-
       if (!p0.hasOpened) {
-        if (totalScore < gameState.currentThreshold) {
-          if (gameState.sideTakenTile) {
-            handleSideTileOpenMistake(`El açmak için en az ${gameState.currentThreshold} puan gerekir (Mevcut: ${totalScore}).`);
-          } else {
-            showToast(`El açmak için en az ${gameState.currentThreshold} puan gerekir (Mevcut: ${totalScore}).`);
-          }
-          return;
-        }
-        if (gameState.sideTakenTile) {
-          const usedSide = melds.some(m => m.tiles.some(t => t.id === gameState.sideTakenTile.id));
-          if (!usedSide) {
-            handleSideTileOpenMistake('Yandan aldığın taşı açtığın perlerden birinde kullanmalısın!');
-            return;
-          }
-        }
-
-        p0.hasOpened = true;
-        firstOpen = true;
-        gameState.openedThisTurn = true;
-        gameState.sideTakenTile = null;
-        gameState.sideTileCommitted = false;
+        if (totalScore < gameState.currentThreshold) { showToast(`Baraj ${gameState.currentThreshold} (Mevcut: ${totalScore}).`); return; }
+        if (gameState.sideTakenTile && !melds.some(m => m.tiles.some(t => t.id === gameState.sideTakenTile.id))) { showToast('Yandan aldığın taşı açtığın perlerde kullanmalısın!'); return; }
+        p0.hasOpened = true; firstOpen = true; gameState.openedThisTurn = true; gameState.sideTakenTile = null;
         if (gameConfig.mode === 'FOLDING') gameState.currentThreshold = totalScore + 1;
-      } else if (melds.length === 0) {
-        showToast('Istakada indirilecek geçerli per bulunamadı.');
-        return;
-      }
-
+      } else if (!melds.length) { showToast('Geçerli per bulunamadı.'); return; }
       selectedSlotIndex = null;
       const usedIds = new Set(melds.flatMap(m => m.tiles.map(t => t.id)));
       p0.hand = p0.hand.filter(t => !usedIds.has(t.id));
-      for (let i = 0; i < RACK_SIZE; i++) {
-        if (rackSlots[i] && usedIds.has(rackSlots[i].id)) rackSlots[i] = null;
-      }
-
-      newlyAddedMeldIds = new Set(melds.map(m => m.id));
-      gameState.tableMelds.push(...melds);
-      SoundFX.playMeldOpen();
-      triggerOpenMeldsAnimation(
-        document.getElementById('woodenRack'),
-        melds,
-        firstOpen ? `${totalScore} PUANLA EL AÇTIN!` : null
-      );
-      renderAll();
+      for (let i = 0; i < RACK_SIZE; i++) if (rackSlots[i] && usedIds.has(rackSlots[i].id)) rackSlots[i] = null;
+      newlyAddedMeldIds = new Set(melds.map(m => m.id)); gameState.tableMelds.push(...melds);
+      SoundFX.playMeldOpen(); triggerOpenMeldsAnimation(document.getElementById('woodenRack'), melds, firstOpen ? `${totalScore} PUANLA EL AÇTIN!` : null); renderAll();
     }
 
     function playerOpenPairs() {
-      if (gameState.currentPlayer !== 0 || gameState.phase !== 'ACTION') {
-        showToast('Sadece kendi turunda çift açabilirsin.');
-        return;
-      }
+      if (gameState.currentPlayer !== 0 || gameState.phase !== 'ACTION') { showToast('Sadece kendi turunda çift açabilirsin.'); return; }
       const p0 = gameState.players[0];
-
-      if (p0.hasOpened && !p0.openedAsPairs && !gameState.someoneOpenedPairs) {
-        showToast('Seri açtığın için çift açamazsın! (Masada birinin çift açmış olması gerekir)');
-        return;
-      }
-
+      if (p0.hasOpened && !p0.openedAsPairs && !gameState.someoneOpenedPairs) { showToast('Seri açtığın için çift açamazsın!'); return; }
       const pairs = getRackGroupedPairs();
       let firstOpen = false;
-
       if (!p0.hasOpened) {
-        if (pairs.length < gameState.currentPairThreshold) {
-          if (gameState.sideTakenTile) {
-            handleSideTileOpenMistake(`Çift açmak için en az ${gameState.currentPairThreshold} çift gerekir (Mevcut: ${pairs.length}).`);
-          } else {
-            showToast(`Çift açmak için en az ${gameState.currentPairThreshold} çift gerekir (Mevcut: ${pairs.length}).`);
-          }
-          return;
-        }
-        if (gameState.sideTakenTile) {
-          const usedSide = pairs.some(m => m.tiles.some(t => t.id === gameState.sideTakenTile.id));
-          if (!usedSide) {
-            handleSideTileOpenMistake('Yandan aldığın taşı çiftlerden birinde kullanmalısın!');
-            return;
-          }
-        }
-
-        p0.hasOpened = true;
-        p0.openedAsPairs = true;
-        firstOpen = true;
-        gameState.someoneOpenedPairs = true;
-        gameState.openedThisTurn = true;
-        gameState.sideTakenTile = null;
-        gameState.sideTileCommitted = false;
-
-        if (gameConfig.mode === 'FOLDING') {
-          gameState.currentPairThreshold = pairs.length + 1;
-          if (gameState.currentThreshold < 202) gameState.currentThreshold = 202;
-        }
-      } else if (pairs.length === 0) {
-        showToast('Istakada indirilecek geçerli çift bulunamadı.');
-        return;
-      }
-
+        if (pairs.length < gameState.currentPairThreshold) { showToast(`En az ${gameState.currentPairThreshold} çift gerekir.`); return; }
+        if (gameState.sideTakenTile && !pairs.some(m => m.tiles.some(t => t.id === gameState.sideTakenTile.id))) { showToast('Yandan aldığın taşı çiftlerde kullanmalısın!'); return; }
+        p0.hasOpened = true; p0.openedAsPairs = true; firstOpen = true; gameState.someoneOpenedPairs = true; gameState.openedThisTurn = true; gameState.sideTakenTile = null;
+        if (gameConfig.mode === 'FOLDING') { gameState.currentPairThreshold = pairs.length + 1; if (gameState.currentThreshold < 202) gameState.currentThreshold = 202; }
+      } else if (!pairs.length) { showToast('Geçerli çift bulunamadı.'); return; }
       selectedSlotIndex = null;
       const usedIds = new Set(pairs.flatMap(m => m.tiles.map(t => t.id)));
       p0.hand = p0.hand.filter(t => !usedIds.has(t.id));
-      for (let i = 0; i < RACK_SIZE; i++) {
-        if (rackSlots[i] && usedIds.has(rackSlots[i].id)) rackSlots[i] = null;
-      }
-
-      newlyAddedMeldIds = new Set(pairs.map(m => m.id));
-      gameState.tableMelds.push(...pairs);
-      SoundFX.playMeldOpen();
-      triggerOpenMeldsAnimation(
-        document.getElementById('woodenRack'),
-        pairs,
-        firstOpen ? `${pairs.length} ÇİFT İLE EL AÇTIN!` : null
-      );
-      renderAll();
+      for (let i = 0; i < RACK_SIZE; i++) if (rackSlots[i] && usedIds.has(rackSlots[i].id)) rackSlots[i] = null;
+      newlyAddedMeldIds = new Set(pairs.map(m => m.id)); gameState.tableMelds.push(...pairs);
+      SoundFX.playMeldOpen(); triggerOpenMeldsAnimation(document.getElementById('woodenRack'), pairs, firstOpen ? `${pairs.length} ÇİFT İLE EL AÇTIN!` : null); renderAll();
     }
 
     function attemptLayoffOnMeld(slotIndex, meldId) {
       const p0 = gameState.players[0];
-      if (gameState.currentPlayer !== 0 || gameState.phase !== 'ACTION') {
-        showToast('Sadece kendi turunda taş işleyebilirsin.');
-        return;
-      }
-      if (!p0.hasOpened) {
-        showToast('Önce elini açmalısın!');
-        return;
-      }
-      const tile = rackSlots[slotIndex];
-      if (!tile) return;
-
+      if (gameState.currentPlayer !== 0 || gameState.phase !== 'ACTION' || !p0.hasOpened) { showToast('Önce elini açmalısın!'); return; }
+      const tile = rackSlots[slotIndex]; if (!tile) return;
       const targetMeld = gameState.tableMelds.find(m => m.id === meldId);
-      const actions = OkeyLayoffEngine.getValidLayoffs(tile, [targetMeld], {
-        playerOpenedAsPairs: p0.openedAsPairs,
-        someoneOpenedPairs: gameState.someoneOpenedPairs,
-        isDiscardCheck: false
-      });
-
-      if (actions.length === 0) {
-        showToast('Bu taş seçilen pere işlenemez!');
-        return;
-      }
-
-      selectedSlotIndex = null;
-      tile.isFlipped = false;
-      flashedMeldId = meldId;
-      const act = actions[0];
-      SoundFX.playTileClick(1100);
-
+      const actions = OkeyLayoffEngine.getValidLayoffs(tile, [targetMeld], { playerOpenedAsPairs: p0.openedAsPairs, someoneOpenedPairs: gameState.someoneOpenedPairs });
+      if (!actions.length) { showToast('Bu taş seçilen pere işlenemez!'); return; }
+      selectedSlotIndex = null; tile.isFlipped = false; flashedMeldId = meldId;
+      const act = actions[0]; SoundFX.playTileClick(1100);
       if (act.actionType === 'STEAL_OKEY') {
-        const stolen = targetMeld.tiles[act.replaceIndex];
-        targetMeld.tiles[act.replaceIndex] = tile;
-        rackSlots[slotIndex] = stolen;
-        p0.hand = p0.hand.filter(t => t.id !== tile.id);
-        p0.hand.push(stolen);
-        showToast('Masadaki Okey\'i çaldın!');
+        const stolen = targetMeld.tiles[act.replaceIndex]; targetMeld.tiles[act.replaceIndex] = tile; rackSlots[slotIndex] = stolen;
+        p0.hand = p0.hand.filter(t => t.id !== tile.id); p0.hand.push(stolen); showToast('Masadaki Okey\'i çaldın!');
       } else {
-        rackSlots[slotIndex] = null;
-        p0.hand = p0.hand.filter(t => t.id !== tile.id);
-        if (act.position === 'START') targetMeld.tiles.unshift(tile);
-        else targetMeld.tiles.push(tile);
-        showToast('Taş pere işlendi!');
+        rackSlots[slotIndex] = null; p0.hand = p0.hand.filter(t => t.id !== tile.id);
+        if (act.position === 'START') targetMeld.tiles.unshift(tile); else targetMeld.tiles.push(tile); showToast('Taş pere işlendi!');
       }
       renderAll();
     }
 
     function playerAutoLayoff() {
       const p0 = gameState.players[0];
-      if (gameState.currentPlayer !== 0 || gameState.phase !== 'ACTION') {
-        showToast('Sadece kendi turunda taş çektikten sonra işleme yapabilirsin.');
-        return;
-      }
-      if (!p0.hasOpened) {
-        showToast('Önce elini açmalısın! Elini açmadan masaya taş işleyemezsin.');
-        return;
-      }
-
+      if (gameState.currentPlayer !== 0 || gameState.phase !== 'ACTION' || !p0.hasOpened) { showToast('Önce elini açmalısın!'); return; }
       selectedSlotIndex = null;
-      let laidOffCount = 0;
-      let stolenOkeyCount = 0;
-      let madeProgress = true;
-
+      let laidOffCount = 0, stolenOkeyCount = 0, madeProgress = true;
       while (madeProgress) {
         madeProgress = false;
-
         for (let i = 0; i < RACK_SIZE; i++) {
-          const tile = rackSlots[i];
-          if (!tile) continue;
-
-          const actions = OkeyLayoffEngine.getValidLayoffs(tile, gameState.tableMelds, {
-            playerOpenedAsPairs: p0.openedAsPairs,
-            someoneOpenedPairs: gameState.someoneOpenedPairs,
-            isDiscardCheck: false
-          });
-
-          if (actions.length === 0) continue;
-
+          const tile = rackSlots[i]; if (!tile) continue;
+          const actions = OkeyLayoffEngine.getValidLayoffs(tile, gameState.tableMelds, { playerOpenedAsPairs: p0.openedAsPairs, someoneOpenedPairs: gameState.someoneOpenedPairs });
+          if (!actions.length) continue;
           const stealAct = actions.find(a => a.actionType === 'STEAL_OKEY');
           if (stealAct) {
-            const targetMeld = gameState.tableMelds.find(m => m.id === stealAct.meldId);
-            const stolenOkey = targetMeld.tiles[stealAct.replaceIndex];
-            tile.isFlipped = false;
-            flashedMeldId = targetMeld.id;
-            targetMeld.tiles[stealAct.replaceIndex] = tile;
-            rackSlots[i] = stolenOkey;
-            p0.hand = p0.hand.filter(t => t.id !== tile.id);
-            p0.hand.push(stolenOkey);
-            stolenOkeyCount++;
-            madeProgress = true;
-            break;
+            const targetMeld = gameState.tableMelds.find(m => m.id === stealAct.meldId), stolen = targetMeld.tiles[stealAct.replaceIndex];
+            tile.isFlipped = false; flashedMeldId = targetMeld.id; targetMeld.tiles[stealAct.replaceIndex] = tile; rackSlots[i] = stolen;
+            p0.hand = p0.hand.filter(t => t.id !== tile.id); p0.hand.push(stolen); stolenOkeyCount++; madeProgress = true; break;
           }
-
           if (p0.hand.length > 1) {
-            const act = actions[0];
-            const targetMeld = gameState.tableMelds.find(m => m.id === act.meldId);
-            tile.isFlipped = false;
-            flashedMeldId = targetMeld.id;
-            rackSlots[i] = null;
-            p0.hand = p0.hand.filter(t => t.id !== tile.id);
-            if (act.position === 'START') targetMeld.tiles.unshift(tile);
-            else targetMeld.tiles.push(tile);
-            laidOffCount++;
-            madeProgress = true;
-            break;
+            const act = actions[0], targetMeld = gameState.tableMelds.find(m => m.id === act.meldId);
+            tile.isFlipped = false; flashedMeldId = targetMeld.id; rackSlots[i] = null; p0.hand = p0.hand.filter(t => t.id !== tile.id);
+            if (act.position === 'START') targetMeld.tiles.unshift(tile); else targetMeld.tiles.push(tile); laidOffCount++; madeProgress = true; break;
           }
         }
       }
-
-      if (laidOffCount === 0 && stolenOkeyCount === 0) {
-        showToast('Masaya işlenebilecek uygun taşın yok.');
-        return;
-      }
-
-      SoundFX.playMeldOpen();
-      const parts = [];
-      if (stolenOkeyCount > 0) parts.push(`${stolenOkeyCount} Okey çalındı`);
-      if (laidOffCount > 0) parts.push(`${laidOffCount} taş işlendi`);
-      showToast(`Otomatik İşleme: ${parts.join(', ')}!`);
-      renderAll();
+      if (!laidOffCount && !stolenOkeyCount) { showToast('İşlenebilecek taş yok.'); return; }
+      SoundFX.playMeldOpen(); showToast(`Otomatik İşleme: ${[stolenOkeyCount && `${stolenOkeyCount} Okey çalındı`, laidOffCount && `${laidOffCount} taş işlendi`].filter(Boolean).join(', ')}!`); renderAll();
     }
 
     function discardPlayerTile(slotIndex, customFromRect = null) {
-      if (gameState.currentPlayer !== 0 || gameState.phase !== 'ACTION') {
-        showToast('Önce yerden veya yandan taş çekmelisin!');
-        return;
-      }
-      if (gameState.sideTakenTile) {
-        if (gameState.sideTileCommitted) {
-          showToast('Yandan aldığın taş kilitli! O taşla elini açmadan taş atamazsın.');
-        } else {
-          showToast('Yandan aldığın taş elindeyken taş atamazsın! Önce elini aç veya "Taşı Geri Koy" butonuna bas.');
-        }
-        return;
-      }
-
-      const tile = rackSlots[slotIndex];
-      if (!tile) return;
-
-      const slotEl = document.querySelector(`.rack-slot[data-index="${slotIndex}"]`);
-      const tileEl = slotEl ? slotEl.querySelector('.tile') : null;
-      const startRect = customFromRect || (tileEl ? tileEl.getBoundingClientRect() : (slotEl ? slotEl.getBoundingClientRect() : null));
-
-      selectedSlotIndex = null;
-      tile.isFlipped = false;
-      const toEl = getPlayerDiscardSlotEl(0);
-
-      rackSlots[slotIndex] = null;
-      const p0 = gameState.players[0];
-      p0.hand = p0.hand.filter(t => t.id !== tile.id);
-      renderRack();
-
-      animateFlyingTile(tile, startRect, toEl, () => {
-        if (p0.hand.length === 0) {
-          p0.discardPile.push(tile);
-          renderAll();
-          endRound(p0, 'NORMAL_WIN', tile);
-          return;
-        }
-
-        if (OkeyLayoffEngine.isTilePlayableOnTable(tile, gameState.tableMelds)) {
-          p0.inRoundPenalty += 101;
-          CareerStats.update(s => s.penaltiesTaken++);
-          showToast('DİKKAT: Yere işleyen taş attın! (+101 Ceza)');
-        }
-
-        p0.discardPile.push(tile);
-        advanceTurn();
+      if (gameState.currentPlayer !== 0 || gameState.phase !== 'ACTION') { showToast('Önce taş çekmelisin!'); return; }
+      if (gameState.sideTakenTile) { showToast('Yandan aldığın taşı açmadan atamazsın; Geri Koy ile bırakabilirsin.'); return; }
+      const tile = rackSlots[slotIndex]; if (!tile) return;
+      const slotEl = document.querySelector(`.rack-slot[data-index="${slotIndex}"]`), tileEl = slotEl?.querySelector('.tile');
+      const startRect = customFromRect || tileEl?.getBoundingClientRect() || slotEl?.getBoundingClientRect();
+      selectedSlotIndex = null; tile.isFlipped = false; rackSlots[slotIndex] = null;
+      const p0 = gameState.players[0]; p0.hand = p0.hand.filter(t => t.id !== tile.id); renderRack();
+      animateFlyingTile(tile, startRect, getPlayerDiscardSlotEl(0), () => {
+        if (!p0.hand.length) { p0.discardPile.push(tile); renderAll(); endRound(p0, 'NORMAL_WIN', tile); return; }
+        if (OkeyLayoffEngine.isTilePlayableOnTable(tile, gameState.tableMelds)) { p0.inRoundPenalty += 101; CareerStats.update(s => s.penaltiesTaken++); showToast('İşlek taş attın! (+101 Ceza)'); }
+        p0.discardPile.push(tile); advanceTurn();
       }, { spinDeg: 18, isDiscard: true, targetPlayerIdx: 0 });
     }
 
     function advanceTurn() {
-      gameState.currentPlayer = (gameState.currentPlayer + 1) % 4;
-      gameState.phase = 'DRAW';
-      gameState.openedThisTurn = false;
-      renderAll();
-
-      if (gameState.currentPlayer !== 0) {
-        setTimeout(() => runBotTurn(gameState.currentPlayer), 750);
-      }
+      gameState.currentPlayer = (gameState.currentPlayer + 1) % 4; gameState.phase = 'DRAW'; gameState.openedThisTurn = false; renderAll();
+      if (gameState.currentPlayer !== 0) setTimeout(() => runBotTurn(gameState.currentPlayer), 750);
     }
 
-    /* =========================================================================
-       7. PRO AKILLI BOT TUR YÜRÜTÜCÜSÜ
-       ========================================================================= */
     function runBotTurn(botIdx) {
       if (gameState.phase === 'ROUND_END') return;
-      const bot = gameState.players[botIdx];
-      const prevBotIdx = (botIdx + 3) % 4;
-      const prevBot = gameState.players[prevBotIdx];
-      const botTargetRect = getPlayerTargetRect(botIdx);
+      const bot = gameState.players[botIdx], prevBotIdx = (botIdx + 3) % 4, prevBot = gameState.players[prevBotIdx], botTargetRect = getPlayerTargetRect(botIdx);
       let botOpenedThisTurn = false;
 
       const executeBotActionAndDiscard = () => {
-        const plan = SmartBotEngine.planMeldsAndLayoffs(bot, gameState);
-        const solution = plan.solution;
-
+        const plan = SmartBotEngine.planMeldsAndLayoffs(bot, gameState), solution = plan.solution;
         if (!bot.hasOpened) {
           if (plan.openType === 'MELDS') {
-            bot.hasOpened = true;
-            botOpenedThisTurn = true;
+            bot.hasOpened = true; botOpenedThisTurn = true;
             if (gameConfig.mode === 'FOLDING') gameState.currentThreshold = solution.totalScore + 1;
-
             const usedIds = new Set(solution.bestMelds.flatMap(m => m.tiles.map(t => t.id)));
             bot.hand = bot.hand.filter(t => !usedIds.has(t.id));
-            const createdMelds = solution.bestMelds.map(m => ({
-              id: 'bot_meld_' + Date.now() + '_' + Math.random(),
-              type: m.type,
-              tiles: m.tiles,
-              ownerId: bot.id
-            }));
-            newlyAddedMeldIds = new Set(createdMelds.map(m => m.id));
-            gameState.tableMelds.push(...createdMelds);
-            SoundFX.playMeldOpen();
-            triggerOpenMeldsAnimation(botTargetRect, createdMelds, `${bot.name.toUpperCase()} ${solution.totalScore} PUANLA AÇTI!`);
+            const created = solution.bestMelds.map(m => ({ id: 'bot_meld_' + Date.now() + '_' + Math.random(), type: m.type, tiles: m.tiles, ownerId: bot.id }));
+            newlyAddedMeldIds = new Set(created.map(m => m.id)); gameState.tableMelds.push(...created);
+            SoundFX.playMeldOpen(); triggerOpenMeldsAnimation(botTargetRect, created, `${bot.name.toUpperCase()} ${solution.totalScore} PUANLA AÇTI!`);
           } else if (plan.openType === 'PAIRS') {
-            bot.hasOpened = true;
-            bot.openedAsPairs = true;
-            gameState.someoneOpenedPairs = true;
-            botOpenedThisTurn = true;
-            if (gameConfig.mode === 'FOLDING') {
-              gameState.currentPairThreshold = solution.bestPairs.length + 1;
-              if (gameState.currentThreshold < 202) gameState.currentThreshold = 202;
-            }
-
+            bot.hasOpened = true; bot.openedAsPairs = true; gameState.someoneOpenedPairs = true; botOpenedThisTurn = true;
+            if (gameConfig.mode === 'FOLDING') { gameState.currentPairThreshold = solution.bestPairs.length + 1; if (gameState.currentThreshold < 202) gameState.currentThreshold = 202; }
             const usedIds = new Set(solution.bestPairs.flat().map(t => t.id));
             bot.hand = bot.hand.filter(t => !usedIds.has(t.id));
-            const createdPairs = solution.bestPairs.map(pair => ({
-              id: 'bot_pair_' + Date.now() + '_' + Math.random(),
-              type: 'PAIR',
-              tiles: pair,
-              ownerId: bot.id
-            }));
-            newlyAddedMeldIds = new Set(createdPairs.map(m => m.id));
-            gameState.tableMelds.push(...createdPairs);
-            SoundFX.playMeldOpen();
-            triggerOpenMeldsAnimation(botTargetRect, createdPairs, `${bot.name.toUpperCase()} ${solution.bestPairs.length} ÇİFT AÇTI!`);
+            const created = solution.bestPairs.map(pair => ({ id: 'bot_pair_' + Date.now() + '_' + Math.random(), type: 'PAIR', tiles: pair, ownerId: bot.id }));
+            newlyAddedMeldIds = new Set(created.map(m => m.id)); gameState.tableMelds.push(...created);
+            SoundFX.playMeldOpen(); triggerOpenMeldsAnimation(botTargetRect, created, `${bot.name.toUpperCase()} ${solution.bestPairs.length} ÇİFT AÇTI!`);
           }
         } else {
           if (solution.bestMelds.length > 0) {
             const usedIds = new Set(solution.bestMelds.flatMap(m => m.tiles.map(t => t.id)));
             if (bot.hand.length - usedIds.size >= 1) {
               bot.hand = bot.hand.filter(t => !usedIds.has(t.id));
-              const extraMelds = solution.bestMelds.map(m => ({
-                id: 'bot_meld_' + Date.now() + '_' + Math.random(),
-                type: m.type,
-                tiles: m.tiles,
-                ownerId: bot.id
-              }));
-              newlyAddedMeldIds = new Set(extraMelds.map(m => m.id));
-              gameState.tableMelds.push(...extraMelds);
-              SoundFX.playTileClick(1020);
+              const extra = solution.bestMelds.map(m => ({ id: 'bot_meld_' + Date.now() + '_' + Math.random(), type: m.type, tiles: m.tiles, ownerId: bot.id }));
+              newlyAddedMeldIds = new Set(extra.map(m => m.id)); gameState.tableMelds.push(...extra); SoundFX.playTileClick(1020);
             }
           }
-
           if (gameState.someoneOpenedPairs) {
             const postPairSol = OkeyHandSolver.solve(bot.hand);
-            if (postPairSol.bestPairs.length > 0 && bot.hand.length - (postPairSol.bestPairs.length * 2) >= 1) {
+            if (postPairSol.bestPairs.length > 0 && bot.hand.length - postPairSol.bestPairs.length * 2 >= 1) {
               const usedPairIds = new Set(postPairSol.bestPairs.flat().map(t => t.id));
               bot.hand = bot.hand.filter(t => !usedPairIds.has(t.id));
-              postPairSol.bestPairs.forEach(pair => {
-                gameState.tableMelds.push({
-                  id: 'bot_pair_' + Date.now() + '_' + Math.random(),
-                  type: 'PAIR',
-                  tiles: pair,
-                  ownerId: bot.id
-                });
-              });
+              postPairSol.bestPairs.forEach(pair => gameState.tableMelds.push({ id: 'bot_pair_' + Date.now() + '_' + Math.random(), type: 'PAIR', tiles: pair, ownerId: bot.id }));
               SoundFX.playTileClick(1050);
             }
           }
 
-          for (let i = bot.hand.length - 1; i >= 0 && bot.hand.length > 1; i--) {
-            const t = bot.hand[i];
-            const actions = OkeyLayoffEngine.getValidLayoffs(t, gameState.tableMelds, {
-              playerOpenedAsPairs: bot.openedAsPairs,
-              someoneOpenedPairs: gameState.someoneOpenedPairs,
-              isDiscardCheck: false
-            });
-            if (actions.length > 0) {
-              const act = actions[0];
+          // Zincirleme taş işleme ve Okey çalma döngüsü
+          let laidProgress = true;
+          while (laidProgress && bot.hand.length > 1) {
+            laidProgress = false;
+            for (let i = bot.hand.length - 1; i >= 0 && bot.hand.length > 1; i--) {
+              const t = bot.hand[i];
+              const actions = OkeyLayoffEngine.getValidLayoffs(t, gameState.tableMelds, {
+                playerOpenedAsPairs: bot.openedAsPairs,
+                someoneOpenedPairs: gameState.someoneOpenedPairs
+              });
+              if (!actions.length) continue;
+              const stealAct = actions.find(a => a.actionType === 'STEAL_OKEY');
+              const act = stealAct || actions[0];
               const targetMeld = gameState.tableMelds.find(m => m.id === act.meldId);
+              if (!targetMeld) continue;
               flashedMeldId = targetMeld.id;
               if (act.actionType === 'STEAL_OKEY') {
                 const stolen = targetMeld.tiles[act.replaceIndex];
@@ -2802,421 +1980,176 @@
                 if (act.position === 'START') targetMeld.tiles.unshift(t);
                 else targetMeld.tiles.push(t);
               }
+              laidProgress = true;
+              break;
             }
           }
         }
-
         renderAll();
-
         setTimeout(() => {
           const tileToDiscard = SmartBotEngine.chooseDiscardTile(bot, gameState);
           bot.hand = bot.hand.filter(t => t.id !== tileToDiscard.id);
-          const targetDiscardEl = getPlayerDiscardSlotEl(botIdx);
-
-          animateFlyingTile(tileToDiscard, botTargetRect, targetDiscardEl, () => {
-            if (bot.hand.length === 0) {
-              bot.discardPile.push(tileToDiscard);
-              gameState.openedThisTurn = botOpenedThisTurn;
-              renderAll();
-              endRound(bot, 'NORMAL_WIN', tileToDiscard);
-              return;
-            }
-
-            if (OkeyLayoffEngine.isTilePlayableOnTable(tileToDiscard, gameState.tableMelds)) {
-              bot.inRoundPenalty += 101;
-              showToast(`${bot.name} işlek taş attı! (+101 Ceza)`);
-            }
-
-            bot.discardPile.push(tileToDiscard);
-            advanceTurn();
+          animateFlyingTile(tileToDiscard, botTargetRect, getPlayerDiscardSlotEl(botIdx), () => {
+            if (!bot.hand.length) { bot.discardPile.push(tileToDiscard); gameState.openedThisTurn = botOpenedThisTurn; renderAll(); endRound(bot, 'NORMAL_WIN', tileToDiscard); return; }
+            if (OkeyLayoffEngine.isTilePlayableOnTable(tileToDiscard, gameState.tableMelds)) { bot.inRoundPenalty += 101; showToast(`${bot.name} işlek taş attı! (+101 Ceza)`); }
+            bot.discardPile.push(tileToDiscard); advanceTurn();
           }, { spinDeg: -16, isDiscard: true, targetPlayerIdx: botIdx });
         }, 460);
       };
 
       if (gameState.phase === 'DRAW') {
         const sideTile = prevBot.discardPile[prevBot.discardPile.length - 1];
-
         if (SmartBotEngine.shouldTakeSideTile(bot, sideTile, gameState)) {
-          const fromEl = getPlayerDiscardSlotEl(prevBotIdx);
-          const fromRect = fromEl ? fromEl.getBoundingClientRect() : null;
-          const taken = prevBot.discardPile.pop();
-          bot.hand.push(taken);
-
-          animateFlyingTile(taken, fromRect, botTargetRect, () => {
-            renderAll();
-            setTimeout(executeBotActionAndDiscard, 180);
-          }, { spinDeg: 12 });
+          const fromRect = getPlayerDiscardSlotEl(prevBotIdx)?.getBoundingClientRect() || null;
+          const taken = prevBot.discardPile.pop(); bot.hand.push(taken);
+          animateFlyingTile(taken, fromRect, botTargetRect, () => { renderAll(); setTimeout(executeBotActionAndDiscard, 180); }, { spinDeg: 12 });
           return;
         }
-
-        if (gameState.drawPile.length === 0) {
-          endRound(null, 'DRAW_EMPTY');
-          return;
-        }
-        const drawn = gameState.drawPile.pop();
-        bot.hand.push(drawn);
-
-        const deckEl = document.getElementById('drawPileBtn');
-        const deckRect = deckEl.getBoundingClientRect();
-        animateFlyingTile({ isFaceDown: true }, deckRect, botTargetRect, () => {
-          renderAll();
-          setTimeout(executeBotActionAndDiscard, 180);
-        }, { spinDeg: -14 });
-      } else {
-        executeBotActionAndDiscard();
-      }
+        if (!gameState.drawPile.length) { endRound(null, 'DRAW_EMPTY'); return; }
+        const drawn = gameState.drawPile.pop(); bot.hand.push(drawn);
+        animateFlyingTile({ isFaceDown: true }, document.getElementById('drawPileBtn').getBoundingClientRect(), botTargetRect, () => { renderAll(); setTimeout(executeBotActionAndDiscard, 180); }, { spinDeg: -14 });
+      } else executeBotActionAndDiscard();
     }
 
-    /* =========================================================================
-       8. EL SONU PUANLAMA VE KARİYER KAYDI
-       ========================================================================= */
     function endRound(winner, reason, finalTile = null) {
       gameState.phase = 'ROUND_END';
-      let multiplier = 1;
-      let winDesc = 'Deste bitti, kazanan yok.';
-
+      let multiplier = 1, winDesc = 'Deste bitti, kazanan yok.';
       if (winner) {
-        const isOkeyFinish = finalTile && finalTile.isOkey;
-        const isHandFinish = gameState.openedThisTurn;
-        const isPairFinish = winner.openedAsPairs;
-
+        const isOkeyFinish = finalTile && finalTile.isOkey, isHandFinish = gameState.openedThisTurn, isPairFinish = winner.openedAsPairs;
         if (isOkeyFinish || isHandFinish || isPairFinish) multiplier = 2;
-
-        if (winner.id === 0) {
-          CareerStats.update(s => {
-            s.roundsWon++;
-            if (isOkeyFinish) s.okeyFinishes++;
-            if (isHandFinish) s.handFinishes++;
-          });
-        }
-
-        const tags = [];
-        if (isOkeyFinish) tags.push('Okey Atarak');
-        if (isHandFinish) tags.push('Elden');
-        if (isPairFinish) tags.push('Çiftten');
+        if (winner.id === 0) CareerStats.update(s => { s.roundsWon++; if (isOkeyFinish) s.okeyFinishes++; if (isHandFinish) s.handFinishes++; });
+        const tags = [isOkeyFinish && 'Okey Atarak', isHandFinish && 'Elden', isPairFinish && 'Çiftten'].filter(Boolean);
         winDesc = `${winner.name} eli bitirdi! ${tags.length ? '(' + tags.join(' + ') + ' - 2x Çarpan)' : ''}`;
       }
-
-      const tbody = document.getElementById('roundEndTableBody');
-      tbody.innerHTML = '';
-
+      const tbody = document.getElementById('roundEndTableBody'); tbody.innerHTML = '';
       gameState.players.forEach(p => {
-        let roundScore = 0;
-        if (winner && p.id === winner.id) {
-          roundScore = -101 * multiplier;
-        } else if (!p.hasOpened) {
-          roundScore = 202 * multiplier;
-        } else {
-          const handSum = p.hand.reduce((sum, t) => sum + (t.isOkey ? 101 : t.value), 0);
-          roundScore = handSum * multiplier;
-        }
-
-        const totalRoundDelta = roundScore + p.inRoundPenalty;
-        p.totalScore += totalRoundDelta;
-
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td><strong>${p.name}</strong></td>
-          <td>${roundScore > 0 ? '+' + roundScore : roundScore} ${p.inRoundPenalty > 0 ? `(+${p.inRoundPenalty} ceza)` : ''}</td>
-          <td><strong>${p.totalScore}</strong></td>
-        `;
-        tbody.appendChild(tr);
+        let roundScore = winner && p.id === winner.id ? -101 * multiplier : (!p.hasOpened ? 202 * multiplier : p.hand.reduce((sum, t) => sum + (t.isOkey ? 101 : t.value), 0) * multiplier);
+        p.totalScore += roundScore + p.inRoundPenalty;
+        tbody.innerHTML += `<tr><td><strong>${p.name}</strong></td><td>${roundScore > 0 ? '+' + roundScore : roundScore} ${p.inRoundPenalty > 0 ? `(+${p.inRoundPenalty} ceza)` : ''}</td><td><strong>${p.totalScore}</strong></td></tr>`;
       });
-
-      document.getElementById('roundEndTitle').innerText =
-        gameState.round >= gameConfig.totalRounds ? 'OYUN BİTTİ - FİNAL SKORU' : `${gameState.round}. EL SONU`;
+      document.getElementById('roundEndTitle').innerText = gameState.round >= gameConfig.totalRounds ? 'OYUN BİTTİ - FİNAL SKORU' : `${gameState.round}. EL SONU`;
       document.getElementById('roundEndSubtitle').innerText = winDesc;
-
       const nextBtn = document.getElementById('nextRoundBtn');
       if (gameState.round >= gameConfig.totalRounds) {
         const champ = [...gameState.players].sort((a, b) => a.totalScore - b.totalScore)[0];
-        CareerStats.update(s => {
-          s.gamesPlayed++;
-          if (champ.id === 0) s.gamesWon++;
-        });
+        CareerStats.update(s => { s.gamesPlayed++; if (champ.id === 0) s.gamesWon++; });
         document.getElementById('roundEndSubtitle').innerText += ` | Şampiyon: ${champ.name} (${champ.totalScore} puan)`;
-        nextBtn.innerText = 'Yeni Oyun Başlat';
-        nextBtn.onclick = () => {
-          document.getElementById('roundEndModal').style.display = 'none';
-          document.getElementById('setupModal').style.display = 'flex';
-        };
-      } else {
-        nextBtn.innerText = 'Sonraki Ele Geç';
-        nextBtn.onclick = nextRound;
-      }
-
+        nextBtn.innerText = 'Yeni Oyun Başlat'; nextBtn.onclick = () => { document.getElementById('roundEndModal').style.display = 'none'; document.getElementById('setupModal').style.display = 'flex'; };
+      } else { nextBtn.innerText = 'Sonraki Ele Geç'; nextBtn.onclick = nextRound; }
       document.getElementById('roundEndModal').style.display = 'flex';
     }
 
-    function nextRound() {
-      document.getElementById('roundEndModal').style.display = 'none';
-      gameState.round++;
-      gameState.dealerIndex = (gameState.dealerIndex + 1) % 4;
-      initRound();
-    }
+    function nextRound() { document.getElementById('roundEndModal').style.display = 'none'; gameState.round++; gameState.dealerIndex = (gameState.dealerIndex + 1) % 4; initRound(); }
 
-    /* =========================================================================
-       9. RENDER VE YARDIMCILAR
-       ========================================================================= */
     function renderAll() {
       document.getElementById('roundIndicator').innerText = `El: ${gameState.round} / ${gameConfig.totalRounds}`;
       document.getElementById('modeTagLabel').innerText = gameConfig.mode === 'FOLDING' ? 'Katlamalı' : 'Katlamasız';
       document.getElementById('roundTagLabel').innerText = `${gameConfig.totalRounds} El`;
       document.getElementById('drawPileBtn').innerText = gameState.drawPile.length;
-
       gameState.players.forEach((p, idx) => {
-        const plate = document.getElementById(`plate${idx}`);
-        const scoreEl = document.getElementById(`score${idx}`);
-        if (plate) plate.classList.toggle('active-turn', gameState.currentPlayer === idx);
-        if (scoreEl) scoreEl.innerText = p.totalScore + p.inRoundPenalty;
+        document.getElementById(`plate${idx}`)?.classList.toggle('active-turn', gameState.currentPlayer === idx);
+        const scoreEl = document.getElementById(`score${idx}`); if (scoreEl) scoreEl.innerText = p.totalScore + p.inRoundPenalty;
       });
-
       document.getElementById('count2').innerText = `(${gameState.players[2].hand.length})`;
       document.getElementById('name1').innerText = `Hasan A. (${gameState.players[1].hand.length})`;
       document.getElementById('name3').innerText = `Hüsna A. (${gameState.players[3].hand.length})`;
-
       const statusEl = document.getElementById('statusText');
-      if (gameState.currentPlayer === 0) {
-        statusEl.innerText = gameState.phase === 'DRAW'
-          ? 'Sıra Sende: Taş Çek'
-          : 'Sıra Sende: El Aç / Taş At';
-        statusEl.style.color = '#76ff03';
-      } else {
-        statusEl.innerText = `${gameState.players[gameState.currentPlayer].name} oynuyor...`;
-        statusEl.style.color = '#b3e5fc';
-      }
-
-      const canReturnSideTile = gameState.sideTakenTile !== null && !gameState.sideTileCommitted;
-      const returnBtn = document.getElementById('returnSideTileBtn');
-      returnBtn.classList.toggle('is-hidden-slot', !canReturnSideTile);
-
-      const indContainer = document.getElementById('indicatorContainer');
-      indContainer.innerHTML = '';
+      if (gameState.currentPlayer === 0) { statusEl.innerText = gameState.phase === 'DRAW' ? 'Sıra Sende: Taş Çek' : 'Sıra Sende: El Aç / Taş At'; statusEl.style.color = '#76ff03'; }
+      else { statusEl.innerText = `${gameState.players[gameState.currentPlayer].name} oynuyor...`; statusEl.style.color = '#b3e5fc'; }
+      document.getElementById('returnSideTileBtn').classList.toggle('is-hidden-slot', gameState.sideTakenTile === null);
+      const indContainer = document.getElementById('indicatorContainer'); indContainer.innerHTML = '';
       if (gameState.indicatorTile) indContainer.appendChild(buildTileNode(gameState.indicatorTile, 'medium'));
-
-      [0, 1, 2, 3].forEach(idx => {
-        const slotEl = getPlayerDiscardSlotEl(idx);
-        const pile = gameState.players[idx].discardPile;
-        slotEl.innerHTML = '';
-        if (pile.length > 0) {
-          slotEl.appendChild(buildTileNode(pile[pile.length - 1], 'medium'));
-        }
-      });
-
-      const leftSlot = getPlayerDiscardSlotEl(3);
-      leftSlot.classList.toggle('can-take', gameState.currentPlayer === 0 && gameState.phase === 'DRAW' && gameState.players[3].discardPile.length > 0);
-
-      const rightSlot = getPlayerDiscardSlotEl(0);
-      rightSlot.classList.toggle('target-hint', selectedSlotIndex !== null && gameState.currentPlayer === 0 && gameState.phase === 'ACTION');
-
-      const mainArea = document.getElementById('mainMeldsArea');
-      const pairsArea = document.getElementById('pairsMeldsArea');
-      mainArea.innerHTML = '';
-      pairsArea.innerHTML = '';
-
-      let newAnimDelayIdx = 0;
+      [0, 1, 2, 3].forEach(idx => { const slotEl = getPlayerDiscardSlotEl(idx), pile = gameState.players[idx].discardPile; slotEl.innerHTML = ''; if (pile.length) slotEl.appendChild(buildTileNode(pile[pile.length - 1], 'medium')); });
+      document.getElementById('leftDiscardSlot').classList.toggle('can-take', gameState.currentPlayer === 0 && gameState.phase === 'DRAW' && gameState.players[3].discardPile.length > 0);
+      document.getElementById('rightDiscardSlot').classList.toggle('target-hint', selectedSlotIndex !== null && gameState.currentPlayer === 0 && gameState.phase === 'ACTION');
+      const mainArea = document.getElementById('mainMeldsArea'), pairsArea = document.getElementById('pairsMeldsArea');
+      mainArea.innerHTML = ''; pairsArea.innerHTML = '';
+      let animIdx = 0;
       gameState.tableMelds.forEach(meld => {
-        const group = document.createElement('div');
-        const isNew = newlyAddedMeldIds.has(meld.id);
-        const isFlashed = flashedMeldId === meld.id;
+        const group = document.createElement('div'), isNew = newlyAddedMeldIds.has(meld.id), isFlashed = flashedMeldId === meld.id;
         group.className = `meld-group ${selectedSlotIndex !== null ? 'target-hint' : ''} ${isNew ? 'new-meld-anim' : ''} ${isFlashed ? 'layoff-flash' : ''}`;
-        if (isNew) {
-          group.style.animationDelay = `${newAnimDelayIdx * 70}ms`;
-          newAnimDelayIdx++;
-        }
+        if (isNew) { group.style.animationDelay = `${animIdx * 70}ms`; animIdx++; }
         group.dataset.meldId = meld.id;
-        group.onclick = () => {
-          if (selectedSlotIndex !== null) {
-            attemptLayoffOnMeld(selectedSlotIndex, meld.id);
-          }
-        };
+        group.onclick = () => { if (selectedSlotIndex !== null) attemptLayoffOnMeld(selectedSlotIndex, meld.id); };
         meld.tiles.forEach(t => group.appendChild(buildTileNode(t, 'small')));
-        if (meld.type === 'PAIR') pairsArea.appendChild(group);
-        else mainArea.appendChild(group);
+        (meld.type === 'PAIR' ? pairsArea : mainArea).appendChild(group);
       });
-
-      newlyAddedMeldIds.clear();
-      flashedMeldId = null;
-
+      newlyAddedMeldIds.clear(); flashedMeldId = null;
       renderRack();
     }
 
     function buildTileNode(tile, size = 'normal', slotIndex = null) {
-      const el = document.createElement('div');
-      const sizeClass = size === 'small' ? 'small' : (size === 'medium' ? 'medium' : '');
-
+      const el = document.createElement('div'), sizeClass = size === 'small' ? 'small' : (size === 'medium' ? 'medium' : '');
       if (tile.id) el.dataset.tileId = tile.id;
-
-      if (tile.isFaceDown) {
-        el.className = `tile is-facedown ${sizeClass}`;
-        el.innerHTML = `<div class="tile-num">0</div><div class="tile-dot"></div>`;
-        return el;
-      }
-
+      if (tile.isFaceDown) { el.className = `tile is-facedown ${sizeClass}`; el.innerHTML = `<div class="tile-num">0</div><div class="tile-dot"></div>`; return el; }
       const isSideTile = gameState.sideTakenTile && gameState.sideTakenTile.id === tile.id;
-      const sideClass = isSideTile ? (gameState.sideTileCommitted ? 'locked-side-tile' : 'side-tile-free') : '';
+      const sideClass = isSideTile ? 'side-tile-free' : '';
       const isSelected = slotIndex !== null && selectedSlotIndex === slotIndex;
       const isFlippedOkey = tile.isOkey && tile.isFlipped && slotIndex !== null;
-      const isJustFlipped = isFlippedOkey && tile.justFlipped;
-      if (tile.justFlipped) tile.justFlipped = false;
-
-      let isPlayableHint = false;
-      if (slotIndex !== null && !tile.isOkey && gameState.tableMelds.length > 0) {
-        isPlayableHint = OkeyLayoffEngine.isTilePlayableOnTable(tile, gameState.tableMelds);
-      }
-
+      const isJustFlipped = isFlippedOkey && tile.justFlipped; if (tile.justFlipped) tile.justFlipped = false;
+      const isPlayableHint = slotIndex !== null && !tile.isOkey && gameState.tableMelds.length > 0 && OkeyLayoffEngine.isTilePlayableOnTable(tile, gameState.tableMelds);
       el.className = `tile color-${tile.color} ${sizeClass} ${tile.isOkey && !isFlippedOkey ? 'is-okey' : ''} ${isFlippedOkey ? 'is-flipped-okey' : ''} ${isJustFlipped ? 'just-flipped' : ''} ${tile.isFakeOkey ? 'is-fake' : ''} ${sideClass} ${isSelected ? 'is-selected' : ''} ${isPlayableHint ? 'is-playable-hint' : ''}`;
-
-      el.innerHTML = `
-        <div class="tile-num">${tile.isFakeOkey ? '♣' : tile.value}</div>
-        <div class="tile-dot"></div>
-      `;
-
-      if (slotIndex !== null) {
-        attachPointerDrag(el, slotIndex);
-      }
+      el.innerHTML = `<div class="tile-num">${tile.isFakeOkey ? '♣' : tile.value}</div><div class="tile-dot"></div>`;
+      if (slotIndex !== null) attachPointerDrag(el, slotIndex);
       return el;
     }
 
     function renderRack() {
-      const row0 = document.getElementById('rackRow0');
-      const row1 = document.getElementById('rackRow1');
-      row0.innerHTML = '';
-      row1.innerHTML = '';
-
+      const row0 = document.getElementById('rackRow0'), row1 = document.getElementById('rackRow1');
+      row0.innerHTML = ''; row1.innerHTML = '';
       for (let i = 0; i < RACK_SIZE; i++) {
-        const slot = document.createElement('div');
-        slot.className = 'rack-slot';
-        slot.dataset.index = i;
-        slot.onclick = () => handleSlotClick(i);
+        const slot = document.createElement('div'); slot.className = 'rack-slot'; slot.dataset.index = i; slot.onclick = () => handleSlotClick(i);
         if (rackSlots[i]) slot.appendChild(buildTileNode(rackSlots[i], 'normal', i));
-        if (i < ROW_SIZE) row0.appendChild(slot);
-        else row1.appendChild(slot);
+        (i < ROW_SIZE ? row0 : row1).appendChild(slot);
       }
-
-      const rightSlot = getPlayerDiscardSlotEl(0);
-      if (rightSlot) {
-        rightSlot.classList.toggle('target-hint', selectedSlotIndex !== null && gameState.currentPlayer === 0 && gameState.phase === 'ACTION');
-      }
-
+      document.getElementById('rightDiscardSlot')?.classList.toggle('target-hint', selectedSlotIndex !== null && gameState.currentPlayer === 0 && gameState.phase === 'ACTION');
       updateRackScoreDisplay();
     }
 
     function updateRackScoreDisplay() {
-      const melds = getRackGroupedMelds();
-      const pairs = getRackGroupedPairs();
-      const total = melds.reduce((sum, m) => sum + getMeldScore(m.tiles), 0);
+      const melds = getRackGroupedMelds(), pairs = getRackGroupedPairs(), total = melds.reduce((sum, m) => sum + getMeldScore(m.tiles), 0);
       const display = document.getElementById('rackScoreDisplay');
       display.innerText = `${total} / ${gameState.currentThreshold} | Çift: ${pairs.length}`;
       display.style.borderColor = (total >= gameState.currentThreshold || pairs.length >= gameState.currentPairThreshold) ? '#76ff03' : '#64b5f6';
     }
 
     function autoSortRuns() {
-      const oldPositions = captureRackPositions();
-      selectedSlotIndex = null;
-      const currentTiles = rackSlots.filter(Boolean);
-      const sol = OkeyHandSolver.solve(currentTiles, {
-        preserveOkeyIfEnough: !gameState.players[0].hasOpened,
-        threshold: gameState.currentThreshold
-      });
+      const oldPositions = captureRackPositions(); selectedSlotIndex = null;
+      const sol = OkeyHandSolver.solve(rackSlots.filter(Boolean), { preserveOkeyIfEnough: !gameState.players[0].hasOpened, threshold: gameState.currentThreshold });
       rackSlots = new Array(RACK_SIZE).fill(null);
-
       let cursor = 0;
-      sol.bestMelds.forEach(meld => {
-        if (cursor < ROW_SIZE && cursor + meld.tiles.length > ROW_SIZE) {
-          cursor = ROW_SIZE;
-        }
-        meld.tiles.forEach(t => {
-          if (cursor < RACK_SIZE) rackSlots[cursor++] = t;
-        });
-        if (cursor < RACK_SIZE && cursor !== ROW_SIZE) cursor++;
-      });
-
+      sol.bestMelds.forEach(meld => { if (cursor < ROW_SIZE && cursor + meld.tiles.length > ROW_SIZE) cursor = ROW_SIZE; meld.tiles.forEach(t => { if (cursor < RACK_SIZE) rackSlots[cursor++] = t; }); if (cursor < RACK_SIZE && cursor !== ROW_SIZE) cursor++; });
       let backCursor = RACK_SIZE - 1;
-      for (let i = sol.leftover.length - 1; i >= 0; i--) {
-        while (backCursor >= 0 && rackSlots[backCursor] !== null) backCursor--;
-        if (backCursor >= 0) rackSlots[backCursor--] = sol.leftover[i];
-      }
-
-      renderRack();
-      animateRackReorder(oldPositions);
+      for (let i = sol.leftover.length - 1; i >= 0; i--) { while (backCursor >= 0 && rackSlots[backCursor] !== null) backCursor--; if (backCursor >= 0) rackSlots[backCursor--] = sol.leftover[i]; }
+      renderRack(); animateRackReorder(oldPositions);
     }
 
     function autoSortPairs() {
-      const oldPositions = captureRackPositions();
-      selectedSlotIndex = null;
-      const currentTiles = rackSlots.filter(Boolean);
-      const sol = OkeyHandSolver.solve(currentTiles);
+      const oldPositions = captureRackPositions(); selectedSlotIndex = null;
+      const currentTiles = rackSlots.filter(Boolean), sol = OkeyHandSolver.solve(currentTiles);
       rackSlots = new Array(RACK_SIZE).fill(null);
-
-      const usedIds = new Set(sol.bestPairs.flat().map(t => t.id));
-      const leftover = OkeyHandSolver.sortLeftoversSmart(currentTiles.filter(t => !usedIds.has(t.id)));
-
+      const usedIds = new Set(sol.bestPairs.flat().map(t => t.id)), leftover = OkeyHandSolver.sortLeftoversSmart(currentTiles.filter(t => !usedIds.has(t.id)));
       let cursor = 0;
-      sol.bestPairs.forEach(pair => {
-        if (cursor < ROW_SIZE && cursor + 2 > ROW_SIZE) cursor = ROW_SIZE;
-        pair.forEach(t => {
-          if (cursor < RACK_SIZE) rackSlots[cursor++] = t;
-        });
-        if (cursor < RACK_SIZE && cursor !== ROW_SIZE) cursor++;
-      });
-
+      sol.bestPairs.forEach(pair => { if (cursor < ROW_SIZE && cursor + 2 > ROW_SIZE) cursor = ROW_SIZE; pair.forEach(t => { if (cursor < RACK_SIZE) rackSlots[cursor++] = t; }); if (cursor < RACK_SIZE && cursor !== ROW_SIZE) cursor++; });
       let backCursor = RACK_SIZE - 1;
-      for (let i = leftover.length - 1; i >= 0; i--) {
-        while (backCursor >= 0 && rackSlots[backCursor] !== null) backCursor--;
-        if (backCursor >= 0) rackSlots[backCursor--] = leftover[i];
-      }
-
-      renderRack();
-      animateRackReorder(oldPositions);
+      for (let i = leftover.length - 1; i >= 0; i--) { while (backCursor >= 0 && rackSlots[backCursor] !== null) backCursor--; if (backCursor >= 0) rackSlots[backCursor--] = leftover[i]; }
+      renderRack(); animateRackReorder(oldPositions);
     }
 
-    function isSet(tiles) {
-      const normals = tiles.filter(t => !t.isOkey);
-      if (normals.length === 0 || tiles.length < 3 || tiles.length > 4) return false;
-      const sameVal = normals.every(t => t.value === normals[0].value);
-      const uniqueColors = new Set(normals.map(t => t.color)).size === normals.length;
-      return sameVal && uniqueColors;
-    }
-
+    function isSet(tiles) { const n = tiles.filter(t => !t.isOkey); return n.length && tiles.length >= 3 && tiles.length <= 4 && n.every(t => t.value === n[0].value) && new Set(n.map(t => t.color)).size === n.length; }
     function isValidRunOrSet(tiles) {
       if (isSet(tiles)) return true;
       if (tiles.length < 3 || tiles.length > 13) return false;
-      const normals = tiles.filter(t => !t.isOkey);
-      if (normals.length === 0) return false;
-      if (!normals.every(t => t.color === normals[0].color)) return false;
-
-      const firstNormalIdx = tiles.findIndex(t => !t.isOkey);
-      const baseVal = tiles[firstNormalIdx].value;
-      for (let i = 0; i < tiles.length; i++) {
-        let expected = baseVal + (i - firstNormalIdx);
-        if (expected === 14 && i === tiles.length - 1) expected = 1;
-        if (expected < 1 || expected > 13) return false;
-        if (!tiles[i].isOkey && tiles[i].value !== expected) return false;
-      }
-      return true;
+      const n = tiles.filter(t => !t.isOkey);
+      if (!n.length || !n.every(t => t.color === n[0].color)) return false;
+      const firstIdx = tiles.findIndex(t => !t.isOkey), baseVal = tiles[firstIdx].value;
+      return tiles.every((t, i) => { let exp = baseVal + (i - firstIdx); if (exp === 14 && i === tiles.length - 1) exp = 1; return exp >= 1 && exp <= 13 && (t.isOkey || t.value === exp); });
     }
-
-    function isValidPair(tiles) {
-      if (tiles.length !== 2) return false;
-      if (tiles[0].isOkey || tiles[1].isOkey) return true;
-      return tiles[0].color === tiles[1].color && tiles[0].value === tiles[1].value;
-    }
-
+    function isValidPair(tiles) { return tiles.length === 2 && (tiles[0].isOkey || tiles[1].isOkey || (tiles[0].color === tiles[1].color && tiles[0].value === tiles[1].value)); }
     function getMeldScore(tiles) {
-      if (isSet(tiles)) {
-        const normal = tiles.find(t => !t.isOkey);
-        return normal.value * tiles.length;
-      }
-      const firstNormalIdx = tiles.findIndex(t => !t.isOkey);
-      const baseVal = tiles[firstNormalIdx].value;
-      let sum = 0;
-      for (let i = 0; i < tiles.length; i++) {
-        let expected = baseVal + (i - firstNormalIdx);
-        if (expected === 14) expected = 1;
-        sum += expected;
-      }
-      return sum;
+      if (isSet(tiles)) return tiles.find(t => !t.isOkey).value * tiles.length;
+      const firstIdx = tiles.findIndex(t => !t.isOkey), baseVal = tiles[firstIdx].value;
+      return tiles.reduce((sum, _, i) => sum + ((baseVal + (i - firstIdx)) === 14 ? 1 : (baseVal + (i - firstIdx))), 0);
     }
   </script>
 </body>
