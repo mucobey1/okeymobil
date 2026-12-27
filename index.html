@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>101 Okey Plus</title>
+  <title>Muco 101 Okey</title>
   <style>
     :root {
       --bg-blue-dark: #0b334d;
@@ -355,17 +355,31 @@
       gap: 4px;
     }
 
-    .main-melds-panel::before, .right-melds-panel::before {
-      content: 'PLUS';
+    .main-melds-panel::before {
+      content: 'Muco';
       position: absolute;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 900;
       letter-spacing: 2px;
-      color: rgba(255, 255, 255, 0.045);
+      color: rgba(255, 255, 255, 0.055);
+      pointer-events: none;
+    }
+
+    .right-melds-panel::before {
+      content: '101 Okey';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: rgba(255, 255, 255, 0.055);
       pointer-events: none;
     }
 
@@ -484,7 +498,7 @@
 
     .tile.is-flipped-okey { background: linear-gradient(180deg, #f7f3e8 0%, #e3dcc8 100%); border-color: #d4a62a; }
     .tile.is-flipped-okey .tile-num, .tile.is-flipped-okey .tile-dot { visibility: hidden; }
-    .tile.is-flipped-okey::before { content: '★'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; color: rgba(212, 166, 42, 0.6); }
+    .tile.is-flipped-okey::before { content: '★'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: rgba(212, 166, 42, 0.65); }
 
     .tile.is-fake .tile-num { font-size: clamp(13px, 3.6dvh, 17px); color: #6a1b9a; }
     .tile.is-facedown { background: linear-gradient(180deg, #ffffff 0%, #e8e2d2 100%); border-color: #b5ad9c; }
@@ -498,30 +512,30 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       z-index: 20;
       flex-shrink: 0;
     }
 
     .rack-header-strip {
       width: var(--rack-w);
-      height: 24px;
+      height: 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 4px;
     }
 
-    .rack-header-left, .rack-header-right { display: flex; align-items: center; gap: 4px; }
+    .rack-header-left, .rack-header-right { display: flex; align-items: center; gap: 5px; }
 
     .q-btn {
       background: linear-gradient(180deg, #275b7d 0%, #163a52 100%);
       color: #fff;
-      border: 1px solid rgba(130, 200, 240, 0.35);
+      border: 1px solid rgba(130, 200, 240, 0.38);
       border-radius: 5px;
-      height: 22px;
-      padding: 0 7px;
-      font-size: 9.5px;
+      height: 26px;
+      padding: 0 9px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -538,9 +552,9 @@
       background: linear-gradient(180deg, #29487d 0%, #192f54 100%);
       border: 1px solid #64b5f6;
       border-radius: 12px;
-      height: 21px;
-      padding: 0 8px;
-      font-size: 9.5px;
+      height: 24px;
+      padding: 0 9px;
+      font-size: 10px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -613,7 +627,7 @@
   <!-- KURULUM MODALI -->
   <div class="modal-overlay" id="setupModal">
     <div class="modal-box">
-      <h2>101 OKEY PLUS</h2>
+      <h2>MUCO 101 OKEY</h2>
       <div class="form-group">
         <label>Oyun Modu</label>
         <select id="gameModeSelect">
@@ -877,7 +891,6 @@
         }
         for (const c of colors) {
           const ct=normals.filter(t=>t.color===c); if (!ct.length) continue;
-          // 101 Okey: 12-13-1 OLMAZ. Seriler en fazla 13'te biter.
           for (let st=1;st<=11;st++) {
             const maxL = 14 - st;
             for (let len=3;len<=maxL;len++) {
@@ -920,7 +933,7 @@
       static cartesianProduct(arrs) { return arrs.some(a=>!a.length)?[]:arrs.reduce((a,c)=>a.flatMap(d=>c.map(e=>[...d,e])),[[]]); }
     }
 
-    /* TAŞ İŞLEME MOTORU (12-13-1 YOK; ÇİFT AÇANLAR SERİLERE İŞLEYEBİLİR) */
+    /* TAŞ İŞLEME MOTORU (12-13-1 YOK; 3'LÜ GRUPTAKİ OKEY ÇALINAMAZ, 4. TAŞLA ÇALINIR) */
     class OkeyLayoffEngine {
       static getValidLayoffs(tile, melds, opts={}) {
         const { playerOpenedAsPairs=false, someoneOpenedPairs=false, isDiscardCheck=false } = opts;
@@ -945,7 +958,11 @@
       }
       static canReplaceJoker(t,m,ji) {
         if (m.type==='PAIR') { const o=m.tiles[ji===0?1:0]; return !o.isOkey&&t.color===o.color&&t.value===o.value; }
-        if (m.type==='SET') return this.canAddSet(t,{...m,tiles:m.tiles.filter((_,i)=>i!==ji)});
+        // 3 taşlı SET (örn. 12-12-Okey) içindeki Okey alınamaz; 4. taş (3 normal + 1 okey) olduğunda alınır!
+        if (m.type==='SET') {
+          if (m.tiles.length < 4) return false;
+          return this.canAddSet(t,{...m,tiles:m.tiles.filter((_,i)=>i!==ji)});
+        }
         const r=this.resolveRun(m.tiles); return !!r&&t.color===r.color&&t.value===r.values[ji];
       }
       static resolveRun(tiles) {
@@ -1189,7 +1206,6 @@
     function playerOpenMelds(){
       if(gameState.currentPlayer!==0||gameState.phase!=='ACTION')return;
       const p0=gameState.players[0];
-      // Çift açan normal per açamaz, sadece işleyebilir
       if(p0.openedAsPairs){showToast('Çift açtığın için normal per açamazsın; sadece masaya işleyebilirsin.');return;}
       const melds=getRackGroupedMelds(), score=melds.reduce((s,m)=>s+getMeldScore(m.tiles),0);
       if(!p0.hasOpened){
@@ -1208,7 +1224,6 @@
     function playerOpenPairs(){
       if(gameState.currentPlayer!==0||gameState.phase!=='ACTION')return;
       const p0=gameState.players[0];
-      // Seri açan ancak masada biri çift açtıysa çift açabilir
       if(p0.hasOpened&&!p0.openedAsPairs&&!gameState.someoneOpenedPairs){showToast('Masada çift açan olmadığı için çift açamazsın.');return;}
       const pairs=getRackGroupedPairs();
       if(!p0.hasOpened){
@@ -1231,7 +1246,7 @@
       const acts=OkeyLayoffEngine.getValidLayoffs(tile,[meld],{playerOpenedAsPairs:p0.openedAsPairs,someoneOpenedPairs:gameState.someoneOpenedPairs});
       if(!acts.length){showToast('Bu taş buraya işlenmez.');return;}
       const act=acts[0]; flashedMeldId=meldId;
-      if(act.actionType==='STEAL_OKEY'){const s=meld.tiles[act.replaceIndex];meld.tiles[act.replaceIndex]=tile;rackSlots[slotIndex]=s;p0.hand=p0.hand.filter(t=>t.id!==tile.id);p0.hand.push(s);}
+      if(act.actionType==='STEAL_OKEY'){const s=meld.tiles[act.replaceIndex];meld.tiles[act.replaceIndex]=tile;rackSlots[slotIndex]=s;p0.hand=p0.hand.filter(t=>t.id!==tile.id);p0.hand.push(s);showToast('Masadaki Okey\'i çaldın!');}
       else{rackSlots[slotIndex]=null;p0.hand=p0.hand.filter(t=>t.id!==tile.id);if(act.position==='START')meld.tiles.unshift(tile);else meld.tiles.push(tile);}
       SoundFX.playTileClick(1100); renderAll();
     }
@@ -1259,7 +1274,7 @@
 
     function advanceTurn(){gameState.currentPlayer=(gameState.currentPlayer+1)%4;gameState.phase='DRAW';gameState.openedThisTurn=false;renderAll();if(gameState.currentPlayer!==0)setTimeout(()=>runBotTurn(gameState.currentPlayer),750);}
 
-    /* BOT TURU: EL AÇMIŞ BOTLAR KURALLARA UYGUN PER/ÇİFT İNDİRİR VE ZİNCİRLEME TAŞ İŞLER */
+    /* BOT TURU */
     function runBotTurn(botIdx){
       if(gameState.phase==='ROUND_END')return;
       const bot=gameState.players[botIdx], prevIdx=(botIdx+3)%4, prev=gameState.players[prevIdx], tgtRect=getPlayerTargetRect(botIdx);
@@ -1282,7 +1297,6 @@
             SoundFX.playMeldOpen();triggerOpenMeldsAnimation(tgtRect,cr,`${bot.name} ${sol.bestPairs.length} ÇİFT AÇTI!`);
           }
         } else {
-          // 1. Seri açan bot yeni normal per indirebilir (Çift açan normal per AÇAMAZ!)
           if(!bot.openedAsPairs && sol.bestMelds.length > 0){
             const u=new Set(sol.bestMelds.flatMap(m=>m.tiles.map(t=>t.id)));
             if(bot.hand.length - u.size >= 1){
@@ -1291,7 +1305,6 @@
               newlyAddedMeldIds=new Set(ex.map(x=>x.id));gameState.tableMelds.push(...ex);SoundFX.playTileClick(1020);
             }
           }
-          // 2. Masada çift açıldıysa (veya bot çift açtıysa) yeni çift indirebilir
           if(gameState.someoneOpenedPairs || bot.openedAsPairs){
             const ps=OkeyHandSolver.solve(bot.hand);
             if(ps.bestPairs.length > 0 && bot.hand.length - ps.bestPairs.length*2 >= 1){
@@ -1301,7 +1314,6 @@
               SoundFX.playTileClick(1050);
             }
           }
-          // 3. El açmış tüm botlar (seri veya çift açan) masadaki tüm perlere zincirleme işler
           let prog=true;
           while(prog&&bot.hand.length>1){
             prog=false;
@@ -1337,11 +1349,32 @@
       } else finishTurn();
     }
 
+    /* EL SONU: ÇİFT AÇAN OYUNCUYA ELİNİN 2 KATI CEZA YAZILIR */
     function endRound(winner,reason,finalTile=null){
       gameState.phase='ROUND_END'; let mult=1,desc='Deste bitti.';
-      if(winner){const oF=finalTile?.isOkey,hF=gameState.openedThisTurn,pF=winner.openedAsPairs;if(oF||hF||pF)mult=2;if(winner.id===0)CareerStats.update(s=>{s.roundsWon++;if(oF)s.okeyFinishes++;if(hF)s.handFinishes++;});desc=`${winner.name} bitirdi! (${mult}x)`;}
-      const tb=document.getElementById('roundEndTableBody');tb.innerHTML='';
-      gameState.players.forEach(p=>{const rs=winner&&p.id===winner.id?-101*mult:(!p.hasOpened?202*mult:p.hand.reduce((s,t)=>s+(t.isOkey?101:t.value),0)*mult);p.totalScore+=rs+p.inRoundPenalty;tb.innerHTML+=`<tr><td>${p.name}</td><td>${rs}</td><td><strong>${p.totalScore}</strong></td></tr>`;});
+      if(winner){
+        const oF=finalTile?.isOkey, hF=gameState.openedThisTurn, pF=winner.openedAsPairs;
+        if(oF||hF||pF) mult=2;
+        if(winner.id===0) CareerStats.update(s=>{s.roundsWon++;if(oF)s.okeyFinishes++;if(hF)s.handFinishes++;});
+        desc=`${winner.name} bitirdi! (${mult}x)`;
+      }
+      const tb=document.getElementById('roundEndTableBody'); tb.innerHTML='';
+      gameState.players.forEach(p=>{
+        let rs = 0;
+        if (winner && p.id === winner.id) {
+          rs = -101 * mult;
+        } else if (!p.hasOpened) {
+          rs = 202 * mult;
+        } else {
+          const handSum = p.hand.reduce((s,t)=>s+(t.isOkey?101:t.value),0);
+          // Çift açan oyuncuya elinin 2 katı ceza
+          const pairPenaltyMult = p.openedAsPairs ? 2 : 1;
+          rs = handSum * mult * pairPenaltyMult;
+        }
+        p.totalScore += rs + p.inRoundPenalty;
+        const pairTag = (p.hasOpened && p.openedAsPairs && (!winner || p.id !== winner.id)) ? ' (Çift 2x)' : '';
+        tb.innerHTML += `<tr><td>${p.name}</td><td>${rs > 0 ? '+' + rs : rs}${pairTag}</td><td><strong>${p.totalScore}</strong></td></tr>`;
+      });
       document.getElementById('roundEndSubtitle').innerText=desc;
       const btn=document.getElementById('nextRoundBtn');
       if(gameState.round>=gameConfig.totalRounds){const ch=[...gameState.players].sort((a,b)=>a.totalScore-b.totalScore)[0];CareerStats.update(s=>{s.gamesPlayed++;if(ch.id===0)s.gamesWon++;});btn.innerText='Yeni Oyun';btn.onclick=()=>{document.getElementById('roundEndModal').style.display='none';document.getElementById('setupModal').style.display='flex';};}
@@ -1383,7 +1416,9 @@
       if(tile.id)el.dataset.tileId=tile.id;
       if(tile.isFaceDown){el.className=`tile is-facedown ${sz}`;el.innerHTML='<div class="tile-num">0</div><div class="tile-dot"></div>';return el;}
       const side=gameState.sideTakenTile?.id===tile.id?'side-tile-free':'', sel=slotIndex!==null&&selectedSlotIndex===slotIndex?'is-selected':'';
-      const flip=tile.isOkey&&tile.isFlipped&&slotIndex!==null?'is-flipped-okey':'', ok=!flip&&tile.isOkey?'is-okey':'';
+      // Masadaki (size==='small') Okey her zaman ters çevrili gelir
+      const flip=tile.isOkey&&((slotIndex!==null&&tile.isFlipped)||(slotIndex===null&&size==='small'))?'is-flipped-okey':'';
+      const ok=!flip&&tile.isOkey?'is-okey':'';
       const hint=slotIndex!==null&&!tile.isOkey&&gameState.tableMelds.length&&OkeyLayoffEngine.isTilePlayableOnTable(tile,gameState.tableMelds)?'is-playable-hint':'';
       el.className=`tile color-${tile.color} ${sz} ${ok} ${flip} ${tile.isFakeOkey?'is-fake':''} ${side} ${sel} ${hint}`;
       el.innerHTML=`<div class="tile-num">${tile.isFakeOkey?'♣':tile.value}</div><div class="tile-dot"></div>`;
@@ -1394,9 +1429,17 @@
     function renderRack(){
       const r0=document.getElementById('rackRow0'),r1=document.getElementById('rackRow1');r0.innerHTML='';r1.innerHTML='';
       for(let i=0;i<RACK_SIZE;i++){const s=document.createElement('div');s.className='rack-slot';s.dataset.index=i;s.onclick=()=>handleSlotClick(i);if(rackSlots[i])s.appendChild(buildTileNode(rackSlots[i],'normal',i));(i<ROW_SIZE?r0:r1).appendChild(s);}
-      const melds=getRackGroupedMelds(),pairs=getRackGroupedPairs(),tot=melds.reduce((s,m)=>s+getMeldScore(m.tiles),0);
-      const d=document.getElementById('rackScoreDisplay');d.innerText=`${tot} / ${gameState.currentThreshold} | Çift: ${pairs.length}`;
-      d.style.borderColor=(tot>=gameState.currentThreshold||pairs.length>=gameState.currentPairThreshold)?'#76ff03':'#64b5f6';
+      const p0=gameState.players[0], d=document.getElementById('rackScoreDisplay');
+      if (p0.hasOpened) {
+        const handPen = p0.hand.reduce((s, t) => s + (t.isOkey ? 101 : t.value), 0);
+        const effPen = p0.openedAsPairs ? handPen * 2 : handPen;
+        d.innerText = p0.openedAsPairs ? `Eldeki Ceza: ${effPen} (2x)` : `Eldeki Ceza: ${effPen}`;
+        d.style.borderColor = '#ffab40';
+      } else {
+        const melds=getRackGroupedMelds(), pairs=getRackGroupedPairs(), tot=melds.reduce((s,m)=>s+getMeldScore(m.tiles),0);
+        d.innerText=`${tot} / ${gameState.currentThreshold} | Çift: ${pairs.length}`;
+        d.style.borderColor=(tot>=gameState.currentThreshold||pairs.length>=gameState.currentPairThreshold)?'#76ff03':'#64b5f6';
+      }
     }
 
     function autoSortRuns(){
@@ -1428,7 +1471,6 @@
       const n=t.filter(x=>!x.isOkey);
       if(!n.length||!n.every(x=>x.color===n[0].color))return false;
       const fi=t.findIndex(x=>!x.isOkey), bv=t[fi].value;
-      // 101 Okey: 12-13-1 yok, kesin 1..13 aralığı
       return t.every((x,i)=>{ const e=bv+(i-fi); return e>=1&&e<=13&&(x.isOkey||x.value===e); });
     }
     function isValidPair(t){return t.length===2&&(t[0].isOkey||t[1].isOkey||(t[0].color===t[1].color&&t[0].value===t[1].value));}
