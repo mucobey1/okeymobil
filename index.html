@@ -958,7 +958,7 @@
       document.getElementById('statsModal').style.display = 'flex';
     }
 
-    /* 101 OKEY PER ÇÖZÜCÜ (12-13-1 KESİN OLARAK YOK, 1..13 ARALIĞI) */
+    /* 101 OKEY PER ÇÖZÜCÜ v4: GERÇEK PUAN MAKSİMİZASYONU + EŞİTLİKTE EN ÇOK TAŞ + EN UZUN PER */
     class OkeyHandSolver {
       static solve(hand, options = {}) {
         const { preserveOkeyIfEnough = false, threshold = 101 } = options;
@@ -970,78 +970,115 @@
         const res = this._solveCore(normals, jokers);
         return { ...res, leftover: this.sortLeftoversSmart(res.leftover), bestPairs: this.findBestPairs(normals, jokers) };
       }
+
       static _solveCore(normals, jokers) {
-        const cand = this.generateAllValidMelds(normals, jokers).sort((a,b) => (b.score+(b.tiles.length>=4?b.tiles.length*4:0))-(a.score+(a.tiles.length>=4?a.tiles.length*4:0)));
-        const suf = new Array(cand.length+1).fill(0);
-        for (let i=cand.length-1;i>=0;i--) suf[i] = suf[i+1] + cand[i].score + (cand[i].tiles.length>=4?cand[i].tiles.length*4:0);
-        let bestW=0, bestS=0, bestSel=[]; const used=new Set();
-        const bt = (i,w,s,sel) => {
-          if (w>bestW || (w===bestW && s>bestS)) { bestW=w; bestS=s; bestSel=[...sel]; }
-          if (i>=cand.length || w+suf[i]<bestW) return;
-          for (let k=i;k<cand.length;k++) {
-            if (w+suf[k]<bestW) break; const m=cand[k]; if (m.tiles.some(t=>used.has(t.id))) continue;
-            m.tiles.forEach(t=>used.add(t.id)); sel.push(m);
-            bt(k+1, w+m.score+(m.tiles.length>=4?m.tiles.length*4:0), s+m.score, sel);
-            sel.pop(); m.tiles.forEach(t=>used.delete(t.id));
+        const cand = this.generateAllValidMelds(normals, jokers).sort((a, b) =>
+          (b.score - a.score) || (b.tiles.length - a.tiles.length)
+        );
+        const sufScore = new Array(cand.length + 1).fill(0);
+        for (let i = cand.length - 1; i >= 0; i--) sufScore[i] = sufScore[i + 1] + cand[i].score;
+
+        let bestScore = 0;
+        let bestTileCount = 0;
+        let bestMeldCount = Infinity;
+        let bestSel = [];
+        const used = new Set();
+
+        const isBetter = (score, tileCount, meldCount) => {
+          if (score !== bestScore) return score > bestScore;
+          if (tileCount !== bestTileCount) return tileCount > bestTileCount;
+          return meldCount < bestMeldCount;
+        };
+
+        const bt = (i, curScore, curTiles, sel) => {
+          if (isBetter(curScore, curTiles, sel.length)) {
+            bestScore = curScore;
+            bestTileCount = curTiles;
+            bestMeldCount = sel.length;
+            bestSel = [...sel];
+          }
+          if (i >= cand.length || curScore + sufScore[i] < bestScore) return;
+          for (let k = i; k < cand.length; k++) {
+            if (curScore + sufScore[k] < bestScore) break;
+            const m = cand[k];
+            if (m.tiles.some(t => used.has(t.id))) continue;
+            m.tiles.forEach(t => used.add(t.id));
+            sel.push(m);
+            bt(k + 1, curScore + m.score, curTiles + m.tiles.length, sel);
+            sel.pop();
+            m.tiles.forEach(t => used.delete(t.id));
           }
         };
-        bt(0,0,0,[]);
-        bestSel.sort((a,b)=>(b.tiles.length-a.tiles.length)||(b.score-a.score));
-        const usedIds = new Set(bestSel.flatMap(m=>m.tiles.map(t=>t.id)));
-        return { bestMelds: bestSel, totalScore: bestS, leftover: [...normals,...jokers].filter(t=>!usedIds.has(t.id)) };
+
+        bt(0, 0, 0, []);
+        bestSel.sort((a, b) => (b.tiles.length - a.tiles.length) || (b.score - a.score));
+        const usedIds = new Set(bestSel.flatMap(m => m.tiles.map(t => t.id)));
+        return { bestMelds: bestSel, totalScore: bestScore, leftover: [...normals, ...jokers].filter(t => !usedIds.has(t.id)) };
       }
+
       static generateAllValidMelds(normals, jokers) {
-        const melds=[], colors=['RED','BLACK','BLUE','YELLOW'];
-        for (let v=1;v<=13;v++) {
-          const byC={}; colors.forEach(c=>byC[c]=normals.filter(t=>t.value===v&&t.color===c));
-          const subs=this.getSubsets(colors).filter(s=>s.length>=1&&s.length<=4);
-          for (const sub of subs) for (const ch of this.cartesianProduct(sub.map(c=>byC[c]))) {
-            const need=Math.max(0,3-ch.length);
-            for (let j=need;j<=jokers.length&&ch.length+j<=4;j++) melds.push({ type:'SET', tiles:[...ch,...jokers.slice(0,j)], score:v*(ch.length+j) });
+        const melds = [], colors = ['RED', 'BLACK', 'BLUE', 'YELLOW'];
+        for (let v = 1; v <= 13; v++) {
+          const byC = {}; colors.forEach(c => byC[c] = normals.filter(t => t.value === v && t.color === c));
+          const subs = this.getSubsets(colors).filter(s => s.length >= 1 && s.length <= 4);
+          for (const sub of subs) for (const ch of this.cartesianProduct(sub.map(c => byC[c]))) {
+            const need = Math.max(0, 3 - ch.length);
+            for (let j = need; j <= jokers.length && ch.length + j <= 4; j++) {
+              melds.push({ type: 'SET', tiles: [...ch, ...jokers.slice(0, j)], score: v * (ch.length + j) });
+            }
           }
         }
         for (const c of colors) {
-          const ct=normals.filter(t=>t.color===c); if (!ct.length) continue;
-          for (let st=1;st<=11;st++) {
+          const ct = normals.filter(t => t.color === c); if (!ct.length) continue;
+          for (let st = 1; st <= 11; st++) {
             const maxL = 14 - st;
-            for (let len=3;len<=maxL;len++) {
-              const vals=Array.from({length:len},(_,k)=>st+k);
-              this.buildRun(vals,ct,jokers,0,[],0,melds);
+            for (let len = 3; len <= maxL; len++) {
+              const vals = Array.from({ length: len }, (_, k) => st + k);
+              this.buildRun(vals, ct, jokers, 0, [], 0, melds);
             }
           }
         }
         return melds;
       }
-      static buildRun(vals,ct,jokers,idx,cur,uJ,melds) {
-        if (idx===vals.length) { if (uJ<vals.length) melds.push({type:'RUN',tiles:[...cur],score:vals.reduce((a,b)=>a+b,0)}); return; }
-        const matches=ct.filter(t=>t.value===vals[idx]&&!cur.some(x=>x.id===t.id));
-        for (const t of matches) { cur.push(t); this.buildRun(vals,ct,jokers,idx+1,cur,uJ,melds); cur.pop(); }
-        if (uJ<jokers.length && (!matches.length||vals.length<=6)) { cur.push(jokers[uJ]); this.buildRun(vals,ct,jokers,idx+1,cur,uJ+1,melds); cur.pop(); }
-      }
-      static sortLeftoversSmart(left) {
-        if (left.length<=1) return left;
-        const pool=[...left], out=[];
-        for (let i=pool.length-1;i>=0;i--) if (pool[i].isOkey) out.push(pool.splice(i,1)[0]);
-        pool.sort((a,b)=>a.value-b.value||a.color.localeCompare(b.color));
-        const used=new Set();
-        for (let i=0;i<pool.length;i++) {
-          if (used.has(pool[i].id)) continue;
-          for (let j=i+1;j<pool.length;j++) if (!used.has(pool[j].id)&&pool[i].value===pool[j].value&&pool[i].color!==pool[j].color) { used.add(pool[i].id); used.add(pool[j].id); out.push(pool[i],pool[j]); break; }
+
+      static buildRun(vals, ct, jokers, idx, cur, uJ, melds) {
+        if (idx === vals.length) {
+          if (uJ < vals.length) melds.push({ type: 'RUN', tiles: [...cur], score: vals.reduce((a, b) => a + b, 0) });
+          return;
         }
-        const ord={RED:1,BLACK:2,BLUE:3,YELLOW:4};
-        out.push(...pool.filter(t=>!used.has(t.id)).sort((a,b)=>(ord[a.color]-ord[b.color])||(a.value-b.value)));
+        const matches = ct.filter(t => t.value === vals[idx] && !cur.some(x => x.id === t.id));
+        for (const t of matches) { cur.push(t); this.buildRun(vals, ct, jokers, idx + 1, cur, uJ, melds); cur.pop(); }
+        if (uJ < jokers.length && (!matches.length || vals.length <= 6)) {
+          cur.push(jokers[uJ]); this.buildRun(vals, ct, jokers, idx + 1, cur, uJ + 1, melds); cur.pop();
+        }
+      }
+
+      static sortLeftoversSmart(left) {
+        if (left.length <= 1) return left;
+        const pool = [...left], out = [];
+        for (let i = pool.length - 1; i >= 0; i--) if (pool[i].isOkey) out.push(pool.splice(i, 1)[0]);
+        pool.sort((a, b) => a.value - b.value || a.color.localeCompare(b.color));
+        const used = new Set();
+        for (let i = 0; i < pool.length; i++) {
+          if (used.has(pool[i].id)) continue;
+          for (let j = i + 1; j < pool.length; j++) if (!used.has(pool[j].id) && pool[i].value === pool[j].value && pool[i].color !== pool[j].color) { used.add(pool[i].id); used.add(pool[j].id); out.push(pool[i], pool[j]); break; }
+        }
+        const ord = { RED: 1, BLACK: 2, BLUE: 3, YELLOW: 4 };
+        out.push(...pool.filter(t => !used.has(t.id)).sort((a, b) => (ord[a.color] - ord[b.color]) || (a.value - b.value)));
         return out;
       }
+
       static findBestPairs(normals, jokers) {
-        const pairs=[], used=new Set(), sn=[...normals].sort((a,b)=>b.value-a.value);
-        for (let i=0;i<sn.length;i++) { if (used.has(sn[i].id)) continue; for (let j=i+1;j<sn.length;j++) if (!used.has(sn[j].id)&&sn[i].color===sn[j].color&&sn[i].value===sn[j].value) { used.add(sn[i].id); used.add(sn[j].id); pairs.push([sn[i],sn[j]]); break; } }
-        const rem=sn.filter(t=>!used.has(t.id)); let ji=0;
-        rem.forEach(s=>{ if (ji<jokers.length) pairs.push([s,jokers[ji++]]); });
-        if (jokers.length-ji===2) pairs.push([jokers[0],jokers[1]]);
+        const pairs = [], used = new Set(), sn = [...normals].sort((a, b) => b.value - a.value);
+        for (let i = 0; i < sn.length; i++) { if (used.has(sn[i].id)) continue; for (let j = i + 1; j < sn.length; j++) if (!used.has(sn[j].id) && sn[i].color === sn[j].color && sn[i].value === sn[j].value) { used.add(sn[i].id); used.add(sn[j].id); pairs.push([sn[i], sn[j]]); break; } }
+        const rem = sn.filter(t => !used.has(t.id)); let ji = 0;
+        rem.forEach(s => { if (ji < jokers.length) pairs.push([s, jokers[ji++]]); });
+        if (jokers.length - ji === 2) pairs.push([jokers[0], jokers[1]]);
         return pairs;
       }
-      static getSubsets(arr) { return arr.reduce((s,v)=>s.concat(s.map(x=>[v,...x])),[[]]); }
-      static cartesianProduct(arrs) { return arrs.some(a=>!a.length)?[]:arrs.reduce((a,c)=>a.flatMap(d=>c.map(e=>[...d,e])),[[]]); }
+
+      static getSubsets(arr) { return arr.reduce((s, v) => s.concat(s.map(x => [v, ...x])), [[]]); }
+      static cartesianProduct(arrs) { return arrs.some(a => !a.length) ? [] : arrs.reduce((a, c) => a.flatMap(d => c.map(e => [...d, e])), [[]]); }
     }
 
     /* TAŞ İŞLEME MOTORU (12-13-1 YOK; 3'LÜ GRUPTAKİ OKEY ÇALINAMAZ, 4. TAŞLA ÇALINIR) */
@@ -1429,7 +1466,6 @@
           p0.hand = p0.hand.filter(t => t.id !== tile.id);
           p0.hand.push(stolen);
           renderAll();
-          // Çalınan Okey masadan ıstakaya uçar
           animateFlyingTile(stolen, toRect, slotEl, () => {
             rackSlots[slotIndex] = stolen;
             isAutoLayoffRunning = false;
@@ -1455,7 +1491,6 @@
       if(gameState.currentPlayer!==0||gameState.phase!=='ACTION'||!p0.hasOpened){showToast('Önce elini açmalısın.');return;}
 
       const findNextMove = () => {
-        // 1. Öncelik: Okey olmayan herhangi bir taşla masadan Okey çalma
         for (let i = 0; i < RACK_SIZE; i++) {
           const t = rackSlots[i];
           if (!t || t.isOkey) continue;
@@ -1463,11 +1498,10 @@
           const steal = acts.find(a => a.actionType === 'STEAL_OKEY');
           if (steal) return { slotIndex: i, tile: t, act: steal };
         }
-        // 2. Öncelik: Normal (Okey olmayan!) taşları işleme (elde en az 1 taş kalacak şekilde)
         if (p0.hand.length > 1) {
           for (let i = 0; i < RACK_SIZE; i++) {
             const t = rackSlots[i];
-            if (!t || t.isOkey) continue; // Okey asla otomatik yere işlenmez!
+            if (!t || t.isOkey) continue;
             const acts = OkeyLayoffEngine.getValidLayoffs(t, gameState.tableMelds, { playerOpenedAsPairs: p0.openedAsPairs, someoneOpenedPairs: gameState.someoneOpenedPairs });
             const normalAct = acts.find(a => a.actionType !== 'STEAL_OKEY');
             if (normalAct) return { slotIndex: i, tile: t, act: normalAct };
@@ -1479,7 +1513,6 @@
       const firstMove = findNextMove();
       if (!firstMove) { showToast('İşlenecek uygun taş yok.'); return; }
 
-      // Tüm otomatik işleme zincirini tek seferde geri alabilmek için başlangıç kaydı al
       pushUndoSnapshot();
       isAutoLayoffRunning = true;
       selectedSlotIndex = null;
