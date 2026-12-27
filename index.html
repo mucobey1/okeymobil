@@ -833,6 +833,7 @@
       document.getElementById('statsModal').style.display = 'flex';
     }
 
+    /* 101 OKEY PER ÇÖZÜCÜ (12-13-1 KESİN OLARAK YOK, 1..13 ARALIĞI) */
     class OkeyHandSolver {
       static solve(hand, options = {}) {
         const { preserveOkeyIfEnough = false, threshold = 101 } = options;
@@ -876,10 +877,11 @@
         }
         for (const c of colors) {
           const ct=normals.filter(t=>t.color===c); if (!ct.length) continue;
-          for (let st=1;st<=12;st++) {
-            const maxL=st===1?13:(14-st+1);
+          // 101 Okey: 12-13-1 OLMAZ. Seriler en fazla 13'te biter.
+          for (let st=1;st<=11;st++) {
+            const maxL = 14 - st;
             for (let len=3;len<=maxL;len++) {
-              const vals=Array.from({length:len},(_,k)=>((st-1+k)%13)+1);
+              const vals=Array.from({length:len},(_,k)=>st+k);
               this.buildRun(vals,ct,jokers,0,[],0,melds);
             }
           }
@@ -918,6 +920,7 @@
       static cartesianProduct(arrs) { return arrs.some(a=>!a.length)?[]:arrs.reduce((a,c)=>a.flatMap(d=>c.map(e=>[...d,e])),[[]]); }
     }
 
+    /* TAŞ İŞLEME MOTORU (12-13-1 YOK; ÇİFT AÇANLAR SERİLERE İŞLEYEBİLİR) */
     class OkeyLayoffEngine {
       static getValidLayoffs(tile, melds, opts={}) {
         const { playerOpenedAsPairs=false, someoneOpenedPairs=false, isDiscardCheck=false } = opts;
@@ -937,7 +940,7 @@
         const pos=[]; if (m.tiles.length>=13) return pos; const r=this.resolveRun(m.tiles); if (!r||(!t.isOkey&&t.color!==r.color)) return pos;
         const f=r.values[0], l=r.values[r.values.length-1];
         if (f>1 && (t.isOkey||t.value===f-1)) pos.push('START');
-        if ((l!==1||r.values.length===1) && (t.isOkey||t.value===(l===13?1:l+1))) pos.push('END');
+        if (l<13 && (t.isOkey||t.value===l+1)) pos.push('END');
         return pos;
       }
       static canReplaceJoker(t,m,ji) {
@@ -949,7 +952,7 @@
         const fi=tiles.findIndex(t=>!t.isOkey); if (fi===-1) return null;
         const color=tiles[fi].color, vals=new Array(tiles.length); vals[fi]=tiles[fi].value;
         for (let i=fi-1;i>=0;i--) { vals[i]=vals[i+1]-1; if (vals[i]<1) return null; }
-        for (let i=fi+1;i<tiles.length;i++) { const p=vals[i-1]; if (p===1&&i>1) return null; vals[i]=p===13?1:p+1; }
+        for (let i=fi+1;i<tiles.length;i++) { vals[i]=vals[i-1]+1; if (vals[i]>13) return null; }
         return {color,values:vals};
       }
     }
@@ -961,7 +964,8 @@
           const sim=OkeyHandSolver.solve([...bot.hand,sideTile]);
           return (sim.totalScore>=gs.currentThreshold && !sim.leftover.some(t=>t.id===sideTile.id)) || (sim.bestPairs.length>=gs.currentPairThreshold && sim.bestPairs.flat().some(t=>t.id===sideTile.id));
         }
-        return OkeyLayoffEngine.isTilePlayableOnTable(sideTile,gs.tableMelds) || (gameConfig.botDifficulty==='SMART' && OkeyHandSolver.solve([...bot.hand,sideTile]).bestMelds.length>OkeyHandSolver.solve(bot.hand).bestMelds.length);
+        if (OkeyLayoffEngine.isTilePlayableOnTable(sideTile,gs.tableMelds)) return true;
+        return !bot.openedAsPairs && gameConfig.botDifficulty==='SMART' && OkeyHandSolver.solve([...bot.hand,sideTile]).bestMelds.length>OkeyHandSolver.solve(bot.hand).bestMelds.length;
       }
       static planMeldsAndLayoffs(bot, gs) {
         const j=bot.hand.filter(t=>t.isOkey), n=bot.hand.filter(t=>!t.isOkey);
@@ -992,7 +996,7 @@
     ]};
     let rackSlots=new Array(RACK_SIZE).fill(null), selectedSlotIndex=null, newlyAddedMeldIds=new Set(), flashedMeldId=null, lastClickTracker={slotIndex:-1,timestamp:0};
 
-    // FLIP ISTAKA ANİMASYONU (GERİ EKLENDİ)
+    // FLIP ISTAKA ANİMASYONU (SERİ DİZ, ÇİFT DİZ, YER DEĞİŞTİRME)
     function captureRackPositions() {
       const map = new Map();
       document.querySelectorAll('#woodenRack .tile').forEach(el => {
@@ -1012,7 +1016,7 @@
         const dy = oldRect.top - newRect.top;
         if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
           el.style.transition = 'none';
-          el.style.transform = `translate(${dx}px, ${dy}px) scale(1.03)`;
+          el.style.transform = `translate(${dx}px, ${dy}px) scale(1.04)`;
           el.style.zIndex = '30';
           if (soundStep < 5) {
             const p = 900 + soundStep * 55;
@@ -1184,7 +1188,9 @@
 
     function playerOpenMelds(){
       if(gameState.currentPlayer!==0||gameState.phase!=='ACTION')return;
-      const p0=gameState.players[0]; if(p0.openedAsPairs){showToast('Çift açtığın için seri indiremezsin.');return;}
+      const p0=gameState.players[0];
+      // Çift açan normal per açamaz, sadece işleyebilir
+      if(p0.openedAsPairs){showToast('Çift açtığın için normal per açamazsın; sadece masaya işleyebilirsin.');return;}
       const melds=getRackGroupedMelds(), score=melds.reduce((s,m)=>s+getMeldScore(m.tiles),0);
       if(!p0.hasOpened){
         if(score<gameState.currentThreshold){showToast(`Baraj ${gameState.currentThreshold} (Mevcut: ${score})`);return;}
@@ -1192,7 +1198,7 @@
         p0.hasOpened=true;gameState.openedThisTurn=true;gameState.sideTakenTile=null;
         if(gameConfig.mode==='FOLDING')gameState.currentThreshold=score+1;
         triggerOpenMeldsAnimation(document.getElementById('woodenRack'),melds,`${score} PUANLA AÇTIN!`);
-      } else if(!melds.length)return;
+      } else if(!melds.length){showToast('İndirilecek geçerli per yok.');return;}
       const used=new Set(melds.flatMap(m=>m.tiles.map(t=>t.id)));
       p0.hand=p0.hand.filter(t=>!used.has(t.id)); rackSlots=rackSlots.map(t=>t&&used.has(t.id)?null:t);
       newlyAddedMeldIds=new Set(melds.map(m=>m.id)); gameState.tableMelds.push(...melds);
@@ -1201,7 +1207,9 @@
 
     function playerOpenPairs(){
       if(gameState.currentPlayer!==0||gameState.phase!=='ACTION')return;
-      const p0=gameState.players[0]; if(p0.hasOpened&&!p0.openedAsPairs&&!gameState.someoneOpenedPairs)return;
+      const p0=gameState.players[0];
+      // Seri açan ancak masada biri çift açtıysa çift açabilir
+      if(p0.hasOpened&&!p0.openedAsPairs&&!gameState.someoneOpenedPairs){showToast('Masada çift açan olmadığı için çift açamazsın.');return;}
       const pairs=getRackGroupedPairs();
       if(!p0.hasOpened){
         if(pairs.length<gameState.currentPairThreshold){showToast(`En az ${gameState.currentPairThreshold} çift gerekir.`);return;}
@@ -1209,7 +1217,7 @@
         p0.hasOpened=true;p0.openedAsPairs=true;gameState.someoneOpenedPairs=true;gameState.openedThisTurn=true;gameState.sideTakenTile=null;
         if(gameConfig.mode==='FOLDING'){gameState.currentPairThreshold=pairs.length+1;if(gameState.currentThreshold<202)gameState.currentThreshold=202;}
         triggerOpenMeldsAnimation(document.getElementById('woodenRack'),pairs,`${pairs.length} ÇİFTLE AÇTIN!`);
-      } else if(!pairs.length)return;
+      } else if(!pairs.length){showToast('İndirilecek geçerli çift yok.');return;}
       const used=new Set(pairs.flatMap(m=>m.tiles.map(t=>t.id)));
       p0.hand=p0.hand.filter(t=>!used.has(t.id)); rackSlots=rackSlots.map(t=>t&&used.has(t.id)?null:t);
       newlyAddedMeldIds=new Set(pairs.map(m=>m.id)); gameState.tableMelds.push(...pairs);
@@ -1251,6 +1259,7 @@
 
     function advanceTurn(){gameState.currentPlayer=(gameState.currentPlayer+1)%4;gameState.phase='DRAW';gameState.openedThisTurn=false;renderAll();if(gameState.currentPlayer!==0)setTimeout(()=>runBotTurn(gameState.currentPlayer),750);}
 
+    /* BOT TURU: EL AÇMIŞ BOTLAR KURALLARA UYGUN PER/ÇİFT İNDİRİR VE ZİNCİRLEME TAŞ İŞLER */
     function runBotTurn(botIdx){
       if(gameState.phase==='ROUND_END')return;
       const bot=gameState.players[botIdx], prevIdx=(botIdx+3)%4, prev=gameState.players[prevIdx], tgtRect=getPlayerTargetRect(botIdx);
@@ -1258,11 +1267,56 @@
       const finishTurn=()=>{
         const plan=SmartBotEngine.planMeldsAndLayoffs(bot,gameState), sol=plan.solution;
         if(!bot.hasOpened){
-          if(plan.openType==='MELDS'){bot.hasOpened=true;openedNow=true;if(gameConfig.mode==='FOLDING')gameState.currentThreshold=sol.totalScore+1;const u=new Set(sol.bestMelds.flatMap(m=>m.tiles.map(t=>t.id)));bot.hand=bot.hand.filter(t=>!u.has(t.id));const cr=sol.bestMelds.map(m=>({id:'bm_'+Date.now()+Math.random(),type:m.type,tiles:m.tiles,ownerId:bot.id}));newlyAddedMeldIds=new Set(cr.map(x=>x.id));gameState.tableMelds.push(...cr);SoundFX.playMeldOpen();triggerOpenMeldsAnimation(tgtRect,cr,`${bot.name} ${sol.totalScore} PUANLA AÇTI!`);}
-          else if(plan.openType==='PAIRS'){bot.hasOpened=true;bot.openedAsPairs=true;gameState.someoneOpenedPairs=true;openedNow=true;if(gameConfig.mode==='FOLDING'){gameState.currentPairThreshold=sol.bestPairs.length+1;if(gameState.currentThreshold<202)gameState.currentThreshold=202;}const u=new Set(sol.bestPairs.flat().map(t=>t.id));bot.hand=bot.hand.filter(t=>!u.has(t.id));const cr=sol.bestPairs.map(p=>({id:'bp_'+Date.now()+Math.random(),type:'PAIR',tiles:p,ownerId:bot.id}));newlyAddedMeldIds=new Set(cr.map(x=>x.id));gameState.tableMelds.push(...cr);SoundFX.playMeldOpen();triggerOpenMeldsAnimation(tgtRect,cr,`${bot.name} ${sol.bestPairs.length} ÇİFT AÇTI!`);}
+          if(plan.openType==='MELDS'){
+            bot.hasOpened=true;openedNow=true;if(gameConfig.mode==='FOLDING')gameState.currentThreshold=sol.totalScore+1;
+            const u=new Set(sol.bestMelds.flatMap(m=>m.tiles.map(t=>t.id)));bot.hand=bot.hand.filter(t=>!u.has(t.id));
+            const cr=sol.bestMelds.map(m=>({id:'bm_'+Date.now()+Math.random(),type:m.type,tiles:m.tiles,ownerId:bot.id}));
+            newlyAddedMeldIds=new Set(cr.map(x=>x.id));gameState.tableMelds.push(...cr);
+            SoundFX.playMeldOpen();triggerOpenMeldsAnimation(tgtRect,cr,`${bot.name} ${sol.totalScore} PUANLA AÇTI!`);
+          } else if(plan.openType==='PAIRS'){
+            bot.hasOpened=true;bot.openedAsPairs=true;gameState.someoneOpenedPairs=true;openedNow=true;
+            if(gameConfig.mode==='FOLDING'){gameState.currentPairThreshold=sol.bestPairs.length+1;if(gameState.currentThreshold<202)gameState.currentThreshold=202;}
+            const u=new Set(sol.bestPairs.flat().map(t=>t.id));bot.hand=bot.hand.filter(t=>!u.has(t.id));
+            const cr=sol.bestPairs.map(p=>({id:'bp_'+Date.now()+Math.random(),type:'PAIR',tiles:p,ownerId:bot.id}));
+            newlyAddedMeldIds=new Set(cr.map(x=>x.id));gameState.tableMelds.push(...cr);
+            SoundFX.playMeldOpen();triggerOpenMeldsAnimation(tgtRect,cr,`${bot.name} ${sol.bestPairs.length} ÇİFT AÇTI!`);
+          }
         } else {
+          // 1. Seri açan bot yeni normal per indirebilir (Çift açan normal per AÇAMAZ!)
+          if(!bot.openedAsPairs && sol.bestMelds.length > 0){
+            const u=new Set(sol.bestMelds.flatMap(m=>m.tiles.map(t=>t.id)));
+            if(bot.hand.length - u.size >= 1){
+              bot.hand=bot.hand.filter(t=>!u.has(t.id));
+              const ex=sol.bestMelds.map(m=>({id:'bm_'+Date.now()+Math.random(),type:m.type,tiles:m.tiles,ownerId:bot.id}));
+              newlyAddedMeldIds=new Set(ex.map(x=>x.id));gameState.tableMelds.push(...ex);SoundFX.playTileClick(1020);
+            }
+          }
+          // 2. Masada çift açıldıysa (veya bot çift açtıysa) yeni çift indirebilir
+          if(gameState.someoneOpenedPairs || bot.openedAsPairs){
+            const ps=OkeyHandSolver.solve(bot.hand);
+            if(ps.bestPairs.length > 0 && bot.hand.length - ps.bestPairs.length*2 >= 1){
+              const up=new Set(ps.bestPairs.flat().map(t=>t.id));
+              bot.hand=bot.hand.filter(t=>!up.has(t.id));
+              ps.bestPairs.forEach(p=>gameState.tableMelds.push({id:'bp_'+Date.now()+Math.random(),type:'PAIR',tiles:p,ownerId:bot.id}));
+              SoundFX.playTileClick(1050);
+            }
+          }
+          // 3. El açmış tüm botlar (seri veya çift açan) masadaki tüm perlere zincirleme işler
           let prog=true;
-          while(prog&&bot.hand.length>1){prog=false;for(let i=bot.hand.length-1;i>=0&&bot.hand.length>1;i--){const t=bot.hand[i],acts=OkeyLayoffEngine.getValidLayoffs(t,gameState.tableMelds,{playerOpenedAsPairs:bot.openedAsPairs,someoneOpenedPairs:gameState.someoneOpenedPairs});if(!acts.length)continue;const act=acts.find(a=>a.actionType==='STEAL_OKEY')||acts[0],m=gameState.tableMelds.find(x=>x.id===act.meldId);if(!m)continue;flashedMeldId=m.id;if(act.actionType==='STEAL_OKEY'){const s=m.tiles[act.replaceIndex];m.tiles[act.replaceIndex]=t;bot.hand.splice(i,1,s);}else{bot.hand.splice(i,1);if(act.position==='START')m.tiles.unshift(t);else m.tiles.push(t);}prog=true;break;}}
+          while(prog&&bot.hand.length>1){
+            prog=false;
+            for(let i=bot.hand.length-1;i>=0&&bot.hand.length>1;i--){
+              const t=bot.hand[i], acts=OkeyLayoffEngine.getValidLayoffs(t,gameState.tableMelds,{playerOpenedAsPairs:bot.openedAsPairs,someoneOpenedPairs:gameState.someoneOpenedPairs});
+              if(!acts.length)continue;
+              const act=acts.find(a=>a.actionType==='STEAL_OKEY')||acts[0], m=gameState.tableMelds.find(x=>x.id===act.meldId);
+              if(!m)continue;
+              flashedMeldId=m.id;
+              if(act.actionType==='STEAL_OKEY'){const s=m.tiles[act.replaceIndex];m.tiles[act.replaceIndex]=t;bot.hand.splice(i,1,s);}
+              else{bot.hand.splice(i,1);if(act.position==='START')m.tiles.unshift(t);else m.tiles.push(t);}
+              SoundFX.playTileClick(1080);
+              prog=true;break;
+            }
+          }
         }
         renderAll();
         setTimeout(()=>{
@@ -1368,9 +1422,21 @@
     }
 
     function isSet(t){const n=t.filter(x=>!x.isOkey);return n.length&&t.length>=3&&t.length<=4&&n.every(x=>x.value===n[0].value)&&new Set(n.map(x=>x.color)).size===n.length;}
-    function isValidRunOrSet(t){if(isSet(t))return true;if(t.length<3||t.length>13)return false;const n=t.filter(x=>!x.isOkey);if(!n.length||!n.every(x=>x.color===n[0].color))return false;const fi=t.findIndex(x=>!x.isOkey),bv=t[fi].value;return t.every((x,i)=>{let e=bv+(i-fi);if(e===14&&i===t.length-1)e=1;return e>=1&&e<=13&&(x.isOkey||x.value===e);});}
+    function isValidRunOrSet(t){
+      if(isSet(t))return true;
+      if(t.length<3||t.length>13)return false;
+      const n=t.filter(x=>!x.isOkey);
+      if(!n.length||!n.every(x=>x.color===n[0].color))return false;
+      const fi=t.findIndex(x=>!x.isOkey), bv=t[fi].value;
+      // 101 Okey: 12-13-1 yok, kesin 1..13 aralığı
+      return t.every((x,i)=>{ const e=bv+(i-fi); return e>=1&&e<=13&&(x.isOkey||x.value===e); });
+    }
     function isValidPair(t){return t.length===2&&(t[0].isOkey||t[1].isOkey||(t[0].color===t[1].color&&t[0].value===t[1].value));}
-    function getMeldScore(t){if(isSet(t))return t.find(x=>!x.isOkey).value*t.length;const fi=t.findIndex(x=>!x.isOkey),bv=t[fi].value;return t.reduce((s,_,i)=>s+((bv+(i-fi))===14?1:(bv+(i-fi))),0);}
+    function getMeldScore(t){
+      if(isSet(t))return t.find(x=>!x.isOkey).value*t.length;
+      const fi=t.findIndex(x=>!x.isOkey), bv=t[fi].value;
+      return t.reduce((s,_,i)=>s+(bv+(i-fi)),0);
+    }
   </script>
 </body>
 </html>
