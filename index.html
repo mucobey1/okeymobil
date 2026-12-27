@@ -1765,11 +1765,12 @@
       }
     }
 
+    /* MOBİL SERİ DİZ: Okey'i dışarıda bırakmadan (1-2-3 / 2-3-Okey dahil) en yüksek puanlı eli kurar */
     function autoSortRuns(){
       if(isAutoLayoffRunning) return;
       const oldPositions = captureRackPositions();
       selectedSlotIndex = null;
-      const sol=OkeyHandSolver.solve(rackSlots.filter(Boolean),{preserveOkeyIfEnough:!gameState.players[0].hasOpened,threshold:gameState.currentThreshold});
+      const sol=OkeyHandSolver.solve(rackSlots.filter(Boolean),{preserveOkeyIfEnough:false,threshold:gameState.currentThreshold});
       rackSlots=new Array(RACK_SIZE).fill(null);let c=0;
       sol.bestMelds.forEach(m=>{if(c<ROW_SIZE&&c+m.tiles.length>ROW_SIZE)c=ROW_SIZE;m.tiles.forEach(t=>{if(c<RACK_SIZE)rackSlots[c++]=t;});if(c<RACK_SIZE&&c!==ROW_SIZE)c++;});
       let b=RACK_SIZE-1;for(let i=sol.leftover.length-1;i>=0;i--){while(b>=0&&rackSlots[b])b--;if(b>=0)rackSlots[b--]=sol.leftover[i];}
