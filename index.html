@@ -28,16 +28,13 @@
       --c-blue: #0e6ec9;
       --c-yellow: #dca000;
 
-      /* MASA IZGARASI = TAŞ BOYUTU (1 Hücre = 1 Taş) */
       --cell-w: clamp(19px, 5.1dvh, 25px);
       --cell-h: calc(var(--cell-w) * 1.32);
 
-      /* ISTAKA TAŞ ORANI (Dikey Dikdörtgen 0.78) */
       --slot-h: clamp(38px, 11.4dvh, 55px);
       --rack-w: min(92vw, calc(16 * var(--slot-h) * 0.78 + 26px));
     }
 
-    /* TEMALAR */
     body.theme-green {
       --bg-blue-dark: #0b3622;
       --bg-blue-mid: #16623d;
@@ -115,7 +112,6 @@
       pointer-events: none;
     }
 
-    /* DİKEY EKRAN UYARISI (YATAY ZORUNLU) */
     .rotate-overlay {
       display: none;
       position: fixed;
@@ -141,7 +137,6 @@
       .rotate-overlay { display: flex; }
     }
 
-    /* MODALLER */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -157,66 +152,56 @@
       background: linear-gradient(180deg, #173d57 0%, #0d2536 100%);
       border: 2px solid #4fa3d1;
       border-radius: 14px;
-      padding: 16px 22px;
+      padding: 14px 20px;
       width: 480px;
       max-width: 92vw;
-      max-height: 90dvh;
+      max-height: 92dvh;
       overflow-y: auto;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
       text-align: center;
     }
 
-    .modal-box h2 { color: #ffd54f; margin-bottom: 10px; font-size: 18px; }
-    .form-group { margin: 7px 0; text-align: left; }
-    .form-group label { display: block; font-size: 12px; color: #b3e5fc; margin-bottom: 3px; }
-    .form-group select {
+    .modal-box h2 { color: #ffd54f; margin-bottom: 8px; font-size: 17px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+    .form-group { margin: 5px 0; text-align: left; }
+    .form-group label { display: block; font-size: 11px; color: #b3e5fc; margin-bottom: 2px; }
+    .form-group select, .form-group input {
       width: 100%;
-      padding: 7px 10px;
-      border-radius: 8px;
+      padding: 6px 9px;
+      border-radius: 7px;
       border: 1px solid #4fa3d1;
       background: #091a26;
       color: #fff;
-      font-size: 13px;
+      font-size: 12px;
+      user-select: text;
+      -webkit-user-select: text;
     }
 
-    .score-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; }
+    .team-banner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .team-card {
+      background: rgba(9, 26, 38, 0.85);
+      border: 1px solid rgba(79, 163, 209, 0.45);
+      border-radius: 8px;
+      padding: 7px;
+      font-size: 11px;
+    }
+    .team-card strong { display: block; font-size: 15px; color: #ffd54f; margin-top: 2px; }
+
+    .score-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
     .score-table th, .score-table td { padding: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); text-align: left; vertical-align: middle; }
     .score-table th { color: #ffd54f; }
     .score-table tr.leader-row { background: rgba(118, 255, 3, 0.12); }
-
-    /* EL SONU BOT ELİ GÖSTERİMİ */
-    .end-hand-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2px;
-      margin-top: 4px;
-    }
-    .mini-tile {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 19px;
-      height: 24px;
-      background: linear-gradient(180deg, #fff 0%, #ede8da 100%);
-      border: 1px solid #bfb8a8;
-      border-bottom: 2px solid #a8a08e;
-      border-radius: 3px;
-      font-family: 'Arial Black', sans-serif;
-      font-size: 10px;
-      font-weight: 900;
-    }
-    .mini-tile.color-RED { color: var(--c-red); }
-    .mini-tile.color-BLACK { color: var(--c-black); }
-    .mini-tile.color-BLUE { color: var(--c-blue); }
-    .mini-tile.color-YELLOW { color: var(--c-yellow); }
-    .mini-tile.is-okey { background: linear-gradient(180deg, #fffef0 0%, #ffe999 100%); border-color: #f0be26; }
 
     .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
     .stat-card { background: rgba(9, 26, 38, 0.8); border: 1px solid rgba(79, 163, 209, 0.35); border-radius: 10px; padding: 8px; }
     .stat-card .stat-val { font-size: 18px; font-weight: 900; color: #ffd54f; }
     .stat-card .stat-lbl { font-size: 10px; color: #b3e5fc; }
 
-    /* TOAST & BANNER */
     .toast {
       position: fixed;
       top: 38px;
@@ -260,7 +245,6 @@
     }
     .center-banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
-    /* ÜST HUD */
     .top-hud {
       height: 34px;
       display: grid;
@@ -308,7 +292,7 @@
       position: absolute;
       top: 34px;
       right: 0;
-      width: 220px;
+      width: 225px;
       background: linear-gradient(180deg, #163952 0%, #0b202e 100%);
       border: 1px solid #4fa3d1;
       border-radius: 10px;
@@ -334,7 +318,6 @@
     .menu-item:hover { background: rgba(255, 255, 255, 0.12); color: #ffd54f; }
     .menu-divider { height: 1px; background: rgba(255, 255, 255, 0.12); margin: 2px 4px; }
 
-    /* OYUNCU PLAKALARI */
     .player-plate {
       display: flex;
       align-items: center;
@@ -374,7 +357,6 @@
     .plate-score { background: rgba(0, 0, 0, 0.5); padding: 1px 4px; border-radius: 3px; color: #ffd54f; font-size: 9px; }
     .bot-tile-count { font-size: 9.5px; color: #fff; font-weight: 700; }
 
-    /* ORTA ALAN: 3 SÜTUNLU ÇAKIŞMASIZ & KİLİTLİ YÜKSEKLİKLİ GRID */
     .arena-wrapper {
       flex: 1;
       min-height: 0;
@@ -420,6 +402,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      touch-action: none;
     }
     .corner-discard.can-take { border: 2px solid #ffd54f; box-shadow: 0 0 10px rgba(255, 213, 79, 0.6); cursor: pointer; }
     .corner-discard.drop-hover, .corner-discard.target-hint { border: 2px solid #ff5252; background: rgba(255, 82, 82, 0.28); cursor: pointer; }
@@ -429,7 +412,6 @@
       100% { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0); transform: scale(1); }
     }
 
-    /* ORTA PER TAHTASI: 1 HÜCRE = 1 TAŞ + 2 SÜTUNLU ÇİFTLER PANELİ */
     .grid-board-container {
       width: 100%;
       max-width: 760px;
@@ -470,9 +452,7 @@
       row-gap: 0;
     }
 
-    .pairs-panel {
-      gap: 0 4px;
-    }
+    .pairs-panel { gap: 0 4px; }
 
     .main-melds-panel::before {
       content: 'Evet';
@@ -519,6 +499,7 @@
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      touch-action: none;
     }
 
     .meld-group {
@@ -546,7 +527,6 @@
       100% { box-shadow: none; }
     }
 
-    /* TAŞLAR */
     .tile {
       width: 100%;
       height: 100%;
@@ -638,7 +618,6 @@
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* ALT BAR & DİKEY ORANLI ISTAKA */
     .bottom-rack-section {
       display: flex;
       flex-direction: column;
@@ -749,7 +728,6 @@
 </head>
 <body>
 
-  <!-- DİKEY EKRAN UYARISI -->
   <div class="rotate-overlay">
     <div class="rotate-icon">📱</div>
     <h2 style="color:#ffd54f;font-size:20px;">Lütfen Telefonu Yatay Çevirin</h2>
@@ -760,29 +738,59 @@
   <div class="modal-overlay" id="setupModal">
     <div class="modal-box">
       <h2>EVET 101 OKEY</h2>
-      <button class="q-btn amber" id="resumeSavedBtn" style="display:none;width:100%;height:36px;font-size:13px;margin-bottom:10px;" onclick="resumeSavedGame()">▶ Kaldığın Yerden Devam Et</button>
-      <div class="form-group">
-        <label>Oyun Modu</label>
-        <select id="gameModeSelect">
-          <option value="STANDARD">Katlamasız (Sabit Baraj: 101 / 5 Çift)</option>
-          <option value="FOLDING">Katlamalı (Artan Baraj)</option>
-        </select>
+      <button class="q-btn amber" id="resumeSavedBtn" style="display:none;width:100%;height:34px;font-size:13px;margin-bottom:8px;" onclick="resumeSavedGame()">▶ Kaldığın Yerden Devam Et</button>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label>Oyun Tipi</label>
+          <select id="teamModeSelect">
+            <option value="SOLO">Tekli (Herkes Tek)</option>
+            <option value="PARTNER">Eşli (2v2 - Karşındaki Ortak)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Baraj Modu</label>
+          <select id="gameModeSelect">
+            <option value="STANDARD">Katlamasız (101 / 5 Çift)</option>
+            <option value="FOLDING">Katlamalı (Artan Baraj)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Bot Zekası</label>
+          <select id="botDifficultySelect">
+            <option value="NORMAL">Normal Bot</option>
+            <option value="SMART" selected>Pro Akıllı Bot</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>El Sayısı</label>
+          <select id="totalRoundsSelect">
+            <option value="1">1 El</option>
+            <option value="3">3 El</option>
+            <option value="5" selected>5 El</option>
+          </select>
+        </div>
       </div>
-      <div class="form-group">
-        <label>Bot Zekası</label>
-        <select id="botDifficultySelect">
-          <option value="NORMAL">Normal Bot</option>
-          <option value="SMART" selected>Pro Akıllı Bot</option>
-        </select>
+
+      <div class="form-grid-2" style="margin-top:4px;">
+        <div class="form-group">
+          <label>Senin Adın</label>
+          <input id="nameInput0" type="text" maxlength="12" value="Sen" />
+        </div>
+        <div class="form-group">
+          <label>Karşı Oyuncu (Ortak)</label>
+          <input id="nameInput2" type="text" maxlength="12" value="Mustafa S." />
+        </div>
+        <div class="form-group">
+          <label>Sağ Oyuncu</label>
+          <input id="nameInput1" type="text" maxlength="12" value="Hasan A." />
+        </div>
+        <div class="form-group">
+          <label>Sol Oyuncu</label>
+          <input id="nameInput3" type="text" maxlength="12" value="Hüsna A." />
+        </div>
       </div>
-      <div class="form-group">
-        <label>El Sayısı</label>
-        <select id="totalRoundsSelect">
-          <option value="1">1 El</option>
-          <option value="3">3 El</option>
-          <option value="5" selected>5 El</option>
-        </select>
-      </div>
+
       <button class="q-btn green" style="width:100%;height:34px;font-size:13px;margin-top:8px;" onclick="startGame()">Yeni Oyun Başlat</button>
     </div>
   </div>
@@ -792,6 +800,7 @@
     <div class="modal-box" onclick="event.stopPropagation()">
       <h2>CANLI SKOR TABLOSU</h2>
       <p id="liveScoreSubtitle" style="font-size:11px;color:#b3e5fc;margin-bottom:6px;"></p>
+      <div id="liveTeamBanner" class="team-banner" style="display:none;"></div>
       <table class="score-table">
         <thead><tr><th>#</th><th>Oyuncu</th><th>Durum</th><th>Ceza</th><th>Toplam</th></tr></thead>
         <tbody id="liveScoreTableBody"></tbody>
@@ -812,8 +821,9 @@
     <div class="modal-box">
       <h2 id="roundEndTitle">EL SONU</h2>
       <p id="roundEndSubtitle" style="font-size:12px;color:#b3e5fc;margin-bottom:8px;"></p>
+      <div id="roundEndTeamBanner" class="team-banner" style="display:none;"></div>
       <table class="score-table">
-        <thead><tr><th>Oyuncu & Kalan Taşlar</th><th>Bu El</th><th>Toplam</th></tr></thead>
+        <thead><tr><th>Oyuncu</th><th>Bu El</th><th>Toplam</th></tr></thead>
         <tbody id="roundEndTableBody"></tbody>
       </table>
       <button class="q-btn green" id="nextRoundBtn" style="width:100%;height:34px;" onclick="nextRound()">Sonraki El</button>
@@ -833,7 +843,7 @@
       <div class="player-plate" id="plate2">
         <div class="plate-avatar">🧔</div>
         <div class="plate-info">
-          <span>Mustafa S. <span class="bot-tile-count" id="count2">(21)</span></span>
+          <span><span id="name2">Mustafa S.</span> <span class="bot-tile-count" id="count2">(21)</span></span>
           <span class="plate-score" id="score2">0</span>
         </div>
       </div>
@@ -845,6 +855,7 @@
           <button class="menu-item" onclick="openLiveScoreboard()">📊 Skor Tablosu</button>
           <button class="menu-item" onclick="openCareerStats()">🏆 İstatistiklerim</button>
           <button class="menu-item" id="themeToggleBtn" onclick="cycleTheme(event)">🎨 Tema: Klasik Mavi</button>
+          <button class="menu-item" id="speedToggleBtn" onclick="toggleBotSpeed(event)">⚡ Hız: Normal</button>
           <button class="menu-item" onclick="toggleFullscreenMode()">⛶ Tam Ekran</button>
           <button class="menu-item" onclick="openNewGameSetup()">🆕 Yeni Oyun Kur</button>
           <div class="menu-divider"></div>
@@ -863,7 +874,7 @@
         <div class="vertical-name" id="name3">Hüsna A. (21)</div>
         <div class="side-score" id="score3">0</div>
       </div>
-      <div class="corner-discard" id="leftDiscardSlot" onclick="drawFromSide()"></div>
+      <div class="corner-discard" id="leftDiscardSlot"></div>
     </div>
 
     <div class="grid-board-container">
@@ -872,7 +883,7 @@
       <div class="center-strip">
         <div class="center-tiles-box">
           <div id="indicatorContainer"></div>
-          <div class="deck-tile-btn" id="drawPileBtn" onclick="drawFromDeck()">20</div>
+          <div class="deck-tile-btn" id="drawPileBtn">20</div>
         </div>
       </div>
       <div class="grid-panel pairs-panel" id="pairsMeldsArea"></div>
@@ -896,7 +907,7 @@
         <div class="player-plate" id="plate0">
           <div class="plate-avatar">👤</div>
           <div class="plate-info">
-            <span>Sen</span>
+            <span id="name0">Sen</span>
             <span class="plate-score" id="score0">0</span>
           </div>
         </div>
@@ -920,8 +931,11 @@
   </div>
 
   <script>
-    const SAVE_KEY = 'evet_okey101_save_v1';
+    const SAVE_KEY = 'evet_okey101_save_v2';
     const THEME_KEY = 'evet_okey101_theme_v1';
+    const SPEED_KEY = 'evet_okey101_speed_v1';
+    const NAMES_KEY = 'evet_okey101_names_v1';
+
     const THEMES = [
       { id: 'classic', label: 'Klasik Mavi', cls: '' },
       { id: 'green', label: 'Yeşil Çuha', cls: 'theme-green' },
@@ -929,6 +943,41 @@
       { id: 'walnut', label: 'Ceviz & Bordo', cls: 'theme-walnut' }
     ];
     let currentThemeIdx = 0;
+    let botSpeed = 'NORMAL'; // 'NORMAL' | 'FAST'
+
+    function getSpeedFactor() { return botSpeed === 'FAST' ? 0.42 : 1; }
+
+    function toggleBotSpeed(e) {
+      e.stopPropagation();
+      botSpeed = botSpeed === 'NORMAL' ? 'FAST' : 'NORMAL';
+      document.getElementById('speedToggleBtn').innerText = botSpeed === 'FAST' ? '⚡ Hız: Hızlı' : '⚡ Hız: Normal';
+      try { localStorage.setItem(SPEED_KEY, botSpeed); } catch (err) {}
+      SoundFX.playTileClick(1040);
+    }
+
+    function loadSavedSpeed() {
+      try {
+        const s = localStorage.getItem(SPEED_KEY);
+        if (s === 'FAST' || s === 'NORMAL') {
+          botSpeed = s;
+          document.getElementById('speedToggleBtn').innerText = botSpeed === 'FAST' ? '⚡ Hız: Hızlı' : '⚡ Hız: Normal';
+        }
+      } catch (e) {}
+    }
+
+    function loadSavedNames() {
+      try {
+        const raw = localStorage.getItem(NAMES_KEY);
+        if (!raw) return;
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr) && arr.length === 4) {
+          for (let i = 0; i < 4; i++) {
+            const inp = document.getElementById(`nameInput${i}`);
+            if (inp && arr[i]) inp.value = arr[i];
+          }
+        }
+      } catch (e) {}
+    }
 
     function applyTheme(idx) {
       currentThemeIdx = idx % THEMES.length;
@@ -975,9 +1024,7 @@
             const len = Math.floor(this.ctx.sampleRate * 0.04);
             const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
             const data = buf.getChannelData(0);
-            for (let i = 0; i < len; i++) {
-              data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
-            }
+            for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
             this.noiseBuffer = buf;
           }
         }
@@ -989,30 +1036,21 @@
           this.init(); if (!this.ctx) return;
           const now = this.ctx.currentTime;
           const ratio = Math.max(0.7, Math.min(1.4, pitch / 960));
-
-          // 1. Melamin çarpma tıkırtısı (filtrelenmiş kısa gürültü)
           if (this.noiseBuffer) {
             const noise = this.ctx.createBufferSource();
             noise.buffer = this.noiseBuffer;
             const bp = this.ctx.createBiquadFilter();
-            bp.type = 'bandpass';
-            bp.frequency.setValueAtTime(2600 * ratio, now);
-            bp.Q.setValueAtTime(2.4, now);
+            bp.type = 'bandpass'; bp.frequency.setValueAtTime(2600 * ratio, now); bp.Q.setValueAtTime(2.4, now);
             const nGain = this.ctx.createGain();
-            nGain.gain.setValueAtTime(0.32, now);
-            nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+            nGain.gain.setValueAtTime(0.32, now); nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
             noise.connect(bp); bp.connect(nGain); nGain.connect(this.ctx.destination);
             noise.start(now); noise.stop(now + 0.032);
           }
-
-          // 2. Ahşap ıstaka gövde rezonansı (tok alt tını)
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
+          const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(420 * ratio, now);
           osc.frequency.exponentialRampToValueAtTime(145 * ratio, now + 0.038);
-          gain.gain.setValueAtTime(0.24, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
+          gain.gain.setValueAtTime(0.24, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
           osc.connect(gain); gain.connect(this.ctx.destination);
           osc.start(now); osc.stop(now + 0.046);
         } catch (e) {}
@@ -1031,23 +1069,11 @@
     }
 
     function saveGameLocal() {
-      if (gameState.phase === 'ROUND_END' && gameState.round >= gameConfig.totalRounds) {
-        clearSavedGame();
-        return;
-      }
-      try {
-        localStorage.setItem(SAVE_KEY, JSON.stringify({
-          gameConfig,
-          gameState,
-          rackSlots,
-          savedAt: Date.now()
-        }));
-      } catch (e) {}
+      if (gameState.phase === 'ROUND_END' && gameState.round >= gameConfig.totalRounds) { clearSavedGame(); return; }
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify({ gameConfig, gameState, rackSlots, savedAt: Date.now() })); } catch (e) {}
     }
 
-    function clearSavedGame() {
-      try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
-    }
+    function clearSavedGame() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
 
     function checkSavedGameOnLoad() {
       try {
@@ -1078,7 +1104,7 @@
         renderAll();
         showToast('Kaldığın yerden devam ediyorsun!');
         if (gameState.phase !== 'ROUND_END' && gameState.currentPlayer !== 0) {
-          setTimeout(() => runBotTurn(gameState.currentPlayer), 700);
+          setTimeout(() => runBotTurn(gameState.currentPlayer), Math.round(700 * getSpeedFactor()));
         }
       } catch (e) {
         showToast('Kayıt yüklenemedi, yeni oyun başlat.');
@@ -1092,9 +1118,30 @@
     function openNewGameSetup() { document.getElementById('gameDropdownMenu').classList.remove('open'); ['roundEndModal','liveScoreModal','statsModal'].forEach(id => document.getElementById(id).style.display='none'); checkSavedGameOnLoad(); document.getElementById('setupModal').style.display='flex'; }
     function closeModalOnBg(e, id) { if (e.target.id === id) document.getElementById(id).style.display = 'none'; }
 
+    function renderTeamBanner(elId, useLivePenalty = false) {
+      const el = document.getElementById(elId);
+      if (gameConfig.teamMode !== 'PARTNER') { el.style.display = 'none'; return; }
+      const p = gameState.players;
+      const tA = (p[0].totalScore + (useLivePenalty ? p[0].inRoundPenalty : 0)) + (p[2].totalScore + (useLivePenalty ? p[2].inRoundPenalty : 0));
+      const tB = (p[1].totalScore + (useLivePenalty ? p[1].inRoundPenalty : 0)) + (p[3].totalScore + (useLivePenalty ? p[3].inRoundPenalty : 0));
+      el.style.display = 'grid';
+      el.innerHTML = `
+        <div class="team-card" style="border-color:${tA <= tB ? '#76ff03' : 'rgba(79,163,209,0.45)'};">
+          <span>Bizim Takım (${p[0].name} & ${p[2].name})</span>
+          <strong>${tA}</strong>
+        </div>
+        <div class="team-card" style="border-color:${tB < tA ? '#76ff03' : 'rgba(79,163,209,0.45)'};">
+          <span>Rakip Takım (${p[1].name} & ${p[3].name})</span>
+          <strong>${tB}</strong>
+        </div>
+      `;
+    }
+
     function openLiveScoreboard() {
       document.getElementById('gameDropdownMenu').classList.remove('open');
-      document.getElementById('liveScoreSubtitle').innerText = `El: ${gameState.round} / ${gameConfig.totalRounds}`;
+      const modeTxt = gameConfig.teamMode === 'PARTNER' ? 'Eşli (2v2)' : 'Tekli';
+      document.getElementById('liveScoreSubtitle').innerText = `${modeTxt} • El: ${gameState.round} / ${gameConfig.totalRounds}`;
+      renderTeamBanner('liveTeamBanner', true);
       const tbody = document.getElementById('liveScoreTableBody'); tbody.innerHTML = '';
       [...gameState.players].sort((a,b) => (a.totalScore+a.inRoundPenalty)-(b.totalScore+b.inRoundPenalty)).forEach((p, r) => {
         const tr = document.createElement('tr'); if (r === 0) tr.className = 'leader-row';
@@ -1116,7 +1163,7 @@
       document.getElementById('statsModal').style.display = 'flex';
     }
 
-    /* 101 OKEY PER ÇÖZÜCÜ v4: GERÇEK PUAN MAKSİMİZASYONU + EŞİTLİKTE EN ÇOK TAŞ + EN UZUN PER */
+    /* 101 OKEY PER ÇÖZÜCÜ v4 */
     class OkeyHandSolver {
       static solve(hand, options = {}) {
         const { preserveOkeyIfEnough = false, threshold = 101 } = options;
@@ -1130,16 +1177,11 @@
       }
 
       static _solveCore(normals, jokers) {
-        const cand = this.generateAllValidMelds(normals, jokers).sort((a, b) =>
-          (b.score - a.score) || (b.tiles.length - a.tiles.length)
-        );
+        const cand = this.generateAllValidMelds(normals, jokers).sort((a, b) => (b.score - a.score) || (b.tiles.length - a.tiles.length));
         const sufScore = new Array(cand.length + 1).fill(0);
         for (let i = cand.length - 1; i >= 0; i--) sufScore[i] = sufScore[i + 1] + cand[i].score;
 
-        let bestScore = 0;
-        let bestTileCount = 0;
-        let bestMeldCount = Infinity;
-        let bestSel = [];
+        let bestScore = 0, bestTileCount = 0, bestMeldCount = Infinity, bestSel = [];
         const used = new Set();
 
         const isBetter = (score, tileCount, meldCount) => {
@@ -1150,10 +1192,7 @@
 
         const bt = (i, curScore, curTiles, sel) => {
           if (isBetter(curScore, curTiles, sel.length)) {
-            bestScore = curScore;
-            bestTileCount = curTiles;
-            bestMeldCount = sel.length;
-            bestSel = [...sel];
+            bestScore = curScore; bestTileCount = curTiles; bestMeldCount = sel.length; bestSel = [...sel];
           }
           if (i >= cand.length || curScore + sufScore[i] < bestScore) return;
           for (let k = i; k < cand.length; k++) {
@@ -1239,7 +1278,6 @@
       static cartesianProduct(arrs) { return arrs.some(a => !a.length) ? [] : arrs.reduce((a, c) => a.flatMap(d => c.map(e => [...d, e])), [[]]); }
     }
 
-    /* TAŞ İŞLEME MOTORU (12-13-1 YOK; 3'LÜ GRUPTAKİ OKEY ÇALINAMAZ, 4. TAŞLA ÇALINIR) */
     class OkeyLayoffEngine {
       static getValidLayoffs(tile, melds, opts={}) {
         const { playerOpenedAsPairs=false, someoneOpenedPairs=false, isDiscardCheck=false } = opts;
@@ -1309,7 +1347,7 @@
     }
 
     const ROW_SIZE=16, RACK_SIZE=ROW_SIZE*2;
-    let gameConfig={mode:'STANDARD',totalRounds:5,botDifficulty:'SMART'};
+    let gameConfig={mode:'STANDARD',teamMode:'SOLO',totalRounds:5,botDifficulty:'SMART'};
     let gameState={round:1,dealerIndex:3,currentPlayer:0,phase:'DRAW',drawPile:[],indicatorTile:null,tableMelds:[],currentThreshold:101,currentPairThreshold:5,someoneOpenedPairs:false,sideTakenTile:null,openedThisTurn:false,players:[
       {id:0,name:'Sen',isBot:false,totalScore:0,inRoundPenalty:0,hasOpened:false,openedAsPairs:false,hand:[],discardPile:[]},
       {id:1,name:'Hasan A.',isBot:true,totalScore:0,inRoundPenalty:0,hasOpened:false,openedAsPairs:false,hand:[],discardPile:[]},
@@ -1354,7 +1392,130 @@
       saveGameLocal();
     }
 
-    // FLIP ISTAKA ANİMASYONU
+    /* TAŞ ARASINA EKLEME (KAYDIRMA) MANTIĞI */
+    function insertTileIntoSlot(tile, targetIdx, sourceIdx = null) {
+      if (sourceIdx !== null && sourceIdx === targetIdx) return;
+
+      // Hedef boşsa doğrudan koy
+      if (rackSlots[targetIdx] === null) {
+        if (sourceIdx !== null) rackSlots[sourceIdx] = null;
+        rackSlots[targetIdx] = tile;
+        return;
+      }
+
+      // Kaynağı önce geçici olarak kaldır (aynı satır içi kaydırmada boşluk açsın)
+      if (sourceIdx !== null) rackSlots[sourceIdx] = null;
+
+      const rowStart = targetIdx < ROW_SIZE ? 0 : ROW_SIZE;
+      const rowEnd = rowStart + ROW_SIZE - 1;
+
+      // 1. Önce hedefe sağda en yakın boşluğu ara ve sağa kaydır
+      let rightEmpty = -1;
+      for (let i = targetIdx + 1; i <= rowEnd; i++) {
+        if (rackSlots[i] === null) { rightEmpty = i; break; }
+      }
+      if (rightEmpty !== -1) {
+        for (let i = rightEmpty; i > targetIdx; i--) rackSlots[i] = rackSlots[i - 1];
+        rackSlots[targetIdx] = tile;
+        return;
+      }
+
+      // 2. Sağda boşluk yoksa solda en yakın boşluğu ara ve sola kaydır
+      let leftEmpty = -1;
+      for (let i = targetIdx - 1; i >= rowStart; i--) {
+        if (rackSlots[i] === null) { leftEmpty = i; break; }
+      }
+      if (leftEmpty !== -1) {
+        for (let i = leftEmpty; i < targetIdx; i++) rackSlots[i] = rackSlots[i + 1];
+        rackSlots[targetIdx] = tile;
+        return;
+      }
+
+      // 3. Satır tamamen doluysa (16 taş): ıstaka içi taşımada yer değiştir, yeni çekimde herhangi bir boş yuvaya koy
+      if (sourceIdx !== null) {
+        rackSlots[sourceIdx] = rackSlots[targetIdx];
+        rackSlots[targetIdx] = tile;
+      } else {
+        rackSlots[findEmptyRackSlot()] = tile;
+      }
+    }
+
+    /* SÜRÜKLEYEREK TAŞ ÇEKME (ORTA DESTE VE SOL ATIK) */
+    function initDragToDrawSources() {
+      const setupDrawDrag = (el, sourceType) => {
+        el.addEventListener('pointerdown', (e) => {
+          if (isAutoLayoffRunning || (e.button !== 0 && e.pointerType === 'mouse')) return;
+          if (gameState.currentPlayer !== 0 || gameState.phase !== 'DRAW') return;
+          if (sourceType === 'DECK' && !gameState.drawPile.length) return;
+          if (sourceType === 'SIDE' && !gameState.players[3].discardPile.length) return;
+
+          e.stopPropagation();
+          SoundFX.init();
+          const sx = e.clientX, sy = e.clientY;
+          let dragging = false, ghost = null;
+
+          const onMove = (ev) => {
+            if (!dragging) {
+              if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+              dragging = true;
+              const previewTile = sourceType === 'SIDE'
+                ? gameState.players[3].discardPile[gameState.players[3].discardPile.length - 1]
+                : { isFaceDown: true };
+              ghost = buildTileNode(previewTile, 'medium');
+              ghost.classList.add('is-dragging');
+              ghost.style.width = '36px';
+              ghost.style.height = '46px';
+              document.body.appendChild(ghost);
+              SoundFX.playTileClick(1050);
+            }
+            ghost.style.left = (ev.clientX - 18) + 'px';
+            ghost.style.top = (ev.clientY - 23) + 'px';
+            document.querySelectorAll('.drop-hover').forEach(x => x.classList.remove('drop-hover'));
+            const tgt = getDropTargetAt(ev.clientX, ev.clientY);
+            if (tgt && tgt.type === 'RACK_SLOT') tgt.el.classList.add('drop-hover');
+          };
+
+          const onUp = (ev) => {
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+            document.querySelectorAll('.drop-hover').forEach(x => x.classList.remove('drop-hover'));
+            if (ghost) ghost.remove();
+
+            if (!dragging) {
+              if (sourceType === 'DECK') drawFromDeck();
+              else drawFromSide();
+              return;
+            }
+
+            const tgt = getDropTargetAt(ev.clientX, ev.clientY);
+            if (tgt && tgt.type === 'RACK_SLOT') {
+              const oldPositions = captureRackPositions();
+              turnUndoStack = [];
+              const tile = sourceType === 'DECK' ? gameState.drawPile.pop() : gameState.players[3].discardPile.pop();
+              gameState.players[0].hand.push(tile);
+              insertTileIntoSlot(tile, tgt.index, null);
+              gameState.phase = 'ACTION';
+              gameState.openedThisTurn = false;
+              if (sourceType === 'SIDE' && !gameState.players[0].hasOpened) {
+                gameState.sideTakenTile = tile;
+                showToast('Yandan taş aldın; açmazsan Geri Koy ile bırakabilirsin.');
+              }
+              SoundFX.playTileClick(960);
+              renderAll();
+              animateRackReorder(oldPositions);
+              saveGameLocal();
+            }
+          };
+
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+        });
+      };
+
+      setupDrawDrag(document.getElementById('drawPileBtn'), 'DECK');
+      setupDrawDrag(document.getElementById('leftDiscardSlot'), 'SIDE');
+    }
+
     function captureRackPositions() {
       const map = new Map();
       document.querySelectorAll('#woodenRack .tile').forEach(el => {
@@ -1418,7 +1579,8 @@
 
     function triggerOpenMeldsAnimation(fromSrc,melds,text,isPairs=false){
       const board=document.getElementById(isPairs?'pairsMeldsArea':'mainMeldsArea');
-      if(fromSrc&&board&&melds.length)melds.forEach((m,i)=>setTimeout(()=>animateFlyingTile(m.tiles[0],fromSrc,board,null,{spinDeg:i%2?-12:12,duration:280}),i*85));
+      const d = Math.round(280 * getSpeedFactor());
+      if(fromSrc&&board&&melds.length)melds.forEach((m,i)=>setTimeout(()=>animateFlyingTile(m.tiles[0],fromSrc,board,null,{spinDeg:i%2?-12:12,duration:d}),i*Math.round(80*getSpeedFactor())));
       if(text){const b=document.getElementById('centerBanner');b.innerText=text;b.classList.add('show');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('show'),1700);}
     }
 
@@ -1429,10 +1591,17 @@
       tryLockLandscape();
       clearSavedGame();
       gameConfig.mode=document.getElementById('gameModeSelect').value;
+      gameConfig.teamMode=document.getElementById('teamModeSelect').value;
       gameConfig.botDifficulty=document.getElementById('botDifficultySelect').value;
       gameConfig.totalRounds=parseInt(document.getElementById('totalRoundsSelect').value,10);
-      gameState.round=1;gameState.dealerIndex=3;gameState.players.forEach(p=>p.totalScore=0);
-      document.getElementById('setupModal').style.display='none'; initRound();
+
+      const customNames = [0,1,2,3].map(i => (document.getElementById(`nameInput${i}`).value || '').trim() || ['Sen','Hasan A.','Mustafa S.','Hüsna A.'][i]);
+      try { localStorage.setItem(NAMES_KEY, JSON.stringify(customNames)); } catch (e) {}
+      gameState.players.forEach((p, i) => { p.name = customNames[i]; p.totalScore = 0; });
+
+      gameState.round=1; gameState.dealerIndex=3;
+      document.getElementById('setupModal').style.display='none';
+      initRound();
     }
 
     function initRound(){
@@ -1453,7 +1622,7 @@
       rackSlots.forEach(t => { if (t) fakeStart.set(t.id, { left: rackRect.left + rackRect.width / 2 - 18, top: rackRect.top - 36 }); });
       animateRackReorder(fakeStart);
 
-      if(gameState.currentPlayer!==0)setTimeout(()=>runBotTurn(gameState.currentPlayer),850);
+      if(gameState.currentPlayer!==0)setTimeout(()=>runBotTurn(gameState.currentPlayer),Math.round(800*getSpeedFactor()));
     }
 
     function syncPlayerHandToRack(hand){rackSlots=new Array(RACK_SIZE).fill(null);hand.forEach((t,i)=>rackSlots[i<15?i:i+1]=t);}
@@ -1478,7 +1647,7 @@
       if(selectedSlotIndex!==null){
         if(selectedSlotIndex===idx){selectedSlotIndex=null;renderRack();return;}
         const oldPositions = captureRackPositions();
-        [rackSlots[idx],rackSlots[selectedSlotIndex]]=[rackSlots[selectedSlotIndex],rackSlots[idx]];
+        insertTileIntoSlot(rackSlots[selectedSlotIndex], idx, selectedSlotIndex);
         selectedSlotIndex=null;SoundFX.playTileClick(980);renderRack();animateRackReorder(oldPositions);saveGameLocal();return;
       }
       if(rackSlots[idx]){selectedSlotIndex=idx;SoundFX.playTileClick(1120);renderRack();}
@@ -1486,7 +1655,6 @@
 
     function handleDiscardSlotClick(){if(!isAutoLayoffRunning&&selectedSlotIndex!==null&&rackSlots[selectedSlotIndex]){const i=selectedSlotIndex;selectedSlotIndex=null;discardPlayerTile(i);}}
 
-    /* TEKLİ SÜRÜKLEME + BASILI TUTARAK TOPLU PER SÜRÜKLEME */
     function attachPointerDrag(el,slotIndex){
       el.addEventListener('pointerdown',(e)=>{
         if(isAutoLayoffRunning||(e.button!==0&&e.pointerType==='mouse'))return;
@@ -1499,7 +1667,6 @@
         const hold = setTimeout(() => {
           if (drag) return;
           if (groupIndices.length >= 2) {
-            // Toplu Per Sürükleme Modu
             groupDrag = true;
             selectedSlotIndex = null;
             SoundFX.playTileClick(1180);
@@ -1591,7 +1758,7 @@
           const tgt=getDropTargetAt(ev.clientX,ev.clientY); if(!tgt)return;
           if(tgt.type==='RACK_SLOT'&&tgt.index!==slotIndex){
             const oldPositions = captureRackPositions();
-            [rackSlots[tgt.index],rackSlots[slotIndex]]=[rackSlots[slotIndex],rackSlots[tgt.index]];
+            insertTileIntoSlot(rackSlots[slotIndex], tgt.index, slotIndex);
             SoundFX.playTileClick(960);renderRack();animateRackReorder(oldPositions);saveGameLocal();
           }
           else if(tgt.type==='DISCARD')discardPlayerTile(slotIndex,dropRect);
@@ -1839,12 +2006,12 @@
       gameState.openedThisTurn=false;
       renderAll();
       saveGameLocal();
-      if(gameState.currentPlayer!==0)setTimeout(()=>runBotTurn(gameState.currentPlayer),650);
+      if(gameState.currentPlayer!==0)setTimeout(()=>runBotTurn(gameState.currentPlayer),Math.round(620*getSpeedFactor()));
     }
 
-    /* BOT TURU: ADIM ADIM ANİMASYONLU ÇEKME, AÇMA, İŞLEME VE ATMA */
     function runBotTurn(botIdx){
       if(gameState.phase==='ROUND_END')return;
+      const sf = getSpeedFactor();
       const bot=gameState.players[botIdx], prevIdx=(botIdx+3)%4, prev=gameState.players[prevIdx], tgtRect=getPlayerTargetRect(botIdx);
       let openedNow=false;
 
@@ -1867,8 +2034,8 @@
             }
             bot.discardPile.push(d);
             advanceTurn();
-          }, { spinDeg: -14, isDiscard: true, targetPlayerIdx: botIdx, duration: 360 });
-        }, 340);
+          }, { spinDeg: -14, isDiscard: true, targetPlayerIdx: botIdx, duration: Math.round(350 * sf) });
+        }, Math.round(320 * sf));
       };
 
       const findBotLayoff = () => {
@@ -1905,16 +2072,16 @@
             renderAll();
             animateFlyingTile(stolen, toRect, tgtRect, () => {
               showToast(`${bot.name} masadan Okey çaldı!`);
-              setTimeout(stepBotLayoffs, 200);
-            }, { spinDeg: -12, duration: 290 });
+              setTimeout(stepBotLayoffs, Math.round(190 * sf));
+            }, { spinDeg: -12, duration: Math.round(280 * sf) });
           } else {
             bot.hand.splice(move.idx, 1);
             if (move.act.position === 'START') m.tiles.unshift(move.tile);
             else m.tiles.push(move.tile);
             renderAll();
-            setTimeout(stepBotLayoffs, 220);
+            setTimeout(stepBotLayoffs, Math.round(210 * sf));
           }
-        }, { spinDeg: 10, duration: 300 });
+        }, { spinDeg: 10, duration: Math.round(290 * sf) });
       };
 
       const finishTurn = () => {
@@ -1931,7 +2098,7 @@
             SoundFX.playMeldOpen();
             triggerOpenMeldsAnimation(tgtRect, cr, `${bot.name} ${sol.totalScore} PUANLA AÇTI!`, false);
             renderAll();
-            setTimeout(doDiscard, 450);
+            setTimeout(doDiscard, Math.round(420 * sf));
             return;
           } else if (plan.openType === 'PAIRS') {
             bot.hasOpened = true; bot.openedAsPairs = true; gameState.someoneOpenedPairs = true; openedNow = true;
@@ -1944,7 +2111,7 @@
             SoundFX.playMeldOpen();
             triggerOpenMeldsAnimation(tgtRect, cr, `${bot.name} ${sol.bestPairs.length} ÇİFT AÇTI!`, true);
             renderAll();
-            setTimeout(doDiscard, 450);
+            setTimeout(doDiscard, Math.round(420 * sf));
             return;
           }
           doDiscard();
@@ -1976,7 +2143,7 @@
           if (openedExtra) {
             SoundFX.playMeldOpen();
             renderAll();
-            setTimeout(stepBotLayoffs, 380);
+            setTimeout(stepBotLayoffs, Math.round(360 * sf));
           } else {
             stepBotLayoffs();
           }
@@ -1989,34 +2156,26 @@
           const r = getPlayerDiscardSlotEl(prevIdx)?.getBoundingClientRect();
           const tk = prev.discardPile.pop();
           bot.hand.push(tk);
-          animateFlyingTile(tk, r, tgtRect, () => { renderAll(); setTimeout(finishTurn, 300); }, { spinDeg: 10, duration: 360 });
+          animateFlyingTile(tk, r, tgtRect, () => { renderAll(); setTimeout(finishTurn, Math.round(280 * sf)); }, { spinDeg: 10, duration: Math.round(350 * sf) });
           return;
         }
         if (!gameState.drawPile.length) { endRound(null, 'DRAW_EMPTY'); return; }
         bot.hand.push(gameState.drawPile.pop());
-        animateFlyingTile({ isFaceDown: true }, document.getElementById('drawPileBtn').getBoundingClientRect(), tgtRect, () => { renderAll(); setTimeout(finishTurn, 300); }, { spinDeg: -12, duration: 360 });
+        animateFlyingTile({ isFaceDown: true }, document.getElementById('drawPileBtn').getBoundingClientRect(), tgtRect, () => { renderAll(); setTimeout(finishTurn, Math.round(280 * sf)); }, { spinDeg: -12, duration: Math.round(350 * sf) });
       } else {
         finishTurn();
       }
     }
 
-    function renderMiniHandHtml(hand) {
-      if (!hand.length) return '<span style="font-size:10px;color:#69f0ae;">El bitti ✓</span>';
-      const sorted = [...hand].sort((a, b) => (b.isOkey - a.isOkey) || a.color.localeCompare(b.color) || (a.value - b.value));
-      return '<div class="end-hand-strip">' + sorted.map(t => {
-        const txt = t.isOkey ? '★' : (t.isFakeOkey ? '♣' : t.value);
-        return `<span class="mini-tile color-${t.color} ${t.isOkey ? 'is-okey' : ''}">${txt}</span>`;
-      }).join('') + '</div>';
-    }
-
-    /* EL SONU: ÇİFT AÇAN OYUNCUYA 2x CEZA + TÜM ELLER AÇIK GÖSTERİLİR */
+    /* EL SONU: TEMİZ SKOR TABLOSU + EŞLİ TAKIM ÖZETİ */
     function endRound(winner,reason,finalTile=null){
       gameState.phase='ROUND_END'; turnUndoStack=[];
       let mult=1,desc='Deste bitti.';
       if(winner){
         const oF=finalTile?.isOkey, hF=gameState.openedThisTurn, pF=winner.openedAsPairs;
         if(oF||hF||pF) mult=2;
-        if(winner.id===0) CareerStats.update(s=>{s.roundsWon++;if(oF)s.okeyFinishes++;if(hF)s.handFinishes++;});
+        const playerWonRound = winner.id === 0 || (gameConfig.teamMode === 'PARTNER' && winner.id === 2);
+        if(playerWonRound) CareerStats.update(s=>{s.roundsWon++;if(oF && winner.id===0)s.okeyFinishes++;if(hF && winner.id===0)s.handFinishes++;});
         desc=`${winner.name} bitirdi! (${mult}x)`;
       }
       const tb=document.getElementById('roundEndTableBody'); tb.innerHTML='';
@@ -2033,22 +2192,24 @@
         }
         p.totalScore += rs + p.inRoundPenalty;
         const pairTag = (p.hasOpened && p.openedAsPairs && (!winner || p.id !== winner.id)) ? ' (Çift 2x)' : '';
-        tb.innerHTML += `
-          <tr>
-            <td>
-              <strong>${p.name}</strong>
-              ${renderMiniHandHtml(p.hand)}
-            </td>
-            <td style="white-space:nowrap;">${rs > 0 ? '+' + rs : rs}${pairTag}</td>
-            <td><strong style="color:#ffd54f;">${p.totalScore}</strong></td>
-          </tr>`;
+        tb.innerHTML += `<tr><td><strong>${p.name}</strong></td><td>${rs > 0 ? '+' + rs : rs}${pairTag}</td><td><strong style="color:#ffd54f;">${p.totalScore}</strong></td></tr>`;
       });
+      renderTeamBanner('roundEndTeamBanner', false);
       document.getElementById('roundEndSubtitle').innerText=desc;
       const btn=document.getElementById('nextRoundBtn');
       if(gameState.round>=gameConfig.totalRounds){
         clearSavedGame();
-        const ch=[...gameState.players].sort((a,b)=>a.totalScore-b.totalScore)[0];
-        CareerStats.update(s=>{s.gamesPlayed++;if(ch.id===0)s.gamesWon++;});
+        if (gameConfig.teamMode === 'PARTNER') {
+          const tA = gameState.players[0].totalScore + gameState.players[2].totalScore;
+          const tB = gameState.players[1].totalScore + gameState.players[3].totalScore;
+          const won = tA <= tB;
+          CareerStats.update(s=>{s.gamesPlayed++;if(won)s.gamesWon++;});
+          document.getElementById('roundEndSubtitle').innerText += won ? ' • Şampiyon: Bizim Takım!' : ' • Şampiyon: Rakip Takım';
+        } else {
+          const ch=[...gameState.players].sort((a,b)=>a.totalScore-b.totalScore)[0];
+          CareerStats.update(s=>{s.gamesPlayed++;if(ch.id===0)s.gamesWon++;});
+          document.getElementById('roundEndSubtitle').innerText += ` • Şampiyon: ${ch.name}`;
+        }
         btn.innerText='Yeni Oyun';
         btn.onclick=()=>{document.getElementById('roundEndModal').style.display='none';document.getElementById('resumeSavedBtn').style.display='none';document.getElementById('setupModal').style.display='flex';};
       } else {
@@ -2064,9 +2225,11 @@
       document.getElementById('roundIndicator').innerText=`El: ${gameState.round} / ${gameConfig.totalRounds}`;
       document.getElementById('drawPileBtn').innerText=gameState.drawPile.length;
       gameState.players.forEach((p,i)=>{document.getElementById(`plate${i}`)?.classList.toggle('active-turn',gameState.currentPlayer===i);const el=document.getElementById(`score${i}`);if(el)el.innerText=p.totalScore+p.inRoundPenalty;});
+      document.getElementById('name0').innerText=gameState.players[0].name;
+      document.getElementById('name2').innerText=gameState.players[2].name;
       document.getElementById('count2').innerText=`(${gameState.players[2].hand.length})`;
-      document.getElementById('name1').innerText=`Hasan A. (${gameState.players[1].hand.length})`;
-      document.getElementById('name3').innerText=`Hüsna A. (${gameState.players[3].hand.length})`;
+      document.getElementById('name1').innerText=`${gameState.players[1].name} (${gameState.players[1].hand.length})`;
+      document.getElementById('name3').innerText=`${gameState.players[3].name} (${gameState.players[3].hand.length})`;
       const st=document.getElementById('statusText');
       if(gameState.currentPlayer===0){st.innerText=gameState.phase==='DRAW'?'Sıra Sende: Çek':'Sıra Sende: Aç / At';st.style.color='#76ff03';}else{st.innerText=`${gameState.players[gameState.currentPlayer].name}...`;st.style.color='#b3e5fc';}
       document.getElementById('returnSideTileBtn').classList.toggle('is-hidden-slot',!gameState.sideTakenTile);
@@ -2160,6 +2323,9 @@
     }
 
     loadSavedTheme();
+    loadSavedSpeed();
+    loadSavedNames();
+    initDragToDrawSources();
     checkSavedGameOnLoad();
   </script>
 </body>
