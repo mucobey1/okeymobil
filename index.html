@@ -152,8 +152,8 @@
       background: linear-gradient(180deg, #173d57 0%, #0d2536 100%);
       border: 2px solid #4fa3d1;
       border-radius: 14px;
-      padding: 14px 20px;
-      width: 480px;
+      padding: 16px 22px;
+      width: 440px;
       max-width: 92vw;
       max-height: 92dvh;
       overflow-y: auto;
@@ -161,18 +161,18 @@
       text-align: center;
     }
 
-    .modal-box h2 { color: #ffd54f; margin-bottom: 8px; font-size: 17px; }
+    .modal-box h2 { color: #ffd54f; margin-bottom: 10px; font-size: 17px; }
     .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
-    .form-group { margin: 5px 0; text-align: left; }
-    .form-group label { display: block; font-size: 11px; color: #b3e5fc; margin-bottom: 2px; }
+    .form-group { margin: 6px 0; text-align: left; }
+    .form-group label { display: block; font-size: 11px; color: #b3e5fc; margin-bottom: 3px; }
     .form-group select, .form-group input {
       width: 100%;
-      padding: 6px 9px;
+      padding: 7px 10px;
       border-radius: 7px;
       border: 1px solid #4fa3d1;
       background: #091a26;
       color: #fff;
-      font-size: 12px;
+      font-size: 12.5px;
       user-select: text;
       -webkit-user-select: text;
     }
@@ -300,7 +300,7 @@
       padding: 6px;
       display: none;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       z-index: 2800;
     }
     .dropdown-menu.open { display: flex; }
@@ -308,9 +308,9 @@
       background: transparent;
       border: none;
       color: #eceff1;
-      padding: 9px 12px;
+      padding: 8px 12px;
       border-radius: 6px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       text-align: left;
       cursor: pointer;
@@ -513,12 +513,12 @@
       z-index: 2;
       cursor: pointer;
     }
-    .meld-group.new-meld-anim { animation: meldSlamIn 0.38s cubic-bezier(0.2, 1.15, 0.35, 1) backwards; outline-color: #ffd54f; }
+    .meld-group.new-meld-anim { animation: meldSlamIn 0.42s cubic-bezier(0.2, 1.18, 0.35, 1) backwards; outline-color: #ffd54f; box-shadow: 0 0 10px rgba(255, 213, 79, 0.55); }
     .meld-group.layoff-flash { animation: layoffPulse 0.55s ease; }
     .meld-group.drop-hover, .meld-group.target-hint:hover { outline: 1.5px solid #76ff03; background: rgba(118, 255, 3, 0.22); }
 
     @keyframes meldSlamIn {
-      0% { opacity: 0; transform: scale(1.25) translateY(-8px); }
+      0% { opacity: 0; transform: scale(1.28) translateY(-9px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
     @keyframes layoffPulse {
@@ -558,6 +558,16 @@
       gap: 0;
       transform: scale(1.06);
       filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.65));
+    }
+
+    .flying-meld-group {
+      position: fixed;
+      z-index: 9600;
+      pointer-events: none;
+      display: inline-flex;
+      gap: 0;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.65));
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
     }
 
     .tile.small {
@@ -734,7 +744,7 @@
     <p style="color:#b3e5fc;font-size:13px;max-width:260px;">Evet 101 Okey yatay (landscape) ekran için tasarlanmıştır.</p>
   </div>
 
-  <!-- KURULUM MODALI -->
+  <!-- KURULUM MODALI (SADE) -->
   <div class="modal-overlay" id="setupModal">
     <div class="modal-box">
       <h2>EVET 101 OKEY</h2>
@@ -772,7 +782,15 @@
         </div>
       </div>
 
-      <div class="form-grid-2" style="margin-top:4px;">
+      <button class="q-btn green" style="width:100%;height:36px;font-size:13px;margin-top:10px;" onclick="startGame()">Yeni Oyun Başlat</button>
+    </div>
+  </div>
+
+  <!-- İSİMLERİ DÜZENLE MODALI (MENÜDEN AÇILIR) -->
+  <div class="modal-overlay" id="namesModal" style="display:none;" onclick="closeModalOnBg(event,'namesModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h2>İSİMLERİ DÜZENLE</h2>
+      <div class="form-grid-2">
         <div class="form-group">
           <label>Senin Adın</label>
           <input id="nameInput0" type="text" maxlength="12" value="Sen" />
@@ -790,8 +808,10 @@
           <input id="nameInput3" type="text" maxlength="12" value="Hüsna A." />
         </div>
       </div>
-
-      <button class="q-btn green" style="width:100%;height:34px;font-size:13px;margin-top:8px;" onclick="startGame()">Yeni Oyun Başlat</button>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button class="q-btn" style="flex:1;height:34px;" onclick="document.getElementById('namesModal').style.display='none'">İptal</button>
+        <button class="q-btn green" style="flex:1;height:34px;" onclick="saveCustomNames()">Kaydet</button>
+      </div>
     </div>
   </div>
 
@@ -854,6 +874,7 @@
         <div class="dropdown-menu" id="gameDropdownMenu">
           <button class="menu-item" onclick="openLiveScoreboard()">📊 Skor Tablosu</button>
           <button class="menu-item" onclick="openCareerStats()">🏆 İstatistiklerim</button>
+          <button class="menu-item" onclick="openNamesModal()">✏️ İsimleri Düzenle</button>
           <button class="menu-item" id="themeToggleBtn" onclick="cycleTheme(event)">🎨 Tema: Klasik Mavi</button>
           <button class="menu-item" id="speedToggleBtn" onclick="toggleBotSpeed(event)">⚡ Hız: Normal</button>
           <button class="menu-item" onclick="toggleFullscreenMode()">⛶ Tam Ekran</button>
@@ -943,9 +964,9 @@
       { id: 'walnut', label: 'Ceviz & Bordo', cls: 'theme-walnut' }
     ];
     let currentThemeIdx = 0;
-    let botSpeed = 'NORMAL'; // 'NORMAL' | 'FAST'
+    let botSpeed = 'NORMAL';
 
-    function getSpeedFactor() { return botSpeed === 'FAST' ? 0.42 : 1; }
+    function getSpeedFactor() { return botSpeed === 'FAST' ? 0.45 : 1; }
 
     function toggleBotSpeed(e) {
       e.stopPropagation();
@@ -972,11 +993,30 @@
         const arr = JSON.parse(raw);
         if (Array.isArray(arr) && arr.length === 4) {
           for (let i = 0; i < 4; i++) {
-            const inp = document.getElementById(`nameInput${i}`);
-            if (inp && arr[i]) inp.value = arr[i];
+            if (arr[i]) gameState.players[i].name = arr[i];
           }
         }
       } catch (e) {}
+    }
+
+    function openNamesModal() {
+      document.getElementById('gameDropdownMenu').classList.remove('open');
+      for (let i = 0; i < 4; i++) {
+        document.getElementById(`nameInput${i}`).value = gameState.players[i].name;
+      }
+      document.getElementById('namesModal').style.display = 'flex';
+    }
+
+    function saveCustomNames() {
+      const defaults = ['Sen', 'Hasan A.', 'Mustafa S.', 'Hüsna A.'];
+      const customNames = [0, 1, 2, 3].map(i => (document.getElementById(`nameInput${i}`).value || '').trim() || defaults[i]);
+      gameState.players.forEach((p, i) => p.name = customNames[i]);
+      try { localStorage.setItem(NAMES_KEY, JSON.stringify(customNames)); } catch (e) {}
+      document.getElementById('namesModal').style.display = 'none';
+      SoundFX.playTileClick(1020);
+      showToast('İsimler güncellendi.');
+      renderAll();
+      saveGameLocal();
     }
 
     function applyTheme(idx) {
@@ -1115,7 +1155,7 @@
     window.addEventListener('click', () => document.getElementById('gameDropdownMenu')?.classList.remove('open'));
     function toggleFullscreenMode() { document.getElementById('gameDropdownMenu').classList.remove('open'); try { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); } catch (e) {} }
     function toggleSound() { SoundFX.enabled = !SoundFX.enabled; document.getElementById('soundToggleBtn').innerText = SoundFX.enabled ? '🔊 Ses: Açık' : '🔇 Ses: Kapalı'; }
-    function openNewGameSetup() { document.getElementById('gameDropdownMenu').classList.remove('open'); ['roundEndModal','liveScoreModal','statsModal'].forEach(id => document.getElementById(id).style.display='none'); checkSavedGameOnLoad(); document.getElementById('setupModal').style.display='flex'; }
+    function openNewGameSetup() { document.getElementById('gameDropdownMenu').classList.remove('open'); ['roundEndModal','liveScoreModal','statsModal','namesModal'].forEach(id => document.getElementById(id).style.display='none'); checkSavedGameOnLoad(); document.getElementById('setupModal').style.display='flex'; }
     function closeModalOnBg(e, id) { if (e.target.id === id) document.getElementById(id).style.display = 'none'; }
 
     function renderTeamBanner(elId, useLivePenalty = false) {
@@ -1392,24 +1432,18 @@
       saveGameLocal();
     }
 
-    /* TAŞ ARASINA EKLEME (KAYDIRMA) MANTIĞI */
     function insertTileIntoSlot(tile, targetIdx, sourceIdx = null) {
       if (sourceIdx !== null && sourceIdx === targetIdx) return;
-
-      // Hedef boşsa doğrudan koy
       if (rackSlots[targetIdx] === null) {
         if (sourceIdx !== null) rackSlots[sourceIdx] = null;
         rackSlots[targetIdx] = tile;
         return;
       }
-
-      // Kaynağı önce geçici olarak kaldır (aynı satır içi kaydırmada boşluk açsın)
       if (sourceIdx !== null) rackSlots[sourceIdx] = null;
 
       const rowStart = targetIdx < ROW_SIZE ? 0 : ROW_SIZE;
       const rowEnd = rowStart + ROW_SIZE - 1;
 
-      // 1. Önce hedefe sağda en yakın boşluğu ara ve sağa kaydır
       let rightEmpty = -1;
       for (let i = targetIdx + 1; i <= rowEnd; i++) {
         if (rackSlots[i] === null) { rightEmpty = i; break; }
@@ -1420,7 +1454,6 @@
         return;
       }
 
-      // 2. Sağda boşluk yoksa solda en yakın boşluğu ara ve sola kaydır
       let leftEmpty = -1;
       for (let i = targetIdx - 1; i >= rowStart; i--) {
         if (rackSlots[i] === null) { leftEmpty = i; break; }
@@ -1431,7 +1464,6 @@
         return;
       }
 
-      // 3. Satır tamamen doluysa (16 taş): ıstaka içi taşımada yer değiştir, yeni çekimde herhangi bir boş yuvaya koy
       if (sourceIdx !== null) {
         rackSlots[sourceIdx] = rackSlots[targetIdx];
         rackSlots[targetIdx] = tile;
@@ -1440,7 +1472,6 @@
       }
     }
 
-    /* SÜRÜKLEYEREK TAŞ ÇEKME (ORTA DESTE VE SOL ATIK) */
     function initDragToDrawSources() {
       const setupDrawDrag = (el, sourceType) => {
         el.addEventListener('pointerdown', (e) => {
@@ -1577,6 +1608,67 @@
       },duration);
     }
 
+    /* GERÇEKÇİ TEK TEK PER İNDİRME ANİMASYONU (BOTLAR İÇİN) */
+    function animateBotMeldsSequentially(fromRect, melds, bannerText, onComplete) {
+      const sf = getSpeedFactor();
+      if (bannerText) {
+        const b = document.getElementById('centerBanner');
+        b.innerText = bannerText;
+        b.classList.add('show');
+        clearTimeout(b._t);
+        b._t = setTimeout(() => b.classList.remove('show'), 1900);
+      }
+
+      if (!melds || !melds.length) { onComplete?.(); return; }
+
+      let idx = 0;
+      const dropNextMeld = () => {
+        if (gameState.phase === 'ROUND_END') return;
+        if (idx >= melds.length) {
+          setTimeout(() => onComplete?.(), Math.round(280 * sf));
+          return;
+        }
+        const meld = melds[idx];
+        const nonPairCount = gameState.tableMelds.filter(x => x.type !== 'PAIR').length;
+        const targetPanel = meld.type === 'PAIR'
+          ? document.getElementById('pairsMeldsArea')
+          : document.getElementById(nonPairCount % 2 === 0 ? 'mainMeldsArea' : 'rightMeldsArea');
+
+        const r1 = fromRect;
+        const r2 = targetPanel.getBoundingClientRect();
+
+        // Tüm per grubunu küçük taşlarla uçur
+        const groupGhost = document.createElement('div');
+        groupGhost.className = 'flying-meld-group';
+        const dur = Math.round(390 * sf);
+        groupGhost.style.transitionDuration = dur + 'ms';
+        meld.tiles.forEach(t => groupGhost.appendChild(buildTileNode(t, 'small')));
+        groupGhost.style.left = (r1.left + r1.width / 2 - (meld.tiles.length * 11)) + 'px';
+        groupGhost.style.top = (r1.top + r1.height / 2 - 14) + 'px';
+        groupGhost.style.transform = 'scale(0.82)';
+        document.body.appendChild(groupGhost);
+        void groupGhost.offsetWidth;
+
+        const targetX = r2.left + Math.min(r2.width * 0.45, 70) - (r1.left + r1.width / 2);
+        const targetY = r2.top + Math.min(r2.height * 0.35, 55) - (r1.top + r1.height / 2);
+        requestAnimationFrame(() => {
+          groupGhost.style.transform = `translate(${targetX}px, ${targetY}px) scale(1.06)`;
+        });
+
+        setTimeout(() => {
+          groupGhost.remove();
+          newlyAddedMeldIds = new Set([meld.id]);
+          gameState.tableMelds.push(meld);
+          SoundFX.playMeldOpen();
+          renderAll();
+          idx++;
+          setTimeout(dropNextMeld, Math.round(230 * sf));
+        }, dur);
+      };
+
+      setTimeout(dropNextMeld, Math.round(200 * sf));
+    }
+
     function triggerOpenMeldsAnimation(fromSrc,melds,text,isPairs=false){
       const board=document.getElementById(isPairs?'pairsMeldsArea':'mainMeldsArea');
       const d = Math.round(280 * getSpeedFactor());
@@ -1595,10 +1687,7 @@
       gameConfig.botDifficulty=document.getElementById('botDifficultySelect').value;
       gameConfig.totalRounds=parseInt(document.getElementById('totalRoundsSelect').value,10);
 
-      const customNames = [0,1,2,3].map(i => (document.getElementById(`nameInput${i}`).value || '').trim() || ['Sen','Hasan A.','Mustafa S.','Hüsna A.'][i]);
-      try { localStorage.setItem(NAMES_KEY, JSON.stringify(customNames)); } catch (e) {}
-      gameState.players.forEach((p, i) => { p.name = customNames[i]; p.totalScore = 0; });
-
+      gameState.players.forEach(p => p.totalScore = 0);
       gameState.round=1; gameState.dealerIndex=3;
       document.getElementById('setupModal').style.display='none';
       initRound();
@@ -2009,6 +2098,7 @@
       if(gameState.currentPlayer!==0)setTimeout(()=>runBotTurn(gameState.currentPlayer),Math.round(620*getSpeedFactor()));
     }
 
+    /* BOT TURU: ADIM ADIM GERÇEKÇİ ANİMASYONLARLA ÇEKME, PER PER AÇMA, İŞLEME VE ATMA */
     function runBotTurn(botIdx){
       if(gameState.phase==='ROUND_END')return;
       const sf = getSpeedFactor();
@@ -2035,7 +2125,7 @@
             bot.discardPile.push(d);
             advanceTurn();
           }, { spinDeg: -14, isDiscard: true, targetPlayerIdx: botIdx, duration: Math.round(350 * sf) });
-        }, Math.round(320 * sf));
+        }, Math.round(340 * sf));
       };
 
       const findBotLayoff = () => {
@@ -2072,16 +2162,16 @@
             renderAll();
             animateFlyingTile(stolen, toRect, tgtRect, () => {
               showToast(`${bot.name} masadan Okey çaldı!`);
-              setTimeout(stepBotLayoffs, Math.round(190 * sf));
-            }, { spinDeg: -12, duration: Math.round(280 * sf) });
+              setTimeout(stepBotLayoffs, Math.round(240 * sf));
+            }, { spinDeg: -12, duration: Math.round(300 * sf) });
           } else {
             bot.hand.splice(move.idx, 1);
             if (move.act.position === 'START') m.tiles.unshift(move.tile);
             else m.tiles.push(move.tile);
             renderAll();
-            setTimeout(stepBotLayoffs, Math.round(210 * sf));
+            setTimeout(stepBotLayoffs, Math.round(250 * sf));
           }
-        }, { spinDeg: 10, duration: Math.round(290 * sf) });
+        }, { spinDeg: 10, duration: Math.round(320 * sf) });
       };
 
       const finishTurn = () => {
@@ -2093,12 +2183,7 @@
             const u = new Set(sol.bestMelds.flatMap(m => m.tiles.map(t => t.id)));
             bot.hand = bot.hand.filter(t => !u.has(t.id));
             const cr = sol.bestMelds.map(m => ({ id: 'bm_' + Date.now() + Math.random(), type: m.type, tiles: m.tiles, ownerId: bot.id }));
-            newlyAddedMeldIds = new Set(cr.map(x => x.id));
-            gameState.tableMelds.push(...cr);
-            SoundFX.playMeldOpen();
-            triggerOpenMeldsAnimation(tgtRect, cr, `${bot.name} ${sol.totalScore} PUANLA AÇTI!`, false);
-            renderAll();
-            setTimeout(doDiscard, Math.round(420 * sf));
+            animateBotMeldsSequentially(tgtRect, cr, `${bot.name} ${sol.totalScore} PUANLA AÇTI!`, doDiscard);
             return;
           } else if (plan.openType === 'PAIRS') {
             bot.hasOpened = true; bot.openedAsPairs = true; gameState.someoneOpenedPairs = true; openedNow = true;
@@ -2106,26 +2191,17 @@
             const u = new Set(sol.bestPairs.flat().map(t => t.id));
             bot.hand = bot.hand.filter(t => !u.has(t.id));
             const cr = sol.bestPairs.map(p => ({ id: 'bp_' + Date.now() + Math.random(), type: 'PAIR', tiles: p, ownerId: bot.id }));
-            newlyAddedMeldIds = new Set(cr.map(x => x.id));
-            gameState.tableMelds.push(...cr);
-            SoundFX.playMeldOpen();
-            triggerOpenMeldsAnimation(tgtRect, cr, `${bot.name} ${sol.bestPairs.length} ÇİFT AÇTI!`, true);
-            renderAll();
-            setTimeout(doDiscard, Math.round(420 * sf));
+            animateBotMeldsSequentially(tgtRect, cr, `${bot.name} ${sol.bestPairs.length} ÇİFT AÇTI!`, doDiscard);
             return;
           }
           doDiscard();
         } else {
-          let openedExtra = false;
+          const extraMelds = [];
           if (!bot.openedAsPairs && sol.bestMelds.length > 0) {
             const u = new Set(sol.bestMelds.flatMap(m => m.tiles.map(t => t.id)));
             if (bot.hand.length - u.size >= 1) {
               bot.hand = bot.hand.filter(t => !u.has(t.id));
-              const ex = sol.bestMelds.map(m => ({ id: 'bm_' + Date.now() + Math.random(), type: m.type, tiles: m.tiles, ownerId: bot.id }));
-              newlyAddedMeldIds = new Set(ex.map(x => x.id));
-              gameState.tableMelds.push(...ex);
-              triggerOpenMeldsAnimation(tgtRect, ex, null, false);
-              openedExtra = true;
+              extraMelds.push(...sol.bestMelds.map(m => ({ id: 'bm_' + Date.now() + Math.random(), type: m.type, tiles: m.tiles, ownerId: bot.id })));
             }
           }
           if (gameState.someoneOpenedPairs || bot.openedAsPairs) {
@@ -2133,17 +2209,11 @@
             if (ps.bestPairs.length > 0 && bot.hand.length - ps.bestPairs.length * 2 >= 1) {
               const up = new Set(ps.bestPairs.flat().map(t => t.id));
               bot.hand = bot.hand.filter(t => !up.has(t.id));
-              const exP = ps.bestPairs.map(p => ({ id: 'bp_' + Date.now() + Math.random(), type: 'PAIR', tiles: p, ownerId: bot.id }));
-              newlyAddedMeldIds = new Set([...newlyAddedMeldIds, ...exP.map(x => x.id)]);
-              gameState.tableMelds.push(...exP);
-              triggerOpenMeldsAnimation(tgtRect, exP, null, true);
-              openedExtra = true;
+              extraMelds.push(...ps.bestPairs.map(p => ({ id: 'bp_' + Date.now() + Math.random(), type: 'PAIR', tiles: p, ownerId: bot.id })));
             }
           }
-          if (openedExtra) {
-            SoundFX.playMeldOpen();
-            renderAll();
-            setTimeout(stepBotLayoffs, Math.round(360 * sf));
+          if (extraMelds.length > 0) {
+            animateBotMeldsSequentially(tgtRect, extraMelds, null, stepBotLayoffs);
           } else {
             stepBotLayoffs();
           }
@@ -2156,18 +2226,17 @@
           const r = getPlayerDiscardSlotEl(prevIdx)?.getBoundingClientRect();
           const tk = prev.discardPile.pop();
           bot.hand.push(tk);
-          animateFlyingTile(tk, r, tgtRect, () => { renderAll(); setTimeout(finishTurn, Math.round(280 * sf)); }, { spinDeg: 10, duration: Math.round(350 * sf) });
+          animateFlyingTile(tk, r, tgtRect, () => { renderAll(); setTimeout(finishTurn, Math.round(300 * sf)); }, { spinDeg: 10, duration: Math.round(360 * sf) });
           return;
         }
         if (!gameState.drawPile.length) { endRound(null, 'DRAW_EMPTY'); return; }
         bot.hand.push(gameState.drawPile.pop());
-        animateFlyingTile({ isFaceDown: true }, document.getElementById('drawPileBtn').getBoundingClientRect(), tgtRect, () => { renderAll(); setTimeout(finishTurn, Math.round(280 * sf)); }, { spinDeg: -12, duration: Math.round(350 * sf) });
+        animateFlyingTile({ isFaceDown: true }, document.getElementById('drawPileBtn').getBoundingClientRect(), tgtRect, () => { renderAll(); setTimeout(finishTurn, Math.round(300 * sf)); }, { spinDeg: -12, duration: Math.round(360 * sf) });
       } else {
         finishTurn();
       }
     }
 
-    /* EL SONU: TEMİZ SKOR TABLOSU + EŞLİ TAKIM ÖZETİ */
     function endRound(winner,reason,finalTile=null){
       gameState.phase='ROUND_END'; turnUndoStack=[];
       let mult=1,desc='Deste bitti.';
