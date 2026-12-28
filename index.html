@@ -2088,8 +2088,13 @@
       },{spinDeg:16,isDiscard:true,targetPlayerIdx:0});
     }
 
-    function advanceTurn(){
+        function advanceTurn(){
       turnUndoStack = [];
+      if (gameState.drawPile.length === 0) {
+        renderAll();
+        endRound(null, 'DRAW_EMPTY');
+        return;
+      }
       gameState.currentPlayer=(gameState.currentPlayer+1)%4;
       gameState.phase='DRAW';
       gameState.openedThisTurn=false;
