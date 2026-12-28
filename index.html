@@ -17,6 +17,9 @@
       --rack-gold-light: #f6bd3c;
       --rack-gold-mid: #d68a14;
       --rack-gold-dark: #8c4f04;
+      --rack-border-top: #ffe082;
+      --rack-border-bot: #613602;
+      --rack-groove: #f7c85c;
       --tile-top: #ffffff;
       --tile-bottom: #efebe0;
       --tile-border: #c2bbb0;
@@ -32,6 +35,40 @@
       /* ISTAKA TAŞ ORANI (Dikey Dikdörtgen 0.78) */
       --slot-h: clamp(38px, 11.4dvh, 55px);
       --rack-w: min(92vw, calc(16 * var(--slot-h) * 0.78 + 26px));
+    }
+
+    /* TEMALAR */
+    body.theme-green {
+      --bg-blue-dark: #0b3622;
+      --bg-blue-mid: #16623d;
+      --board-navy: #0c2c1d;
+      --grid-line: rgba(140, 235, 180, 0.14);
+    }
+
+    body.theme-dark {
+      --bg-blue-dark: #0d1016;
+      --bg-blue-mid: #1c2330;
+      --board-navy: #121720;
+      --grid-line: rgba(160, 185, 220, 0.11);
+      --rack-gold-light: #6d4c41;
+      --rack-gold-mid: #4e342e;
+      --rack-gold-dark: #2c1b18;
+      --rack-border-top: #8d6e63;
+      --rack-border-bot: #1b0f0d;
+      --rack-groove: #795548;
+    }
+
+    body.theme-walnut {
+      --bg-blue-dark: #331018;
+      --bg-blue-mid: #5e1d2b;
+      --board-navy: #260d14;
+      --grid-line: rgba(245, 185, 195, 0.13);
+      --rack-gold-light: #b97a45;
+      --rack-gold-mid: #844e23;
+      --rack-gold-dark: #4f2b0f;
+      --rack-border-top: #d99f6c;
+      --rack-border-bot: #331a08;
+      --rack-groove: #c78b56;
     }
 
     * {
@@ -121,8 +158,8 @@
       border: 2px solid #4fa3d1;
       border-radius: 14px;
       padding: 16px 22px;
-      width: 420px;
-      max-width: 90vw;
+      width: 480px;
+      max-width: 92vw;
       max-height: 90dvh;
       overflow-y: auto;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
@@ -143,9 +180,36 @@
     }
 
     .score-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; }
-    .score-table th, .score-table td { padding: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); text-align: left; }
+    .score-table th, .score-table td { padding: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); text-align: left; vertical-align: middle; }
     .score-table th { color: #ffd54f; }
     .score-table tr.leader-row { background: rgba(118, 255, 3, 0.12); }
+
+    /* EL SONU BOT ELİ GÖSTERİMİ */
+    .end-hand-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      margin-top: 4px;
+    }
+    .mini-tile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 24px;
+      background: linear-gradient(180deg, #fff 0%, #ede8da 100%);
+      border: 1px solid #bfb8a8;
+      border-bottom: 2px solid #a8a08e;
+      border-radius: 3px;
+      font-family: 'Arial Black', sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .mini-tile.color-RED { color: var(--c-red); }
+    .mini-tile.color-BLACK { color: var(--c-black); }
+    .mini-tile.color-BLUE { color: var(--c-blue); }
+    .mini-tile.color-YELLOW { color: var(--c-yellow); }
+    .mini-tile.is-okey { background: linear-gradient(180deg, #fffef0 0%, #ffe999 100%); border-color: #f0be26; }
 
     .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
     .stat-card { background: rgba(9, 26, 38, 0.8); border: 1px solid rgba(79, 163, 209, 0.35); border-radius: 10px; padding: 8px; }
@@ -244,7 +308,7 @@
       position: absolute;
       top: 34px;
       right: 0;
-      width: 210px;
+      width: 220px;
       background: linear-gradient(180deg, #163952 0%, #0b202e 100%);
       border: 1px solid #4fa3d1;
       border-radius: 10px;
@@ -504,6 +568,17 @@
 
     .tile.is-selected { transform: translateY(-4px) scale(1.03) !important; outline: 2px solid #00e5ff; z-index: 25 !important; }
     .tile.is-dragging { position: fixed !important; z-index: 9999 !important; pointer-events: none !important; transform: scale(1.08) !important; transition: none !important; }
+    .tile.is-group-ghost { opacity: 0.28; }
+
+    .group-drag-float {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      display: inline-flex;
+      gap: 0;
+      transform: scale(1.06);
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.65));
+    }
 
     .tile.small {
       width: var(--cell-w);
@@ -624,10 +699,10 @@
       background:
         repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 2px, transparent 2px, transparent 10px),
         linear-gradient(180deg, var(--rack-gold-light) 0%, var(--rack-gold-mid) 54%, var(--rack-gold-dark) 100%);
-      border-top: 2px solid #ffe082;
+      border-top: 2px solid var(--rack-border-top);
       border-left: 10px solid #c9c7c0;
       border-right: 10px solid #c9c7c0;
-      border-bottom: 5px solid #613602;
+      border-bottom: 5px solid var(--rack-border-bot);
       border-radius: 5px;
       padding: 3px 3px 4px;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.4);
@@ -654,10 +729,10 @@
       display: grid;
       grid-template-columns: repeat(16, 1fr);
       gap: 0;
-      background: rgba(110, 62, 4, 0.34);
+      background: rgba(0, 0, 0, 0.28);
       padding: 1px;
       border-radius: 2px;
-      border-bottom: 2.5px solid #f7c85c;
+      border-bottom: 2.5px solid var(--rack-groove);
       box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
     }
 
@@ -738,7 +813,7 @@
       <h2 id="roundEndTitle">EL SONU</h2>
       <p id="roundEndSubtitle" style="font-size:12px;color:#b3e5fc;margin-bottom:8px;"></p>
       <table class="score-table">
-        <thead><tr><th>Oyuncu</th><th>Bu El</th><th>Toplam</th></tr></thead>
+        <thead><tr><th>Oyuncu & Kalan Taşlar</th><th>Bu El</th><th>Toplam</th></tr></thead>
         <tbody id="roundEndTableBody"></tbody>
       </table>
       <button class="q-btn green" id="nextRoundBtn" style="width:100%;height:34px;" onclick="nextRound()">Sonraki El</button>
@@ -769,6 +844,7 @@
         <div class="dropdown-menu" id="gameDropdownMenu">
           <button class="menu-item" onclick="openLiveScoreboard()">📊 Skor Tablosu</button>
           <button class="menu-item" onclick="openCareerStats()">🏆 İstatistiklerim</button>
+          <button class="menu-item" id="themeToggleBtn" onclick="cycleTheme(event)">🎨 Tema: Klasik Mavi</button>
           <button class="menu-item" onclick="toggleFullscreenMode()">⛶ Tam Ekran</button>
           <button class="menu-item" onclick="openNewGameSetup()">🆕 Yeni Oyun Kur</button>
           <div class="menu-divider"></div>
@@ -845,6 +921,38 @@
 
   <script>
     const SAVE_KEY = 'evet_okey101_save_v1';
+    const THEME_KEY = 'evet_okey101_theme_v1';
+    const THEMES = [
+      { id: 'classic', label: 'Klasik Mavi', cls: '' },
+      { id: 'green', label: 'Yeşil Çuha', cls: 'theme-green' },
+      { id: 'dark', label: 'Gece Modu', cls: 'theme-dark' },
+      { id: 'walnut', label: 'Ceviz & Bordo', cls: 'theme-walnut' }
+    ];
+    let currentThemeIdx = 0;
+
+    function applyTheme(idx) {
+      currentThemeIdx = idx % THEMES.length;
+      const t = THEMES[currentThemeIdx];
+      document.body.classList.remove('theme-green', 'theme-dark', 'theme-walnut');
+      if (t.cls) document.body.classList.add(t.cls);
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.innerText = `🎨 Tema: ${t.label}`;
+      try { localStorage.setItem(THEME_KEY, t.id); } catch (e) {}
+    }
+
+    function loadSavedTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        const idx = THEMES.findIndex(t => t.id === saved);
+        if (idx !== -1) applyTheme(idx);
+      } catch (e) {}
+    }
+
+    function cycleTheme(e) {
+      e.stopPropagation();
+      applyTheme((currentThemeIdx + 1) % THEMES.length);
+      SoundFX.playTileClick(920);
+    }
 
     function tryLockLandscape() {
       try {
@@ -854,21 +962,66 @@
       } catch (e) {}
     }
 
+    /* GERÇEKÇİ MELAMİN TAŞ + AHŞAP ISTAKA SES MOTORU */
     class SoundFX {
       static ctx = null;
+      static noiseBuffer = null;
       static enabled = true;
-      static init() { if (!this.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) this.ctx = new C(); } }
+      static init() {
+        if (!this.ctx) {
+          const C = window.AudioContext || window.webkitAudioContext;
+          if (C) {
+            this.ctx = new C();
+            const len = Math.floor(this.ctx.sampleRate * 0.04);
+            const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
+            }
+            this.noiseBuffer = buf;
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      }
       static playTileClick(pitch = 960) {
         if (!this.enabled) return;
         try {
           this.init(); if (!this.ctx) return;
-          const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
-          osc.type = 'triangle'; osc.frequency.setValueAtTime(pitch, now); osc.frequency.exponentialRampToValueAtTime(220, now + 0.045);
-          gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-          osc.connect(gain); gain.connect(this.ctx.destination); osc.start(now); osc.stop(now + 0.055);
+          const now = this.ctx.currentTime;
+          const ratio = Math.max(0.7, Math.min(1.4, pitch / 960));
+
+          // 1. Melamin çarpma tıkırtısı (filtrelenmiş kısa gürültü)
+          if (this.noiseBuffer) {
+            const noise = this.ctx.createBufferSource();
+            noise.buffer = this.noiseBuffer;
+            const bp = this.ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(2600 * ratio, now);
+            bp.Q.setValueAtTime(2.4, now);
+            const nGain = this.ctx.createGain();
+            nGain.gain.setValueAtTime(0.32, now);
+            nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+            noise.connect(bp); bp.connect(nGain); nGain.connect(this.ctx.destination);
+            noise.start(now); noise.stop(now + 0.032);
+          }
+
+          // 2. Ahşap ıstaka gövde rezonansı (tok alt tını)
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(420 * ratio, now);
+          osc.frequency.exponentialRampToValueAtTime(145 * ratio, now + 0.038);
+          gain.gain.setValueAtTime(0.24, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.start(now); osc.stop(now + 0.046);
         } catch (e) {}
       }
-      static playMeldOpen() { this.playTileClick(760); setTimeout(() => this.playTileClick(960), 70); setTimeout(() => this.playTileClick(1200), 140); }
+      static playMeldOpen() {
+        this.playTileClick(820);
+        setTimeout(() => this.playTileClick(960), 65);
+        setTimeout(() => this.playTileClick(1140), 130);
+      }
     }
 
     class CareerStats {
@@ -1306,6 +1459,17 @@
     function syncPlayerHandToRack(hand){rackSlots=new Array(RACK_SIZE).fill(null);hand.forEach((t,i)=>rackSlots[i<15?i:i+1]=t);}
     function findEmptyRackSlot(){for(let i=RACK_SIZE-1;i>=0;i--)if(!rackSlots[i])return i;return 0;}
 
+    function getContiguousGroup(slotIndex) {
+      const rowStart = slotIndex < ROW_SIZE ? 0 : ROW_SIZE;
+      const rowEnd = rowStart + ROW_SIZE - 1;
+      let start = slotIndex, end = slotIndex;
+      while (start > rowStart && rackSlots[start - 1]) start--;
+      while (end < rowEnd && rackSlots[end + 1]) end++;
+      const indices = [];
+      for (let i = start; i <= end; i++) indices.push(i);
+      return indices;
+    }
+
     function handleSlotClick(idx){
       if(isAutoLayoffRunning) return;
       const now=Date.now();
@@ -1322,23 +1486,108 @@
 
     function handleDiscardSlotClick(){if(!isAutoLayoffRunning&&selectedSlotIndex!==null&&rackSlots[selectedSlotIndex]){const i=selectedSlotIndex;selectedSlotIndex=null;discardPlayerTile(i);}}
 
+    /* TEKLİ SÜRÜKLEME + BASILI TUTARAK TOPLU PER SÜRÜKLEME */
     function attachPointerDrag(el,slotIndex){
       el.addEventListener('pointerdown',(e)=>{
-        if(isAutoLayoffRunning||(e.button!==0&&e.pointerType==='mouse'))return; e.stopPropagation(); SoundFX.init();
+        if(isAutoLayoffRunning||(e.button!==0&&e.pointerType==='mouse'))return;
+        e.stopPropagation(); SoundFX.init();
         const tile=rackSlots[slotIndex], rect=el.getBoundingClientRect(), ox=e.clientX-rect.left, oy=e.clientY-rect.top;
-        let drag=false, longPress=false; const sx=e.clientX, sy=e.clientY;
-        const hold=tile?.isOkey?setTimeout(()=>{if(!drag){longPress=true;tile.isFlipped=!tile.isFlipped;selectedSlotIndex=null;renderRack();saveGameLocal();}},420):null;
+        const groupIndices = getContiguousGroup(slotIndex);
+        let drag=false, longPressOkey=false, groupDrag=false, groupFloat=null;
+        const sx=e.clientX, sy=e.clientY;
+
+        const hold = setTimeout(() => {
+          if (drag) return;
+          if (groupIndices.length >= 2) {
+            // Toplu Per Sürükleme Modu
+            groupDrag = true;
+            selectedSlotIndex = null;
+            SoundFX.playTileClick(1180);
+            groupFloat = document.createElement('div');
+            groupFloat.className = 'group-drag-float';
+            groupIndices.forEach(gi => {
+              const slotNode = document.querySelector(`.rack-slot[data-index="${gi}"] .tile`);
+              if (slotNode) slotNode.classList.add('is-group-ghost');
+              const clone = buildTileNode(rackSlots[gi], 'normal', null);
+              clone.style.width = rect.width + 'px';
+              clone.style.height = rect.height + 'px';
+              groupFloat.appendChild(clone);
+            });
+            const offsetInGroup = slotIndex - groupIndices[0];
+            groupFloat.style.left = (sx - ox - offsetInGroup * rect.width) + 'px';
+            groupFloat.style.top = (sy - oy) + 'px';
+            document.body.appendChild(groupFloat);
+          } else if (tile?.isOkey) {
+            longPressOkey = true;
+            tile.isFlipped = !tile.isFlipped;
+            selectedSlotIndex = null;
+            SoundFX.playTileClick(740);
+            renderRack(); saveGameLocal();
+          }
+        }, 320);
+
         const onMove=(ev)=>{
-          if(!drag){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;clearTimeout(hold);if(longPress)return;drag=true;selectedSlotIndex=null;el.classList.remove('is-selected');el.classList.add('is-dragging');el.style.width=rect.width+'px';el.style.height=rect.height+'px';}
+          if (groupDrag && groupFloat) {
+            const offsetInGroup = slotIndex - groupIndices[0];
+            groupFloat.style.left = (ev.clientX - ox - offsetInGroup * rect.width) + 'px';
+            groupFloat.style.top = (ev.clientY - oy) + 'px';
+            document.querySelectorAll('.drop-hover').forEach(x=>x.classList.remove('drop-hover'));
+            const tgt = getDropTargetAt(ev.clientX, ev.clientY);
+            if (tgt && tgt.type === 'RACK_SLOT') tgt.el.classList.add('drop-hover');
+            return;
+          }
+          if(!drag){
+            if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;
+            clearTimeout(hold);
+            if(longPressOkey)return;
+            drag=true; selectedSlotIndex=null;
+            el.classList.remove('is-selected'); el.classList.add('is-dragging');
+            el.style.width=rect.width+'px'; el.style.height=rect.height+'px';
+          }
           el.style.left=(ev.clientX-ox)+'px'; el.style.top=(ev.clientY-oy)+'px';
           document.querySelectorAll('.drop-hover').forEach(x=>x.classList.remove('drop-hover'));
           const tgt=getDropTargetAt(ev.clientX,ev.clientY); if(tgt)tgt.el.classList.add('drop-hover');
         };
+
         const onUp=(ev)=>{
-          clearTimeout(hold); window.removeEventListener('pointermove',onMove); window.removeEventListener('pointerup',onUp);
+          clearTimeout(hold);
+          window.removeEventListener('pointermove',onMove);
+          window.removeEventListener('pointerup',onUp);
           document.querySelectorAll('.drop-hover').forEach(x=>x.classList.remove('drop-hover'));
-          if(longPress)return; if(!drag){handleSlotClick(slotIndex);return;}
-          const dropRect=el.getBoundingClientRect(); el.className=el.className.replace('is-dragging',''); el.style.cssText='';
+
+          if (groupDrag) {
+            groupFloat?.remove();
+            document.querySelectorAll('.is-group-ghost').forEach(x => x.classList.remove('is-group-ghost'));
+            const tgt = getDropTargetAt(ev.clientX, ev.clientY);
+            if (tgt && tgt.type === 'RACK_SLOT') {
+              const offsetInGroup = slotIndex - groupIndices[0];
+              const rowStart = tgt.index < ROW_SIZE ? 0 : ROW_SIZE;
+              const rowEnd = rowStart + ROW_SIZE - 1;
+              let destStart = tgt.index - offsetInGroup;
+              destStart = Math.max(rowStart, Math.min(rowEnd - groupIndices.length + 1, destStart));
+              const destIndices = groupIndices.map((_, k) => destStart + k);
+              const groupSet = new Set(groupIndices);
+              const canDrop = destIndices.every(di => rackSlots[di] === null || groupSet.has(di));
+              if (canDrop && destStart !== groupIndices[0]) {
+                const oldPositions = captureRackPositions();
+                const movedTiles = groupIndices.map(gi => rackSlots[gi]);
+                groupIndices.forEach(gi => rackSlots[gi] = null);
+                destIndices.forEach((di, k) => rackSlots[di] = movedTiles[k]);
+                SoundFX.playMeldOpen();
+                renderRack();
+                animateRackReorder(oldPositions);
+                saveGameLocal();
+              } else if (!canDrop) {
+                showToast('Bu bloğun sığacağı kadar boş yer yok.');
+              }
+            }
+            return;
+          }
+
+          if(longPressOkey)return;
+          if(!drag){handleSlotClick(slotIndex);return;}
+          const dropRect=el.getBoundingClientRect();
+          el.className=el.className.replace('is-dragging',''); el.style.cssText='';
           const tgt=getDropTargetAt(ev.clientX,ev.clientY); if(!tgt)return;
           if(tgt.type==='RACK_SLOT'&&tgt.index!==slotIndex){
             const oldPositions = captureRackPositions();
@@ -1445,7 +1694,6 @@
       SoundFX.playMeldOpen(); renderAll(); saveGameLocal();
     }
 
-    /* TEKLİ TAŞ İŞLEME (ANİMASYONLU & GERİ AL DESTEKLİ) */
     function attemptLayoffOnMeld(slotIndex, meldId, customFromRect = null){
       if(isAutoLayoffRunning) return;
       const p0=gameState.players[0]; if(gameState.currentPlayer!==0||gameState.phase!=='ACTION'||!p0.hasOpened)return;
@@ -1493,7 +1741,6 @@
       }, { spinDeg: 10, duration: 260 });
     }
 
-    /* OTOMATİK İŞLEME: ÖNCE OKEY ÇALMA, OKEYİ ASLA YERE İŞLEMEZ, TEK TEK ANİMASYONLU */
     function playerAutoLayoff(){
       if(isAutoLayoffRunning) return;
       const p0=gameState.players[0];
@@ -1753,7 +2000,16 @@
       }
     }
 
-    /* EL SONU: ÇİFT AÇAN OYUNCUYA ELİNİN 2 KATI CEZA YAZILIR */
+    function renderMiniHandHtml(hand) {
+      if (!hand.length) return '<span style="font-size:10px;color:#69f0ae;">El bitti ✓</span>';
+      const sorted = [...hand].sort((a, b) => (b.isOkey - a.isOkey) || a.color.localeCompare(b.color) || (a.value - b.value));
+      return '<div class="end-hand-strip">' + sorted.map(t => {
+        const txt = t.isOkey ? '★' : (t.isFakeOkey ? '♣' : t.value);
+        return `<span class="mini-tile color-${t.color} ${t.isOkey ? 'is-okey' : ''}">${txt}</span>`;
+      }).join('') + '</div>';
+    }
+
+    /* EL SONU: ÇİFT AÇAN OYUNCUYA 2x CEZA + TÜM ELLER AÇIK GÖSTERİLİR */
     function endRound(winner,reason,finalTile=null){
       gameState.phase='ROUND_END'; turnUndoStack=[];
       let mult=1,desc='Deste bitti.';
@@ -1777,7 +2033,15 @@
         }
         p.totalScore += rs + p.inRoundPenalty;
         const pairTag = (p.hasOpened && p.openedAsPairs && (!winner || p.id !== winner.id)) ? ' (Çift 2x)' : '';
-        tb.innerHTML += `<tr><td>${p.name}</td><td>${rs > 0 ? '+' + rs : rs}${pairTag}</td><td><strong>${p.totalScore}</strong></td></tr>`;
+        tb.innerHTML += `
+          <tr>
+            <td>
+              <strong>${p.name}</strong>
+              ${renderMiniHandHtml(p.hand)}
+            </td>
+            <td style="white-space:nowrap;">${rs > 0 ? '+' + rs : rs}${pairTag}</td>
+            <td><strong style="color:#ffd54f;">${p.totalScore}</strong></td>
+          </tr>`;
       });
       document.getElementById('roundEndSubtitle').innerText=desc;
       const btn=document.getElementById('nextRoundBtn');
@@ -1895,6 +2159,7 @@
       return t.reduce((s,_,i)=>s+(bv+(i-fi)),0);
     }
 
+    loadSavedTheme();
     checkSavedGameOnLoad();
   </script>
 </body>
